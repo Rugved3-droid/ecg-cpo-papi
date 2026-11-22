@@ -1,0 +1,64 @@
+patient_id,record,review_id,rhythm_overread,rhythm_sinus,paced_overread,hx_crt,vpaced,vpaced_source,vpaced_sens,bbb_overread,overread_confidence,overread_reason
+TRM128,TRM128-RHC1,R01,sinus,True,uncertain,True,True,uncertain+CRT_history,True,uncertain,low,Regular ~72 with P before each QRS; wide QRS with negative lead I and dominant R in V1 (BiV/LV-paced vs RBBB-type); no spikes visible
+TRM256,TRM256-RHC1,R02,sinus,True,none,False,False,not_paced,False,none,high,Regular ~78 with clear P waves in I/II; narrow QRS; deep S in V1
+TRM186,TRM186-RHC1,R03,other,False,uncertain,False,False,not_paced,True,uncertain,low,Regular ~80 wide-complex; negative I and II with tall R in V1 (LV/BiV-paced-like); P waves not consistently seen; no spikes
+TRM243,TRM243-RHC1,R04,AF,False,none,False,False,not_paced,False,none,medium,Irregularly irregular RR with no discernible P waves and undulating baseline; narrow QRS
+TRM181,TRM181-RHC1,R05,other,False,uncertain,False,False,not_paced,True,uncertain,low,Regular ~78 wide QRS; LBBB-like V1 with superior axis (RV-paced-like) and occasional narrow beats; P waves not discernible; no spikes
+TRM268,TRM268-RHC1,R06,sinus,True,none,False,False,not_paced,False,none,high,Regular ~90 with P before each QRS; narrow QRS with rS in II
+TRM197,TRM197-RHC1,R07,sinus,True,none,False,False,not_paced,False,none,medium,Regular ~80 with upright P in II; narrow low-voltage QRS
+TRM170,TRM170-RHC1,R08,sinus,True,uncertain,False,False,not_paced,True,none,low,Lead II only; large blunt deflection ~250 ms before every narrow QRS (prominent P vs filtered atrial pacing artifact)
+TRM176,TRM176-RHC1,R09,sinus,True,none,False,False,not_paced,False,none,medium,Lead II only; regular ~85 with small P before each narrow rS QRS
+TRM196,TRM196-RHC1,R10,sinus,True,none,True,False,not_paced,False,uncertain,medium,Regular ~70 with P waves; notched borderline-wide QRS with rS in V1 (IVCD vs incomplete LBBB)
+TRM203,TRM203-RHC1,R11,sinus,True,none,False,False,not_paced,False,none,high,Regular ~82 with clear P waves; narrow QRS; dominant R in V1 but not wide
+TRM155,TRM155-RHC1,R12,sinus,True,none,True,False,not_paced,False,none,high,Sinus tachycardia ~105 with P waves; narrow QRS
+TRM229,TRM229-RHC1,R13,sinus,True,none,False,False,not_paced,False,none,medium,Lead II only; regular ~80 with clear P waves; narrow QRS
+TRM273,TRM273-RHC1,R14,sinus,True,none,False,False,not_paced,False,none,medium,Regular ~115 tachycardia; P wave separable from T (unequal spacing argues against 2:1 flutter); narrow notched QRS
+TRM198,TRM198-RHC1,R15,sinus,True,none,False,False,not_paced,False,none,high,Regular ~70 with clear P waves; narrow QRS
+TRM278,TRM278-RHC1,R16,other,False,uncertain,False,False,not_paced,True,uncertain,low,Lead II only; regular ~60 wide negative QRS with baseline wander; no P waves identified
+TRM107,TRM107-RHC1,R17,sinus,True,none,False,False,not_paced,False,none,medium,Regular ~60 with small P before each QRS; narrow QRS
+TRM158,TRM158-RHC1,R18,AF,False,uncertain,False,False,not_paced,True,uncertain,low,Irregular RR with fibrillatory-looking baseline in II; wide QRS with QS in V1 but negative lead I (atypical for LBBB; paced not excluded)
+TRM163,TRM163-RHC1,R19,sinus,True,none,True,False,not_paced,False,uncertain,medium,Regular ~85 with P waves; superior axis with dominant R in V1 and borderline width (possible RBBB + LAFB)
+TRM219,TRM219-RHC1,R20,sinus,True,none,True,False,not_paced,False,none,medium,Lead II only; regular ~60 with P waves; narrow QRS
+TRM172,TRM172-RHC1,R21,AF,False,none,False,False,not_paced,False,none,medium,Irregular RR (0.8-1.25 s) with no P waves in strips or median; narrow QRS
+TRM255,TRM255-RHC1,R22,AF,False,uncertain,True,True,uncertain+CRT_history,True,uncertain,low,Two noisy strips; irregular RR ~100 without clear P waves; borderline-wide QRS with QS in V1
+TRM201,TRM201-RHC1,R23,sinus,True,uncertain,True,True,uncertain+CRT_history,True,uncertain,low,Regular ~75 with P waves; QS in V1 and fragmented lead I QRS (LBBB vs IVCD); sharp deflections in I look like fragmentation not clear spikes
+TRM248,TRM248-RHC1,R24,sinus,True,uncertain,True,True,uncertain+CRT_history,True,uncertain,low,Lead II only; regular ~105 wide negative QRS; hump after T is probably P
+TRM137,TRM137-RHC1,R25,sinus,True,uncertain,True,True,uncertain+CRT_history,True,uncertain,low,Regular ~65 with P (long PR); wide QRS with terminal R in V1 and fully negative lead I (RBBB-type vs LV/BiV-paced); noisy I/II
+TRM164,TRM164-RHC1,R26,sinus,True,none,False,False,not_paced,False,none,high,Regular ~90 with clear P waves; narrow QRS with rS in I
+TRM275,TRM275-RHC1,R27,sinus,True,none,False,False,not_paced,False,none,high,Regular ~95 with clear P waves; narrow QRS
+TRM195,TRM195-RHC1,R28,sinus,True,BiV,True,True,overread_BiV,True,uncertain,low,Sharp pacing spike at QRS onset in I and V1; P before spike; wide paced QRS with negative lead I suggesting LV capture; RV-only pacing not excluded
+TRM245,TRM245-RHC1,R29,other,False,uncertain,False,False,not_paced,True,uncertain,low,Lead II only; alternating small narrow complex and large wide complex (~1.5 s cycle); ventricular bigeminy vs giant T wave unresolved
+TRM281,TRM281-RHC1,R30,sinus,True,uncertain,True,True,uncertain+CRT_history,True,uncertain,low,Lead II only; regular ~90 with P before wide negative QRS
+TRM246,TRM246-RHC1,R31,AF,False,none,False,False,not_paced,False,none,medium,Irregularly irregular RR with no P waves; narrow QRS
+TRM127,TRM127-RHC1,R32,sinus,True,none,False,False,not_paced,False,none,medium,Lead II only; regular ~100; P wave separable from T; narrow QRS
+TRM277,TRM277-RHC1,R33,sinus,True,none,False,False,not_paced,False,none,medium,Lead II only; regular ~95 with P and T separable; narrow QRS
+TRM267,TRM267-RHC1,R34,AF,False,uncertain,True,True,uncertain+CRT_history,True,uncertain,low,Lead II only; low voltage; mildly irregular RR without clear P waves; fragmented QRS
+TRM258,TRM258-RHC1,R35,sinus,True,none,False,False,not_paced,False,none,high,Regular ~75 with clear P waves; narrow QRS; deep QS in V1
+TRM223,TRM223-RHC1,R36,other,False,uncertain,False,False,not_paced,True,uncertain,low,Regular ~115 wide-ish complex; dominant R in V1 with superior axis; atrial activity not clearly identified
+TRM199,TRM199-RHC1,R37,sinus,True,uncertain,True,True,uncertain+CRT_history,True,uncertain,medium,Lead II only; regular ~60 with P before wide negative QRS
+TRM187,TRM187-RHC1,R38,sinus,True,none,False,False,not_paced,False,none,high,Regular ~70 with P waves; narrow QRS; negative lead I with dominant R in V1 (right-axis pattern)
+TRM272,TRM272-RHC1,R39,sinus,True,none,False,False,not_paced,False,none,high,Regular ~65 with clear P waves; narrow QRS
+TRM279,TRM279-RHC1,R40,sinus,True,none,False,False,not_paced,False,none,medium,Lead II only; regular ~75 with P waves; narrow QRS; one ectopic beat in strip 2
+TRM260,TRM260-RHC1,R41,sinus,True,none,False,False,not_paced,False,uncertain,medium,Lead II only; regular ~90 with P waves; deep rS QRS of borderline width
+TRM145,TRM145-RHC1,R42,other,False,BiV,False,True,overread_BiV,True,uncertain,low,"Sharp spikes in I ~180 ms before each QRS (atrial pacing) plus small spike at QRS onset; wide QRS with negative I, superior axis and tall R in V1 (BiV/LV-paced-like)"
+TRM153,TRM153-RHC2,R43,sinus,True,none,True,False,not_paced,False,RBBB,medium,Regular ~65 with clear P waves; wide rsR-prime in V1 with superior axis (RBBB with likely LAFB)
+TRM179,TRM179-RHC1,R44,sinus,True,ventricular,True,True,overread_ventricular,True,uncertain,medium,Lead II only; clear pacing spike before every wide QRS with P before spike; RV vs BiV cannot be told from lead II
+TRM282,TRM282-RHC1,R45,sinus,True,none,False,False,not_paced,False,none,high,Lead II only; regular ~95 with clear P waves; narrow QRS
+TRM174,TRM174-RHC1,R46,sinus,True,none,False,False,not_paced,False,none,high,Lead II only; regular ~55 with prominent P waves; narrow QRS
+TRM233,TRM233-RHC1,R47,sinus,True,none,False,False,not_paced,False,uncertain,medium,Lead II only; regular ~85 with P waves; notched QRS of borderline width
+TRM184,TRM184-RHC1,R48,sinus,True,none,False,False,not_paced,False,none,medium,Regular ~60 with P waves; QRS ~100 ms with deep S in I
+TRM235,TRM235-RHC1,R49,sinus,True,none,False,False,not_paced,False,none,medium,Regular ~95 with P waves (mains noise present); narrow QRS; QS in V1
+TRM234,TRM234-RHC1,R50,other,False,uncertain,True,True,uncertain+CRT_history,True,none,low,Lead II only; sharp negative deflection ~100 ms before each narrow QRS (inverted ectopic P vs atrial pacing artifact)
+TRM215,TRM215-RHC1,R51,AF,False,none,False,False,not_paced,False,none,low,Lead II only; noisy; mildly irregular RR with no P wave on median; narrow QRS
+TRM159,TRM159-RHC1,R52,sinus,True,none,False,False,not_paced,False,none,medium,Regular ~100 with P separable from T; narrow QRS; noisy low-amplitude V1
+TRM208,TRM208-RHC1,R53,other,False,BiV,True,True,overread_BiV,True,uncertain,low,Sharp negative spikes in lead I just before each wide QRS; tall R in V1 with negative II (BiV/LV-paced-like); no P waves seen
+TRM274,TRM274-RHC1,R54,sinus,True,none,False,False,not_paced,False,uncertain,low,Regular ~110 with P separable from T; deep broad S in I and borderline QRS width
+TRM222,TRM222-RHC1,R55,sinus,True,BiV,False,True,overread_BiV,True,uncertain,low,Clear pacing spikes in lead I at QRS onset; wide QRS with tall R in V1 and QS in II (BiV/LV-paced-like); small P-like deflection before
+TRM148,TRM148-RHC1,R56,sinus,True,none,False,False,not_paced,False,none,medium,Lead II only; regular ~95 with P waves; narrow QRS
+TRM253,TRM253-RHC1,R57,sinus,True,none,False,False,not_paced,False,none,high,Regular ~57 with clear P waves; narrow QRS
+TRM178,TRM178-RHC1,R58,AF,False,none,False,False,not_paced,False,none,medium,Irregular RR (0.9-1.25 s) with no P wave on strips or median; narrow QRS
+TRM270,TRM270-RHC1,R59,sinus,True,uncertain,False,False,not_paced,True,uncertain,low,Lead II only; regular ~80 with P before wide negative QRS
+TRM152,TRM152-RHC1,R60,sinus,True,uncertain,True,True,uncertain+CRT_history,True,uncertain,low,Regular ~80 with P waves; wide QRS with tall R in V1 and negative I and II (LV/BiV-paced-like vs RBBB-type); no definite spikes
+TRM244,TRM244-RHC1,R61,sinus,True,none,False,False,not_paced,False,none,medium,Lead II only; regular ~95 with P waves; narrow RS QRS
+TRM259,TRM259-RHC1,R62,sinus,True,none,False,False,not_paced,False,none,high,Regular ~70 with clear P waves; narrow QRS
+TRM251,TRM251-RHC1,R63,sinus,True,none,True,False,not_paced,False,none,low,Lead II only; regular ~75 with P waves; narrow-to-borderline notched QRS

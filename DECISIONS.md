@@ -138,3 +138,43 @@ The protocol will be registered on OSF (osf.io) before any model is fit, and the
   - CI < 2.2: TDCI 23 vs Wang reference 24 (3 patients change class)
   - CI < 1.8: 11 vs 12
   - Wang reference CO < 6 L/min: 33
+
+## 2026-11-22: over-read complete; protocol v0.4 → v0.5
+
+### D22. Pacing rule (User; a pre-registration change based on read quality, not outcomes)
+- **V-paced** = over-read ventricular/BiV **or** (over-read "uncertain" **and** CRT in device history).
+- **Device field:** JSON `history of patient` + annotation `Notes:`, regex "CRT" (CRT-D, CRT-P). The two fields agree for all 63. 19/63 patients have CRT. No record names a BiV device other than as CRT; "BiV HFrEF" (biventricular failure) is deliberately not matched.
+- **Result (all 63):** 15 paced = 4 BiV + 1 ventricular + 10 uncertain-with-CRT. Primary cohort 8/38; lead II 14/62.
+- **S5b kept** (all uncertain = paced): 23/63; primary 12/38; lead II 22/62.
+- **Read-vs-history inconsistencies,** recorded for transparency (the rule is applied as written):
+  - R42 (read BiV): history "SSS s/p PM" after a Mustard atrial switch, i.e. a pacemaker, no CRT. Counts as paced through the read.
+  - R55 (read BiV): history shows ICD only, no CRT. Counts as paced through the read.
+  - R16 (read uncertain): history "s/p PPM" (not CRT), so it's **not paced** under the rule, though it may be RV-paced.
+  - R03 and R05 (read uncertain; the reader's text says LV/BiV- or RV-paced-like): ICD only, so **not paced** under the rule.
+  - R25 (uncertain + CRT, and "s/p LVAD") is TRM137, already excluded (D8).
+
+### D23. BBB (User; a pre-registration change based on read quality)
+BBB is removed as a model feature and kept as descriptive only: 26/63 reads were "uncertain" with leads I/II/V1 only. QRS duration stays in E.
+
+### D24. Reader disclosure and validation (User text; validation by `scripts/s06_overread_apply.py`)
+- Disclosure text added to protocol §9(f) verbatim: an isolated AI session read the blinded plots; the investigator reviewed and accepted all 63 calls; the review wasn't independent, so no inter-rater agreement is reported.
+- Validation: 63 rows, no duplicate IDs, **no allowed-value violations**, generated columns unchanged. The reader added `confidence` and `reason` columns.
+- Counts verified against the investigator's message:
+  - rhythm 47/8/8
+  - paced 40/18/4/1
+  - BBB 36/26/1
+  - confidence 14/25/24
+
+### D25. Rhythm "other": the 8 rows, for possible reclassification (pending investigator)
+| ID | leads | paced read | conf | reader's reason |
+|---|---|---|---|---|
+| R03 | I+II+V1 | uncertain | low | Regular ~80 wide-complex; negative I and II with tall R in V1 (LV/BiV-paced-like); P waves not consistently seen; no spikes |
+| R05 | I+II+V1 | uncertain | low | Regular ~78 wide QRS; LBBB-like V1 with superior axis (RV-paced-like) and occasional narrow beats; P waves not discernible; no spikes |
+| R16 | II | uncertain | low | Lead II only; regular ~60 wide negative QRS with baseline wander; no P waves identified |
+| R29 | II | uncertain | low | Lead II only; alternating small narrow complex and large wide complex (~1.5 s cycle); ventricular bigeminy vs giant T wave unresolved |
+| R36 | I+II+V1 | uncertain | low | Regular ~115 wide-ish complex; dominant R in V1 with superior axis; atrial activity not clearly identified |
+| R42 | I+II+V1 | BiV | low | Sharp spikes in I ~180 ms before each QRS (atrial pacing) plus small spike at QRS onset; wide QRS with negative I, superior axis and tall R in V1 (BiV/LV-paced-like) |
+| R50 | II | uncertain | low | Lead II only; sharp negative deflection ~100 ms before each narrow QRS (inverted ectopic P vs atrial pacing artifact) |
+| R53 | I+II+V1 | BiV | low | Sharp negative spikes in lead I just before each wide QRS; tall R in V1 with negative II (BiV/LV-paced-like); no P waves seen |
+
+The model uses rhythm only as sinus vs non-sinus, so reclassifying an "other" row changes the model only if it becomes "sinus".

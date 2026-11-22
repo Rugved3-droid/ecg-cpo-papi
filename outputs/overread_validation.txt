@@ -1,0 +1,6 @@
+rows: 63; duplicate review IDs: 0
+allowed-value violations: none
+missing columns: none
+generated columns unchanged: True
+device field: JSON 'history of patient' + annotation 'Notes:' (regex CRT); patients with CRT history: 19/63
+vpaced (all 63): 15 = {'not_paced': 48, 'uncertain+CRT_history': 10, 'overread_BiV': 4, 'overread_ventricular': 1}; vpaced_sens: 23

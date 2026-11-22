@@ -1,64 +1,64 @@
-review_id,plot_file,leads_shown,n_strips,rhythm,paced,bbb,reviewer_comment
-R01,plots/R01.png,I+II+V1,3,,,,
-R02,plots/R02.png,I+II+V1,3,,,,
-R03,plots/R03.png,I+II+V1,3,,,,
-R04,plots/R04.png,I+II+V1,3,,,,
-R05,plots/R05.png,I+II+V1,3,,,,
-R06,plots/R06.png,I+II+V1,3,,,,
-R07,plots/R07.png,I+II+V1,3,,,,
-R08,plots/R08.png,II,3,,,,
-R09,plots/R09.png,II,3,,,,
-R10,plots/R10.png,I+II+V1,3,,,,
-R11,plots/R11.png,I+II+V1,3,,,,
-R12,plots/R12.png,I+II+V1,3,,,,
-R13,plots/R13.png,II,3,,,,
-R14,plots/R14.png,I+II+V1,3,,,,
-R15,plots/R15.png,I+II+V1,3,,,,
-R16,plots/R16.png,II,3,,,,
-R17,plots/R17.png,I+II+V1,3,,,,
-R18,plots/R18.png,I+II+V1,3,,,,
-R19,plots/R19.png,I+II+V1,3,,,,
-R20,plots/R20.png,II,3,,,,
-R21,plots/R21.png,I+II+V1,3,,,,
-R22,plots/R22.png,I+II+V1,2,,,,
-R23,plots/R23.png,I+II+V1,3,,,,
-R24,plots/R24.png,II,3,,,,
-R25,plots/R25.png,I+II+V1,3,,,,
-R26,plots/R26.png,I+II+V1,3,,,,
-R27,plots/R27.png,I+II+V1,3,,,,
-R28,plots/R28.png,I+II+V1,3,,,,
-R29,plots/R29.png,II,3,,,,
-R30,plots/R30.png,II,3,,,,
-R31,plots/R31.png,I+II+V1,3,,,,
-R32,plots/R32.png,II,3,,,,
-R33,plots/R33.png,II,3,,,,
-R34,plots/R34.png,II,3,,,,
-R35,plots/R35.png,I+II+V1,3,,,,
-R36,plots/R36.png,I+II+V1,3,,,,
-R37,plots/R37.png,II,3,,,,
-R38,plots/R38.png,I+II+V1,3,,,,
-R39,plots/R39.png,I+II+V1,3,,,,
-R40,plots/R40.png,II,3,,,,
-R41,plots/R41.png,II,3,,,,
-R42,plots/R42.png,I+II+V1,3,,,,
-R43,plots/R43.png,I+II+V1,3,,,,
-R44,plots/R44.png,II,3,,,,
-R45,plots/R45.png,II,3,,,,
-R46,plots/R46.png,II,3,,,,
-R47,plots/R47.png,II,3,,,,
-R48,plots/R48.png,I+II+V1,3,,,,
-R49,plots/R49.png,I+II+V1,3,,,,
-R50,plots/R50.png,II,3,,,,
-R51,plots/R51.png,II,3,,,,
-R52,plots/R52.png,I+II+V1,3,,,,
-R53,plots/R53.png,I+II+V1,3,,,,
-R54,plots/R54.png,I+II+V1,3,,,,
-R55,plots/R55.png,I+II+V1,3,,,,
-R56,plots/R56.png,II,3,,,,
-R57,plots/R57.png,I+II+V1,3,,,,
-R58,plots/R58.png,I+II+V1,3,,,,
-R59,plots/R59.png,II,3,,,,
-R60,plots/R60.png,I+II+V1,3,,,,
-R61,plots/R61.png,II,3,,,,
-R62,plots/R62.png,I+II+V1,3,,,,
-R63,plots/R63.png,II,3,,,,
+review_id,plot_file,leads_shown,n_strips,rhythm,paced,bbb,reviewer_comment,confidence,reason
+R01,plots/R01.png,I+II+V1,3,sinus,uncertain,uncertain,,low,Regular ~72 with P before each QRS; wide QRS with negative lead I and dominant R in V1 (BiV/LV-paced vs RBBB-type); no spikes visible
+R02,plots/R02.png,I+II+V1,3,sinus,none,none,,high,Regular ~78 with clear P waves in I/II; narrow QRS; deep S in V1
+R03,plots/R03.png,I+II+V1,3,other,uncertain,uncertain,,low,Regular ~80 wide-complex; negative I and II with tall R in V1 (LV/BiV-paced-like); P waves not consistently seen; no spikes
+R04,plots/R04.png,I+II+V1,3,AF,none,none,,medium,Irregularly irregular RR with no discernible P waves and undulating baseline; narrow QRS
+R05,plots/R05.png,I+II+V1,3,other,uncertain,uncertain,,low,Regular ~78 wide QRS; LBBB-like V1 with superior axis (RV-paced-like) and occasional narrow beats; P waves not discernible; no spikes
+R06,plots/R06.png,I+II+V1,3,sinus,none,none,,high,Regular ~90 with P before each QRS; narrow QRS with rS in II
+R07,plots/R07.png,I+II+V1,3,sinus,none,none,,medium,Regular ~80 with upright P in II; narrow low-voltage QRS
+R08,plots/R08.png,II,3,sinus,uncertain,none,,low,Lead II only; large blunt deflection ~250 ms before every narrow QRS (prominent P vs filtered atrial pacing artifact)
+R09,plots/R09.png,II,3,sinus,none,none,,medium,Lead II only; regular ~85 with small P before each narrow rS QRS
+R10,plots/R10.png,I+II+V1,3,sinus,none,uncertain,,medium,Regular ~70 with P waves; notched borderline-wide QRS with rS in V1 (IVCD vs incomplete LBBB)
+R11,plots/R11.png,I+II+V1,3,sinus,none,none,,high,Regular ~82 with clear P waves; narrow QRS; dominant R in V1 but not wide
+R12,plots/R12.png,I+II+V1,3,sinus,none,none,,high,Sinus tachycardia ~105 with P waves; narrow QRS
+R13,plots/R13.png,II,3,sinus,none,none,,medium,Lead II only; regular ~80 with clear P waves; narrow QRS
+R14,plots/R14.png,I+II+V1,3,sinus,none,none,,medium,Regular ~115 tachycardia; P wave separable from T (unequal spacing argues against 2:1 flutter); narrow notched QRS
+R15,plots/R15.png,I+II+V1,3,sinus,none,none,,high,Regular ~70 with clear P waves; narrow QRS
+R16,plots/R16.png,II,3,other,uncertain,uncertain,,low,Lead II only; regular ~60 wide negative QRS with baseline wander; no P waves identified
+R17,plots/R17.png,I+II+V1,3,sinus,none,none,,medium,Regular ~60 with small P before each QRS; narrow QRS
+R18,plots/R18.png,I+II+V1,3,AF,uncertain,uncertain,,low,Irregular RR with fibrillatory-looking baseline in II; wide QRS with QS in V1 but negative lead I (atypical for LBBB; paced not excluded)
+R19,plots/R19.png,I+II+V1,3,sinus,none,uncertain,,medium,Regular ~85 with P waves; superior axis with dominant R in V1 and borderline width (possible RBBB + LAFB)
+R20,plots/R20.png,II,3,sinus,none,none,,medium,Lead II only; regular ~60 with P waves; narrow QRS
+R21,plots/R21.png,I+II+V1,3,AF,none,none,,medium,Irregular RR (0.8-1.25 s) with no P waves in strips or median; narrow QRS
+R22,plots/R22.png,I+II+V1,2,AF,uncertain,uncertain,,low,Two noisy strips; irregular RR ~100 without clear P waves; borderline-wide QRS with QS in V1
+R23,plots/R23.png,I+II+V1,3,sinus,uncertain,uncertain,,low,Regular ~75 with P waves; QS in V1 and fragmented lead I QRS (LBBB vs IVCD); sharp deflections in I look like fragmentation not clear spikes
+R24,plots/R24.png,II,3,sinus,uncertain,uncertain,,low,Lead II only; regular ~105 wide negative QRS; hump after T is probably P
+R25,plots/R25.png,I+II+V1,3,sinus,uncertain,uncertain,,low,Regular ~65 with P (long PR); wide QRS with terminal R in V1 and fully negative lead I (RBBB-type vs LV/BiV-paced); noisy I/II
+R26,plots/R26.png,I+II+V1,3,sinus,none,none,,high,Regular ~90 with clear P waves; narrow QRS with rS in I
+R27,plots/R27.png,I+II+V1,3,sinus,none,none,,high,Regular ~95 with clear P waves; narrow QRS
+R28,plots/R28.png,I+II+V1,3,sinus,BiV,uncertain,,low,Sharp pacing spike at QRS onset in I and V1; P before spike; wide paced QRS with negative lead I suggesting LV capture; RV-only pacing not excluded
+R29,plots/R29.png,II,3,other,uncertain,uncertain,,low,Lead II only; alternating small narrow complex and large wide complex (~1.5 s cycle); ventricular bigeminy vs giant T wave unresolved
+R30,plots/R30.png,II,3,sinus,uncertain,uncertain,,low,Lead II only; regular ~90 with P before wide negative QRS
+R31,plots/R31.png,I+II+V1,3,AF,none,none,,medium,Irregularly irregular RR with no P waves; narrow QRS
+R32,plots/R32.png,II,3,sinus,none,none,,medium,Lead II only; regular ~100; P wave separable from T; narrow QRS
+R33,plots/R33.png,II,3,sinus,none,none,,medium,Lead II only; regular ~95 with P and T separable; narrow QRS
+R34,plots/R34.png,II,3,AF,uncertain,uncertain,,low,Lead II only; low voltage; mildly irregular RR without clear P waves; fragmented QRS
+R35,plots/R35.png,I+II+V1,3,sinus,none,none,,high,Regular ~75 with clear P waves; narrow QRS; deep QS in V1
+R36,plots/R36.png,I+II+V1,3,other,uncertain,uncertain,,low,Regular ~115 wide-ish complex; dominant R in V1 with superior axis; atrial activity not clearly identified
+R37,plots/R37.png,II,3,sinus,uncertain,uncertain,,medium,Lead II only; regular ~60 with P before wide negative QRS
+R38,plots/R38.png,I+II+V1,3,sinus,none,none,,high,Regular ~70 with P waves; narrow QRS; negative lead I with dominant R in V1 (right-axis pattern)
+R39,plots/R39.png,I+II+V1,3,sinus,none,none,,high,Regular ~65 with clear P waves; narrow QRS
+R40,plots/R40.png,II,3,sinus,none,none,,medium,Lead II only; regular ~75 with P waves; narrow QRS; one ectopic beat in strip 2
+R41,plots/R41.png,II,3,sinus,none,uncertain,,medium,Lead II only; regular ~90 with P waves; deep rS QRS of borderline width
+R42,plots/R42.png,I+II+V1,3,other,BiV,uncertain,,low,"Sharp spikes in I ~180 ms before each QRS (atrial pacing) plus small spike at QRS onset; wide QRS with negative I, superior axis and tall R in V1 (BiV/LV-paced-like)"
+R43,plots/R43.png,I+II+V1,3,sinus,none,RBBB,,medium,Regular ~65 with clear P waves; wide rsR-prime in V1 with superior axis (RBBB with likely LAFB)
+R44,plots/R44.png,II,3,sinus,ventricular,uncertain,,medium,Lead II only; clear pacing spike before every wide QRS with P before spike; RV vs BiV cannot be told from lead II
+R45,plots/R45.png,II,3,sinus,none,none,,high,Lead II only; regular ~95 with clear P waves; narrow QRS
+R46,plots/R46.png,II,3,sinus,none,none,,high,Lead II only; regular ~55 with prominent P waves; narrow QRS
+R47,plots/R47.png,II,3,sinus,none,uncertain,,medium,Lead II only; regular ~85 with P waves; notched QRS of borderline width
+R48,plots/R48.png,I+II+V1,3,sinus,none,none,,medium,Regular ~60 with P waves; QRS ~100 ms with deep S in I
+R49,plots/R49.png,I+II+V1,3,sinus,none,none,,medium,Regular ~95 with P waves (mains noise present); narrow QRS; QS in V1
+R50,plots/R50.png,II,3,other,uncertain,none,,low,Lead II only; sharp negative deflection ~100 ms before each narrow QRS (inverted ectopic P vs atrial pacing artifact)
+R51,plots/R51.png,II,3,AF,none,none,,low,Lead II only; noisy; mildly irregular RR with no P wave on median; narrow QRS
+R52,plots/R52.png,I+II+V1,3,sinus,none,none,,medium,Regular ~100 with P separable from T; narrow QRS; noisy low-amplitude V1
+R53,plots/R53.png,I+II+V1,3,other,BiV,uncertain,,low,Sharp negative spikes in lead I just before each wide QRS; tall R in V1 with negative II (BiV/LV-paced-like); no P waves seen
+R54,plots/R54.png,I+II+V1,3,sinus,none,uncertain,,low,Regular ~110 with P separable from T; deep broad S in I and borderline QRS width
+R55,plots/R55.png,I+II+V1,3,sinus,BiV,uncertain,,low,Clear pacing spikes in lead I at QRS onset; wide QRS with tall R in V1 and QS in II (BiV/LV-paced-like); small P-like deflection before
+R56,plots/R56.png,II,3,sinus,none,none,,medium,Lead II only; regular ~95 with P waves; narrow QRS
+R57,plots/R57.png,I+II+V1,3,sinus,none,none,,high,Regular ~57 with clear P waves; narrow QRS
+R58,plots/R58.png,I+II+V1,3,AF,none,none,,medium,Irregular RR (0.9-1.25 s) with no P wave on strips or median; narrow QRS
+R59,plots/R59.png,II,3,sinus,uncertain,uncertain,,low,Lead II only; regular ~80 with P before wide negative QRS
+R60,plots/R60.png,I+II+V1,3,sinus,uncertain,uncertain,,low,Regular ~80 with P waves; wide QRS with tall R in V1 and negative I and II (LV/BiV-paced-like vs RBBB-type); no definite spikes
+R61,plots/R61.png,II,3,sinus,none,none,,medium,Lead II only; regular ~95 with P waves; narrow RS QRS
+R62,plots/R62.png,I+II+V1,3,sinus,none,none,,high,Regular ~70 with clear P waves; narrow QRS
+R63,plots/R63.png,II,3,sinus,none,none,,low,Lead II only; regular ~75 with P waves; narrow-to-borderline notched QRS

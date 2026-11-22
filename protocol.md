@@ -1,6 +1,6 @@
 # Pre-registration protocol (DRAFT for investigator review)
 
-**Status:** draft v0.4, regenerated 2026-11-21 after decisions D6–D21 (`DECISIONS.md`). **Not yet registered.**
+**Status:** draft v0.5, regenerated 2026-11-21 after decisions D6–D25 (`DECISIONS.md`), with the over-read complete. **Not yet registered.**
 **Registration:** this protocol will be registered on OSF (osf.io) before any model is fit; the registration DOI will be cited in the manuscript.
 **Gate:** no model is fit until the investigator (1) confirms the blinded over-read is complete, (2) dates this protocol, and (3) the OSF registration exists.
 **Dated on:** ____________  **By:** ____________  **Frozen commit:** ____________  **Over-read completed on:** ____________  **OSF DOI:** ____________
@@ -43,10 +43,13 @@ D11 PA plausibility rule:
 - It affects TRM246 (trace used, in the primary cohort) and TRM254 (trace used, no ECG). Nobody is excluded.
 
 ## 3. Predictors
-**Over-read inputs (D10)**, from the investigator's blinded over-read:
-- **V-paced** = paced ∈ {ventricular, BiV}. "Uncertain" counts as not paced in the primary analysis, and the number of uncertain patients is reported. A sensitivity analysis counts "uncertain" as paced (S5b; D16).
-- **Rhythm:** sinus vs non-sinus (AF/flutter/other), binary.
-- **BBB:** none / RBBB / LBBB / IVCD. "Uncertain" is coded as its own level. Any level with fewer than 3 patients in the cohort is merged into "other conduction". This merge depends on predictor counts only, never on outcomes.
+**Over-read inputs (D10, D22–D24)**, from the blinded over-read (reader process disclosed in §9(f)). They are validated and derived by `scripts/s06_overread_apply.py` into `overread_derived.csv`.
+- **V-paced** (D22, a pre-registration change based on read quality) = over-read ventricular/BiV **or** (over-read "uncertain" **and** device history shows CRT).
+  - Device field: JSON `history of patient` plus the annotation `Notes:` line, matched on "CRT" (CRT-D / CRT-P). The two fields agree for every patient.
+  - Counts: primary cohort **8/38** (4 read V/BiV + 4 uncertain-with-CRT); lead II cohort **14/62**.
+  - Sensitivity S5b (D16, kept): every "uncertain" counts as paced. Primary 12/38; lead II 22/62.
+- **Rhythm:** sinus vs non-sinus (AF/flutter/other), binary. Primary cohort: sinus 27, AF 6, other 5.
+- **BBB:** **descriptive only; not a model feature** (D23). In the primary cohort: none 22, uncertain 15, RBBB 1. With only I/II/V1, 26/63 reads were "uncertain". QRS duration stays in the model.
 
 **Baseline model (B):** HR (ECG), age, sex, V-paced.
 **ECG-feature model (E):** B + the D2 features, frozen as specified (D13):
@@ -55,11 +58,12 @@ D11 PA plausibility rule:
 - V1 R amplitude, V1 S amplitude, log(V1 R/S)
 - P amplitude in II
 - QRS peak-to-peak in I, II and V1
-- rhythm and BBB, taken from the over-read rather than the automated calls (D10)
+- rhythm, taken from the over-read rather than the automated call (D10)
+- *(BBB pattern removed as a feature: D23)*
 
 Automated interval definitions are fixed by `scripts/s03_ecg.py` at the frozen commit. The over-read covers rhythm, pacing and BBB only, not intervals.
 
-**Lead-II-only model (E2), sensitivity:** B + the lead-II-computable subset: PR, QRS, QTc ×2, P amplitude II, QRS ptp II, rhythm. BBB isn't assessable from lead II alone.
+**Lead-II-only model (E2), sensitivity:** B + the lead-II-computable subset: PR, QRS, QTc ×2, P amplitude II, QRS ptp II, rhythm.
 
 **Handling:**
 - PR is missing when no P wave is detected. It is median-imputed inside the training fold, with a "P absent" indicator.
@@ -93,8 +97,8 @@ All of these are reported in full. None can change the primary conclusion.
 - **S2 Secondary targets:** CPO < 0.8, CPO continuous, CI continuous, CI < 1.8.
 - **S3 SQI:** additionally require zhao2018 ≠ "Unacceptable". The primary cohort becomes 34 (TRM152, TRM223, TRM255 and TRM274 lost; TRM137 already excluded).
 - **S4 Inotropes:** exclude baseline-on-inotrope patients (TRM163 from the primary cohort; TRM163 and TRM267 from the lead II cohort).
-- **S5a Pacing exclusion:** exclude any patient over-read as ventricular- or BiV-paced (D10).
-- **S5b Pacing coding:** count over-read "uncertain" as V-paced in the B and E covariate (D16).
+- **S5a Pacing exclusion:** exclude any patient over-read as ventricular- or BiV-paced (D10; 4 in the primary cohort, 5 in lead II). The definition is the over-read call, not the D22 rule.
+- **S5b Pacing coding:** count every over-read "uncertain" as V-paced in the B and E covariate, regardless of device history (D16).
 - **S8 PA override:** rerun the log(PAPi) analysis using TRM246's raw metadata PA values, with no D11 override (PAPi 1.00 instead of 1.11) (D18). TRM254 has no ECG, so it isn't affected.
 - **S6 CI definition:** use Mosteller CI (TD CO / Mosteller BSA) instead of dataset TDCI (D6).
 - **S7 Contextual comparison with Wang et al. (D9):**
@@ -141,7 +145,9 @@ Any post-hoc analysis is labelled post-hoc and can't alter the primary conclusio
 - V1 QRS voltage vs CI: ρ = −0.41 (Mosteller CI, n = 39, before the TRM137 exclusion)
 - V1 S amplitude vs CPO: ρ = −0.48 (n = 38)
 
-**(b) The feature set is frozen.** It is exactly as specified in D2, on 2026-11-21, before these correlations were generated in the report. It won't be changed, reweighted or pruned because of them. The only change to D2 features is their source: rhythm and BBB come from the blinded over-read instead of automated calls (D10). That decision was made for measurement validity and is independent of any outcome.
+**(b) The feature set is frozen.** It is exactly as specified in D2, on 2026-11-21, before these correlations were generated in the report. It won't be changed, reweighted or pruned because of them. Changes to D2 features, all decided for measurement validity and independent of any outcome:
+- rhythm comes from the blinded over-read instead of the automated call (D10);
+- the BBB pattern is removed as a feature (D23; 26/63 reads "uncertain" with leads I/II/V1 only).
 
 **(c) Cohort roles are fixed.** The primary cohort stays I + II + V1 (n = 38 after the TRM137 exclusion; 39 before it). The lead II set (n = 62) is sensitivity only.
 
@@ -153,13 +159,25 @@ Any post-hoc analysis is labelled post-hoc and can't alter the primary conclusio
 - Under Wang's definition, the primary-cohort CI < 2.2 count would be 24 instead of 23 (phase0_report §3b). That definition is used only in S7.
 - The D11 PA rule was set before the investigator reviewed the 6 trace/metadata disagreement plots.
 
+**(f) Over-read: reader process and pre-registration changes** (D22–D24)
+- **Reader disclosure:** Rhythm, pacing and BBB were read by an isolated AI session with access only to the blinded plots (no IDs, hemodynamics or automated calls). All 63 calls were then reviewed and accepted by the investigator (R.P.), who was also blinded to hemodynamics. The review was not independent of the AI calls, so no inter-rater agreement is reported.
+- **Results (all 63):**
+  - rhythm: 47 sinus / 8 AF / 8 other
+  - paced: 40 none / 18 uncertain / 4 BiV (R28, R42, R53, R55) / 1 ventricular (R44)
+  - BBB: 36 none / 26 uncertain / 1 RBBB (R43)
+  - reader confidence: 14 high / 25 medium / 24 low
+- **Validation:** the sheet passed allowed-value validation with no violations (`outputs/overread_validation.txt`).
+- **Pre-registration change 1 (pacing rule, D22):** V-paced = over-read ventricular/BiV OR (uncertain AND CRT in device history). Made because of read quality (18/63 uncertain), not outcomes. The "all uncertain = paced" sensitivity analysis (S5b) is kept.
+- **Pre-registration change 2 (BBB, D23):** BBB is removed as a model feature and kept as descriptive only, because of read quality (26/63 uncertain). QRS duration stays in E.
+- Both changes were made before any model was fit, and the investigator hadn't seen any model result.
+
 **(e) Methods departures from the original brief:**
 - neurokit2 R-peak detection and DWT delineation were replaced by a polarity-independent detector and template delineation (`s03_ecg.py`). neurokit2 failed on wide, negative QRS complexes.
 - The SQI choice is D7.
 - No ECG resampling was needed (the source is already 500 Hz).
 
 ## 10. Known limitations, stated in advance
-1. Reduced leads (I, II, V1). No V2–V6. BBB calls are limited to what I, II and V1 show.
+1. Reduced leads (I, II, V1). No V2–V6. BBB couldn't be read reliably and is descriptive only.
 2. CI includes HR arithmetically. Model B controls for HR.
 3. CPO uses a non-simultaneous intake BP.
 4. The ECG is from the pre-intervention period, not necessarily simultaneous with the hemodynamic measurement. ECG HR vs catheter HR: ρ = 0.88, median |Δ| = 1.8 bpm.
