@@ -1,13 +1,13 @@
-# Pre-registration protocol (DRAFT for investigator review)
+# Pre-registration protocol (v1.0, frozen)
 
-**Status:** draft v0.7 (pre-freeze), regenerated 2026-11-22 after decisions D6–D30 (`DECISIONS.md`), with the over-read complete. **Not yet registered.**
+**Status:** v1.0, **frozen**, dated 2026-11-22, after decisions D1–D31 (`DECISIONS.md`), with the over-read complete.
 **Freeze:** Protocol frozen at git commit [hash of this freeze commit], dated 2026-11-22, before any model was fit (D30).
 **Gate:** no model is fit until the investigator (1) confirms the blinded over-read is complete and (2) dates and freezes this protocol at a git commit (D30).
-**Dated on:** ____________  **By:** ____________  **Frozen commit:** ____________  **Over-read completed on:** ____________
+**Dated on:** 2026-11-22  **By:** R.P.  **Frozen commit:** [hash of this freeze commit]  **Over-read completed on:** 2026-11-21
 
 **Study question:** does a reduced-lead Mac-Lab ECG (I, II, V1) carry information about invasively measured cardiac index and right-heart function (PAPi), beyond heart rate, age, sex and ventricular pacing?
 **Data:** SCG-RHC v1.0.0 (PhysioNet, doi:10.13026/133d-pk11).
-**Inputs to this protocol:** the Phase 0 outputs (`labels.csv`, `ecg_features.csv`, `ecg_segments/`, `phase0_report.md`), the completed `overread/overread_sheet.csv`, and `DECISIONS.md` D1–D29 / F1–F4.
+**Inputs to this protocol:** the Phase 0 outputs (`labels.csv`, `ecg_features.csv`, `ecg_segments/`, `phase0_report.md`), the completed `overread/overread_sheet.csv`, and `DECISIONS.md` D1–D31 / F1–F4.
 
 ---
 
@@ -71,6 +71,7 @@ Automated interval definitions are fixed by `scripts/s03_ecg.py` at the frozen c
 **Handling:**
 - PR is missing when no P wave is detected. It is median-imputed inside the training fold, with a "P absent" indicator.
 - log(V1 R/S) is missing when S < 0.01 mV and is handled the same way.
+- Any other missing predictor gets the same treatment: training-fold median plus a missing indicator (D31.1; in practice, TRM170's QTc in the lead II cohort).
 - Continuous predictors are standardised inside each training fold.
 
 ## 4. Models and validation
@@ -78,11 +79,21 @@ Automated interval definitions are fixed by `scripts/s03_ecg.py` at the frozen c
 - **Outer loop:** leave-one-patient-out (LOPO).
 - **Inner loop (nested):** LOPO on the training patients, choosing the penalty from the fixed grid 10^k, k = −3, −2.5, …, 3 (13 values). The criterion is log-loss for binary targets and MSE for continuous ones.
 - Seed **20261121** for all resampling.
+- **Fitting conventions (D31.8):**
+  - λ from the grid multiplies the penalty on the *summed* loss (sklearn convention: C = 1/λ for logistic, alpha = λ for ridge).
+  - The intercept is unpenalised.
+  - Binary predictors are not standardised.
+  - Ties in the inner criterion go to the larger λ.
 
 ## 5. Metrics and inference
 - **Binary targets:** AUROC with a 95% CI from 2,000 patient-level bootstrap resamples of the LOPO predictions. Brier score is also reported.
 - **Continuous targets:** Spearman ρ and MAE between LOPO predictions and truth, each with a 95% bootstrap CI. log(PAPi) MAE is reported on the log scale (primary) and on the PAPi scale after back-transformation.
-- **Permutation test:** 1,000 label shuffles, re-running the entire nested pipeline each time. It is reported for B, E and E2.
+- **Bootstrap CIs** are percentile intervals. A resample containing only one class is redrawn (D31.8).
+- **Permutation test:** 1,000 label shuffles, re-running the entire nested pipeline each time (D31.2).
+  - Statistic: the target's decision metric, AUROC for binary targets and MAE for continuous ones. ρ is reported from the same shuffles.
+  - Scope: B, E and E2 on all 6 targets in the primary cohort, and B and E2 in the lead II cohort. It is not run for S3–S8.
+  - p = (1 + number of shuffles at least as extreme as observed) / 1001.
+- **Calibration (D31.7; descriptive, not pre-specified before D31):** for binary targets, the calibration intercept and slope (logistic recalibration of the LOPO predictions) and a 3-bin reliability plot.
 
 ## 6. Primary hypothesis and test
 **H1:** the ECG-feature model E outperforms the baseline B in the primary cohort, for each primary target.
@@ -96,14 +107,16 @@ Expected precision at n = 37 (23/14), by Hanley–McNeil: an AUROC of 0.70 has a
 
 ## 7. Secondary and sensitivity analyses
 All of these are reported in full. None can change the primary conclusion.
+
+**Setup for S3, S4, S5a, S5b and S8 (D31.5):** E vs B on both primary targets (S8: log(PAPi) only), reported as Δ with a bootstrap CI. No permutation test and no Holm correction.
 - **S1 Lead II only:** E2 vs B in the lead II cohort (n = 61), and E2 vs E in the primary cohort (paired).
 - **S2 Secondary targets:** CPO < 0.8, CPO continuous, CI continuous, CI < 1.8.
-- **S3 SQI:** additionally require zhao2018 ≠ "Unacceptable". The primary cohort becomes 33 (TRM152, TRM223, TRM255 and TRM274 lost; TRM137 and TRM145 already excluded).
+- **S3 SQI:** additionally require zhao2018 ≠ "Unacceptable" at the patient level, as D7 defines it (D31.3). Patients with no window passing all of the template-r QC *and* zhao2018 are excluded; the remaining patients keep their frozen features unchanged, with no recomputation. The primary cohort becomes 33 (TRM152, TRM223, TRM255 and TRM274 lost; TRM137 and TRM145 already excluded).
 - **S4 Inotropes:** exclude baseline-on-inotrope patients (TRM163 from the primary cohort; TRM163 and TRM267 from the lead II cohort).
 - **S5a Pacing exclusion:** exclude any patient over-read as ventricular- or BiV-paced (D10; 3 in the primary cohort, 4 in lead II, after the R55 correction). The definition is the over-read call, not the D27 rule.
 - **S5b Pacing coding:** count every over-read "uncertain" as V-paced in the B and E covariate, regardless of device history (D16).
 - **S8 PA override:** rerun the log(PAPi) analysis using TRM246's raw metadata PA values, with no D11 override (PAPi 1.00 instead of 1.11) (D18). TRM254 has no ECG, so it isn't affected.
-- **S6 CI definition:** use Mosteller CI (TD CO / Mosteller BSA) instead of dataset TDCI (D6).
+- **S6 CI definition:** use Mosteller CI (TD CO / Mosteller BSA) instead of dataset TDCI (D6), for all three CI targets: CI < 2.2, CI < 1.8 and continuous CI (D31.4).
 - **S7 Contextual comparison with Wang et al. (D9):**
   - **Reference definition, used only within S7 (D21):** Wang et al.'s. CO = mean(Fick, TD) when both exist, else whichever exists (`CO_wang_ref`). CI = that CO / Mosteller BSA (`CI_wang_ref`; their BSA formula is unstated). Everywhere else in this protocol, CI is the dataset TDCI.
   - Fit E as ridge regressions for continuous `CI_wang_ref` and continuous `CO_wang_ref` with the same nested LOPO pipeline. Report Bland–Altman (bias, 95% LoA) of the LOPO predictions vs those reference values:
@@ -126,6 +139,11 @@ All of these are reported in full. None can change the primary conclusion.
 
     Source: Wang J, Nouraie SM, Kelly NJ, Chan SY. *Deep Learning Predicts Cardiac Output from Seismocardiographic Signals in Heart Failure.* Am J Cardiol 2026;259:97–104, doi:10.1016/j.amjcard.2025.09.037. Taken from Table 2 of the PMC author manuscript.
   - To match their table, we also report RMSE, RMSE% and Pearson r.
+  - S7 details (D31.6):
+    - RMSE% = RMSE / mean reference × 100.
+    - 95% CIs by patient-level bootstrap.
+    - Subgroups are defined by the reference value and use predictions from the full-cohort fit, with no refitting.
+    - Model E only.
   - **This comparison is contextual, not head-to-head.**
     - Cohort and unit: theirs is 64 validation-test *encounters* from 83, with 19 training-only encounters including both VAD encounters and 4 of 6 OHTx. Ours is 37 patients, first procedure only.
     - CV: theirs is encounter-level, target-matched, nested leave-pair-out, so repeat encounters of one patient can fall on both sides of a split. Ours is patient-level LOPO.

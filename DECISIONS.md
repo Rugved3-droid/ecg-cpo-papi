@@ -218,3 +218,24 @@ All 8 "other" rows stay non-sinus. No reclassification.
 - The gate is now (1) over-read complete and (2) protocol dated and frozen at a git commit.
 - D26 wording: "blinded to outcomes" becomes "excluded on anatomical grounds (systemic RV after Mustard repair), decided before any model fit; this patient's hemodynamic values were visible in the Phase 0 report." §1 and §9(f) are updated to match.
 - A commit can't contain its own hash. So v1.0 is the freeze commit, and a following header-only commit writes that hash into the header.
+
+### D31. Pre-freeze clarifications (User approved 2026-11-22, before any model fit)
+1. Any missing predictor not covered by §3 (TRM170 QTc, lead II cohort) is filled with the training-fold median, plus a missing indicator.
+2. Permutation statistic: AUROC for binary targets, MAE for continuous ones; ρ from the same shuffles.
+   - Run for B, E and E2 on all 6 targets in the primary cohort, and for B and E2 in the lead II cohort. Not for S3–S8.
+   - p = (1 + number at least as extreme) / 1001.
+3. **S3 (investigator's change to my proposal):** exclude the 4 patients who fail zhao2018 at the patient level (as in D7). Frozen features are used unchanged, with no recomputation.
+4. S6 applies Mosteller CI to all three CI targets.
+5. S3, S4, S5a, S5b and S8 compare E vs B on both primary targets (S8 on log(PAPi) only), reporting Δ with a bootstrap CI. No permutation test, no Holm correction.
+6. S7 details:
+   - RMSE% = RMSE / mean reference × 100.
+   - Bootstrap CIs.
+   - Subgroups are defined by the reference value, using the full-cohort LOPO predictions.
+   - Model E only.
+7. Calibration intercept/slope and a 3-bin reliability plot are added as descriptive, labelled as not pre-specified. Brier score stays pre-specified.
+8. Fitting conventions:
+   - λ is applied to the summed loss (C = 1/λ; ridge alpha = λ), with the intercept unpenalised.
+   - Binary predictors are not standardised.
+   - Ties in penalty choice go to the larger λ.
+   - Bootstrap CIs are percentile intervals; single-class resamples are redrawn.
+9. Header: By R.P.; over-read completed 2026-11-21; dated 2026-11-22.
