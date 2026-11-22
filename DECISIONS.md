@@ -92,3 +92,35 @@ protocol.md gets a "Deviations and disclosures" section:
 - Secondary: **CPO < 0.8** (binary; 26/37) and CPO continuous, with the non-simultaneous-MAP limitation stated.
 
 **Gate:** no model is fit until the investigator confirms the over-read is complete and the protocol is dated.
+
+## 2026-11-21: protocol v0.2 → v0.3
+
+### D15. D7 rationale reworded (User)
+zhao2018 exclusion operates per patient. At that level, 3 of the 4 patients it would exclude from the primary cohort have QRS ≥ 120 ms (TRM152, TRM223, TRM255; plus TRM274 at 92 ms).
+Note, retained: at the window level, zhao2018 rejected 28% of narrow-QRS vs 17% of wide-QRS lead II windows.
+
+### D16. Pacing (User, confirmed)
+- V-paced status is a covariate in both the baseline (B) and ECG (E) models.
+- "Uncertain" counts as not paced in the primary analysis.
+- Added sensitivity analysis: "uncertain" counts as paced.
+
+### D17. Rhythm/BBB from the over-read (User, confirmed)
+
+### D18. D11 kept; sensitivity analysis added (User)
+Rerun the PAPi analysis using the raw metadata PA values for TRM246, with no override (PAPi 1.00 instead of 1.11). TRM254 has no ECG, so it isn't affected.
+
+### D19. Wang et al. full text (author manuscript PMC, read 2026-11-21, file supplied by the investigator)
+- **Placeholders filled from Table 2.** Validation-test set n = 64; encounter-level, target-matched, nested leave-pair-out CV.
+- **Their reference CO** = mean of Fick and TD when both are available (75 encounters), else TD (7) or Fick (1). **Their reference CI** = that CO / BSA.
+- **Correction to D6's rationale.** The dataset TDCI giving 36 / 15 on our 73 first procedures does *not* reproduce Wang et al.'s definition. Their 36 (CI < 2.2) and 15 (CI < 1.8) are subgroups of their 64-encounter validation set, using averaged-CO CI. Applying their CO definition to our data reproduces their cohort descriptors exactly (83 encounters, CO source counts 75/7/1, CI 2.3 ± 0.9). But it gives 40 / 17 on the 73 first procedures and 44 / 19 on all 83 encounters, not 36 / 15.
+- **So the earlier "exact reproduction" was coincidental.** D6 (dataset TDCI as primary) stands as the investigator's decision, but its stated justification ("reproduces the published counts") no longer holds. The investigator may want to revisit D6 before dating. Options:
+  - keep TDCI (simplest, one measurement method);
+  - use averaged Fick/TD CO / BSA (matches Wang's reference and so makes S7 like-for-like).
+- Other facts from the paper relevant to S7:
+  - Their evaluation is encounter-level, so patients with repeat encounters may contribute to both training and test.
+  - The 19 training-only encounters include both VAD encounters, 4 of 6 OHTx and all 3 NYHA-not-reported.
+  - Their rhythm table shows 24 paced encounters (V-paced 14, AV-paced 9, A-paced 1). Our automated ECG called only 4 patients paced, which supports the over-read.
+
+### D20. OSF registration (User)
+The protocol will be registered on OSF (osf.io) before any model is fit, and the registration DOI cited in the manuscript.
+**Gate (updated):** no modelling until (1) the over-read is complete, (2) the protocol is dated and (3) the OSF registration exists.

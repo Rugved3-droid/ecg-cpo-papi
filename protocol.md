@@ -1,8 +1,9 @@
 # Pre-registration protocol (DRAFT for investigator review)
 
-**Status:** draft v0.2, regenerated 2026-11-21 after decisions D6–D14 (`DECISIONS.md`). **Not yet registered.**
-**Gate:** no model is fit until the investigator (1) confirms the blinded over-read is complete and (2) dates the protocol below.
-**Registered on:** ____________ (date)  **By:** ____________  **Frozen commit:** ____________  **Over-read completed on:** ____________
+**Status:** draft v0.3, regenerated 2026-11-21 after decisions D6–D20 (`DECISIONS.md`). **Not yet registered.**
+**Registration:** this protocol will be registered on OSF (osf.io) before any model is fit; the registration DOI will be cited in the manuscript.
+**Gate:** no model is fit until the investigator (1) confirms the blinded over-read is complete, (2) dates this protocol, and (3) the OSF registration exists.
+**Dated on:** ____________  **By:** ____________  **Frozen commit:** ____________  **Over-read completed on:** ____________  **OSF DOI:** ____________
 
 **Study question:** does a reduced-lead Mac-Lab ECG (I, II, V1) carry information about invasively measured cardiac index and right-heart function (PAPi), beyond heart rate, age, sex and ventricular pacing?
 **Data:** SCG-RHC v1.0.0 (PhysioNet, doi:10.13026/133d-pk11).
@@ -17,14 +18,17 @@
 - **Sensitivity cohort:** lead II set, **n = 62**. It contains all 38 and is used for sensitivity analyses only (D13).
 - **Kept in the primary analysis, flagged:** baseline on inotrope (TRM163 in the primary cohort; TRM267 in the lead II cohort only), OHT, device history.
 - **ECG input:** up to 3 QC-passing 10-s windows from the pre-intervention period. That is the whole record, or the first 5 min if the procedure included a challenge (F1). Features are the median over windows.
-- **Primary SQI:** beat-to-template correlation ≥ 0.66 (D7).
+- **Primary SQI:** beat-to-template correlation ≥ 0.66 (D7, D15).
+  - Rationale: exclusion operates per patient. At that level, 3 of the 4 patients that zhao2018 would exclude from the primary cohort have QRS ≥ 120 ms, and QRS width plausibly relates to output.
+  - Note: at the window level, zhao2018 rejected narrow-QRS lead II windows more often (28% vs 17%).
+  - zhao2018 is a sensitivity analysis (S3).
 
 ## 2. Targets
 Rule: a binary target needs ≥ 10 positives in the primary cohort; otherwise it is modelled as continuous. Counts below are for the primary cohort (n = 38) after D6, D8 and D11.
 
 | Role | Target | Definition | Form / metric | Primary-cohort count |
 |---|---|---|---|---|
-| **Primary 1** | CI < 2.2 | dataset thermodilution CI, `TDCIL/min/m^2` (D6) | binary; **AUROC** | **23 / 38** (15 negatives) |
+| **Primary 1** | CI < 2.2 | dataset thermodilution CI, `TDCIL/min/m^2` (D6; see §9(d) and D19) | binary; **AUROC** | **23 / 38** (15 negatives) |
 | **Primary 2** | log(PAPi) | PAPi = (PASP − PADP)/RAP; PA pressures under plausibility rule D11 | continuous; **Spearman ρ + MAE** | all 38 (no threshold reaches 10 positives: < 1.85 = 6) |
 | Secondary | CPO < 0.8 | CPO = MAP × CO / 451; MAP = (SBP + 2·DBP)/3 from the intake BP | binary; AUROC | 26 / 37 |
 | Secondary | CPO | as above | continuous; Spearman ρ + MAE | 37 |
@@ -40,7 +44,7 @@ D11 PA plausibility rule:
 
 ## 3. Predictors
 **Over-read inputs (D10)**, from the investigator's blinded over-read:
-- **V-paced** = paced ∈ {ventricular, BiV}. "Uncertain" counts as not paced in the primary analysis, and the number of uncertain patients is reported. *[Investigator: confirm the handling of "uncertain".]*
+- **V-paced** = paced ∈ {ventricular, BiV}. "Uncertain" counts as not paced in the primary analysis, and the number of uncertain patients is reported. A sensitivity analysis counts "uncertain" as paced (S5b; D16).
 - **Rhythm:** sinus vs non-sinus (AF/flutter/other), binary.
 - **BBB:** none / RBBB / LBBB / IVCD. "Uncertain" is coded as its own level. Any level with fewer than 3 patients in the cohort is merged into "other conduction". This merge depends on predictor counts only, never on outcomes.
 
@@ -89,24 +93,39 @@ All of these are reported in full. None can change the primary conclusion.
 - **S2 Secondary targets:** CPO < 0.8, CPO continuous, CI continuous, CI < 1.8.
 - **S3 SQI:** additionally require zhao2018 ≠ "Unacceptable". The primary cohort becomes 34 (TRM152, TRM223, TRM255 and TRM274 lost; TRM137 already excluded).
 - **S4 Inotropes:** exclude baseline-on-inotrope patients (TRM163 from the primary cohort; TRM163 and TRM267 from the lead II cohort).
-- **S5 Pacing:** exclude any patient over-read as ventricular- or BiV-paced (D10).
+- **S5a Pacing exclusion:** exclude any patient over-read as ventricular- or BiV-paced (D10).
+- **S5b Pacing coding:** count over-read "uncertain" as V-paced in the B and E covariate (D16).
+- **S8 PA override:** rerun the log(PAPi) analysis using TRM246's raw metadata PA values, with no D11 override (PAPi 1.00 instead of 1.11) (D18). TRM254 has no ECG, so it isn't affected.
 - **S6 CI definition:** use Mosteller CI (TD CO / Mosteller BSA) instead of dataset TDCI (D6).
 - **S7 Contextual comparison with Wang et al. (D9):**
   - Fit E as ridge regressions for continuous CI (TDCI) and continuous CO (thermodilution) with the same nested LOPO pipeline. Report Bland–Altman (bias, 95% LoA) of the LOPO predictions vs measured values:
     - (a) over the full range
     - (b) in the subgroup with reference CO < 6 L/min
     - (c) in the subgroup with reference CI < 2.2 L/min/m²
-  - Present these next to the published values:
+  - Our results are also reported for the subgroup with reference CI < 1.8, matching their Table 2.
+  - Present these next to the published values (Wang et al., Table 2, verbatim; units L/min for CO, L/min/m² for CI):
 
-    | Wang et al. (SCG + patch ECG + BMI; n = 64; nested leave-pair-out) | bias | 95% LoA |
-    |---|---|---|
-    | CO, reference < 6 L/min | −0.01 L/min | −0.88 to 0.87 |
-    | CI, reference < 2.2 L/min/m² | 0.07 L/min/m² | −0.35 to 0.48 |
-    | CO, full range | **[placeholder: not in the abstract; full text paywalled]** | |
-    | CI, full range | **[placeholder]** | |
+    | Target | Subgroup (n) | RMSE (95% CInt) | RMSE% | PCC (95% CInt) | Mean bias (95% LoA) |
+    |---|---|---|---|---|---|
+    | CO | All (64) | 1.00 (0.69–1.30) | 22% | 0.75 (0.61–0.84) | −0.35 (−2.21 to 1.51) |
+    | CO | CO < 6 (53) | 0.44 (0.34–0.54) | 12% | 0.80 (0.68–0.88) | −0.01 (−0.88 to 0.87) |
+    | CO | CI < 2.2 (36) | 0.42 (0.30–0.54) | 11% | 0.76 (0.58–0.87) | 0.12 (−0.68 to 0.92) |
+    | CO | CI < 1.8 (15) | 0.41 (0.25–0.59) | 12% | 0.77 (0.42–0.92) | 0.19 (−0.55 to 0.93) |
+    | CI | All (64) | 0.46 (0.32–0.58) | 20% | 0.71 (0.56–0.81) | −0.15 (−1.01 to 0.70) |
+    | CI | CO < 6 (53) | 0.23 (0.17–0.29) | 11% | 0.81 (0.70–0.88) | 1.0 × 10⁻³ (−0.45 to 0.45) |
+    | CI | CI < 2.2 (36) | 0.22 (0.14–0.29) | 12% | 0.73 (0.53–0.85) | 0.07 (−0.35 to 0.48) |
+    | CI | CI < 1.8 (15) | 0.20 (0.12–0.28) | 12% | 0.73 (0.34–0.90) | 0.09 (−0.26 to 0.44) |
 
-    Source: Wang J, Nouraie SM, Kelly NJ, Chan SY. *Deep Learning Predicts Cardiac Output from Seismocardiographic Signals in Heart Failure.* Am J Cardiol 2026;259:97–104 (online 2025), doi:10.1016/j.amjcard.2025.09.037. Abstract values only.
-  - **This comparison is contextual, not head-to-head.** Cohorts (n = 64 vs 38), inputs (SCG + single-lead patch ECG + BMI vs Mac-Lab I/II/V1 + age/sex), CV schemes (leave-pair-out vs LOPO) and model classes differ. Ridge predictions shrink toward the cohort mean, so a positive bias in the low-output subgroups is expected by construction. That caveat is reported with the numbers.
+    Source: Wang J, Nouraie SM, Kelly NJ, Chan SY. *Deep Learning Predicts Cardiac Output from Seismocardiographic Signals in Heart Failure.* Am J Cardiol 2026;259:97–104, doi:10.1016/j.amjcard.2025.09.037. Taken from Table 2 of the PMC author manuscript.
+  - To match their table, we also report RMSE, RMSE% and Pearson r.
+  - **This comparison is contextual, not head-to-head.**
+    - Cohort and unit: theirs is 64 validation-test *encounters* from 83, with 19 training-only encounters including both VAD encounters and 4 of 6 OHTx. Ours is 38 patients, first procedure only.
+    - CV: theirs is encounter-level, target-matched, nested leave-pair-out, so repeat encounters of one patient can fall on both sides of a split. Ours is patient-level LOPO.
+    - Inputs: triaxial SCG + single-lead patch ECG + BMI vs Mac-Lab I/II/V1 + age/sex.
+    - Model class: a deep CNN on 30-s segments, averaged per encounter, vs ridge on ECG features.
+    - Reference values: theirs are CO = mean of Fick and TD (when both exist) and CI = that CO / BSA. Ours are TD CO and the dataset TDCI (D6, D19).
+    - Ridge predictions shrink toward the cohort mean, so a positive bias in the low-output subgroups is expected by construction.
+    - These caveats are reported with the numbers.
 - **Dropped:** vasodilator Δ-tracking (D5); foundation-model embeddings (D12).
 
 ## 8. Null-result rule
@@ -128,6 +147,7 @@ Any post-hoc analysis is labelled post-hoc and can't alter the primary conclusio
 **(d) Other pre-dating knowledge:**
 - Phase 0 showed ρ(HR, CI) ≈ +0.09 and ρ(HR, SV) ≈ −0.45.
 - The CI < 2.2 counts were known when the threshold was chosen. The threshold was set by the ≥ 10-positives rule and clinical convention, not by any model result.
+- D6 (dataset TDCI as primary CI) was chosen partly because TDCI on our 73 first procedures gave the same counts (36 / 15) as Wang et al. Their full text (read afterwards) shows those counts are from their 64-encounter validation set, with an averaged-Fick/TD-CO CI. The match was therefore coincidental (D19). D6 is retained as the investigator's decision. *[Investigator: confirm D6 or switch to averaged-CO CI before dating.]*
 - The D11 PA rule was set before the investigator reviewed the 6 trace/metadata disagreement plots.
 
 **(e) Methods departures from the original brief:**

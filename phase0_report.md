@@ -57,7 +57,7 @@ Median [IQR] (n). Histograms: `report_figs/label_hist.png`.
 
 **The primary-set column is the real analytic N** (D1). Rule from the brief: a binary target needs ≥ 10 positives, otherwise it is modelled as continuous.
 
-## 4. Sanity check against Wang et al. (36 with CI < 2.2; 15 with CI < 1.8)
+## 4. Sanity check against Wang et al. (36 with CI < 2.2; 15 with CI < 1.8, in their 64-encounter validation set)
 
 | definition | n | CI_lt_2_2 | CI_lt_1_8 |
 |---|---|---|---|
@@ -67,8 +67,10 @@ Median [IQR] (n). Histograms: `report_figs/label_hist.png`.
 | Metadata TDCI, all 83 baseline records | 83 | 39 | 17 |
 | Mosteller CI, all 115 rows incl. post-challenge | 111 | 52 | 26 |
 | Metadata TDCI, all 115 rows incl. post-challenge | 111 | 52 | 22 |
+| Wang definition: mean(Fick, TD) CO / Mosteller BSA, first procedure, 73 patients | 73 | 40 | 17 |
+| Wang definition, all 83 baseline encounters | 83 | 44 | 19 |
 
-**Resolved: the metadata `TDCIL/min/m^2` on the 73 first procedures reproduces the published 36 / 15 exactly.** Mosteller CI gives 36 / 19. This table uses all 73 patients (before the TRM137 exclusion) to match the published unit. **Per D6, dataset TDCI is now the primary CI** (`CI` column in labels.csv); Mosteller CI is a sensitivity analysis. The difference is the BSA formula: our CI vs metadata TDCI median difference -0.026, |diff| > 0.1 in 11 patients. Wang et al.'s unit was therefore the patient's first procedure with the dataset's own TDCI.
+**Correction (D19, after reading the full text):** the dataset TDCI on the 73 first procedures gives 36 / 15, the same numbers as Wang et al., but **the match is coincidental**. Their 36 and 15 are subgroups of their 64-encounter validation-test set. Their reference CI is mean(Fick, TD) CO / BSA. Applying that definition here gives 40 / 17 (73 first procedures) and 44 / 19 (83 encounters). It does reproduce their cohort descriptors (83 encounters; CO source 75 averaged / 7 TD / 1 Fick; CI mean 2.35 ± 0.90 vs their 2.3 ± 0.9). Their validation subset can't be reconstructed from the data. **Per D6, dataset TDCI is the primary CI** (`CI` in labels.csv); Mosteller CI is a sensitivity analysis. Mosteller CI vs dataset TDCI: median difference -0.026, |diff| > 0.1 in 11 patients.
 
 ## 5. Spearman correlations: labels vs ECG features (lead II set; primary-set features where available)
 
@@ -131,5 +133,5 @@ Rhythm/conduction calls (ECG-only, lead II set): {'sinus_or_other': 55, 'paced':
 - **No resampling.** The Mac-Lab ECG is already 500 Hz in mV (`.hea`), so segments are stored as (n_leads, 5000) float32 in `ecg_segments/` with only the leads present. Missing leads are never zero-filled (D2).
 - **Intervention records** are defined by any post-baseline annotation phase. This matches JSON `IsChallenge` exactly (30/30).
 - **PA trace window** = nearest PA-like dwell to the annotated PA time, classified by waveform shape only (no metadata values). The chamber timestamp only chooses which dwell; ECG windows never use chamber timestamps (D4). Records with PA time before RA time (logged, D4): TRM137-RHC2, TRM158-RHC3, TRM170-RHC1, TRM170-RHC2, TRM252-RHC1, TRM255-RHC1, TRM256-RHC1, TRM258-RHC1, TRM272-RHC1, TRM277-RHC1, TRM281-RHC1, TRM282-RHC1.
-- **CI vs Wang et al.:** reproduced exactly with metadata TDCI (§4). Our briefed Mosteller CI differs only in the CI < 1.8 count.
+- **CI vs Wang et al.:** the apparent exact reproduction with dataset TDCI is coincidental (§4, D19). Their counts come from a 64-encounter validation subset with averaged-CO CI.
 - **PAPi uses metadata RAP (`RAM`) and PA systolic/diastolic,** all triplicate-averaged clinical values, measured at different moments from each other.

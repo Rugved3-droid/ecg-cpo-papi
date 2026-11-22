@@ -93,7 +93,7 @@ w(md(pd.DataFrame(crow))); w()
 w("**The primary-set column is the real analytic N** (D1). Rule from the brief: a binary target needs ≥ 10 positives, otherwise it is modelled as continuous."); w()
 
 # 4 sanity vs prior paper
-w("## 4. Sanity check against Wang et al. (36 with CI < 2.2; 15 with CI < 1.8)"); w()
+w("## 4. Sanity check against Wang et al. (36 with CI < 2.2; 15 with CI < 1.8, in their 64-encounter validation set)"); w()
 B = lab[lab.condition == "baseline"]
 alt = [("Mosteller CI (TD CO / Mosteller BSA), first procedure, 73 patients", P_all.CI_mosteller),
        ("Dataset TDCI (`TDCIL/min/m^2`), first procedure, 73 patients", P_all.CI_TD_meta),
@@ -101,12 +101,21 @@ alt = [("Mosteller CI (TD CO / Mosteller BSA), first procedure, 73 patients", P_
        ("Metadata TDCI, all 83 baseline records", B.CI_TD_meta),
        ("Mosteller CI, all 115 rows incl. post-challenge", lab.CI_mosteller),
        ("Metadata TDCI, all 115 rows incl. post-challenge", lab.CI_TD_meta)]
+def _avg_ci(df):
+    both = df.CO_TD.gt(0) & df.CO_FICK.gt(0)
+    co = np.where(both, (df.CO_TD + df.CO_FICK) / 2, np.where(df.CO_TD.gt(0), df.CO_TD, df.CO_FICK))
+    return pd.Series(co / df.bsa_m2, index=df.index)
+alt += [("Wang definition: mean(Fick, TD) CO / Mosteller BSA, first procedure, 73 patients", _avg_ci(P_all)),
+        ("Wang definition, all 83 baseline encounters", _avg_ci(B))]
 w(md(pd.DataFrame([dict(definition=d, n=int(x.notna().sum()), CI_lt_2_2=int((x < 2.2).sum()), CI_lt_1_8=int((x < 1.8).sum())) for d, x in alt]), "{:.0f}"))
 w()
 d = (P_all.CI_mosteller - P_all.CI_TD_meta).dropna()
-w(f"**Resolved: the metadata `TDCIL/min/m^2` on the 73 first procedures reproduces the published 36 / 15 exactly.** Mosteller CI gives 36 / {int((P_all.CI_mosteller < 1.8).sum())}. This table uses all 73 patients (before the TRM137 exclusion) to match the published unit. **Per D6, dataset TDCI is now the primary CI** (`CI` column in labels.csv); Mosteller CI is a sensitivity analysis. "
-  f"The difference is the BSA formula: our CI vs metadata TDCI median difference {d.median():+.3f}, |diff| > 0.1 in {int((d.abs() > 0.1).sum())} patients. "
-  "Wang et al.'s unit was therefore the patient's first procedure with the dataset's own TDCI.")
+w(f"**Correction (D19, after reading the full text):** the dataset TDCI on the 73 first procedures gives 36 / 15, the same numbers as Wang et al., but **the match is coincidental**. "
+  "Their 36 and 15 are subgroups of their 64-encounter validation-test set. Their reference CI is mean(Fick, TD) CO / BSA. "
+  f"Applying that definition here gives {int((_avg_ci(P_all) < 2.2).sum())} / {int((_avg_ci(P_all) < 1.8).sum())} (73 first procedures) and {int((_avg_ci(B) < 2.2).sum())} / {int((_avg_ci(B) < 1.8).sum())} (83 encounters). "
+  f"It does reproduce their cohort descriptors (83 encounters; CO source 75 averaged / 7 TD / 1 Fick; CI mean {_avg_ci(B).mean():.2f} ± {_avg_ci(B).std():.2f} vs their 2.3 ± 0.9). "
+  "Their validation subset can't be reconstructed from the data. **Per D6, dataset TDCI is the primary CI** (`CI` in labels.csv); Mosteller CI is a sensitivity analysis. "
+  f"Mosteller CI vs dataset TDCI: median difference {d.median():+.3f}, |diff| > 0.1 in {int((d.abs() > 0.1).sum())} patients.")
 w()
 
 # 5 correlations
@@ -204,7 +213,7 @@ w("- **No resampling.** The Mac-Lab ECG is already 500 Hz in mV (`.hea`), so seg
 w("- **Intervention records** are defined by any post-baseline annotation phase. This matches JSON `IsChallenge` exactly (30/30).")
 w("- **PA trace window** = nearest PA-like dwell to the annotated PA time, classified by waveform shape only (no metadata values). The chamber timestamp only chooses which dwell; ECG windows never use chamber timestamps (D4). "
   f"Records with PA time before RA time (logged, D4): {', '.join(lab[(lab.condition=='baseline') & lab.pa_before_ra].record)}.")
-w("- **CI vs Wang et al.:** reproduced exactly with metadata TDCI (§4). Our briefed Mosteller CI differs only in the CI < 1.8 count.")
+w("- **CI vs Wang et al.:** the apparent exact reproduction with dataset TDCI is coincidental (§4, D19). Their counts come from a 64-encounter validation subset with averaged-CO CI.")
 w("- **PAPi uses metadata RAP (`RAM`) and PA systolic/diastolic,** all triplicate-averaged clinical values, measured at different moments from each other.")
 Path("phase0_report.md").write_text("\n".join(out), encoding="utf-8")
 print("wrote phase0_report.md")
