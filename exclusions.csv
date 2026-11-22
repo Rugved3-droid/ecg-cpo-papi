@@ -1,0 +1,41 @@
+record,stage,target,reason
+TRM201-RHC1,labels,CPO_W,missing MAP
+TRM265-RHC1,labels,CPO_W,missing MAP
+TRM127-RHC1,ecg,primary_set,missing lead(s): V1
+TRM148-RHC1,ecg,primary_set,missing lead(s): V1
+TRM160-RHC1,ecg,all,lead II not in record
+TRM166-RHC1,ecg,all,no 10-s window with lead II passing QC (30 windows)
+TRM166-RHC1,ecg,primary_set,missing lead(s): I
+TRM170-RHC1,ecg,primary_set,missing lead(s): V1
+TRM174-RHC1,ecg,primary_set,missing lead(s): V1
+TRM175-RHC1,ecg,all,lead II not in record
+TRM176-RHC1,ecg,primary_set,missing lead(s): V1
+TRM179-RHC1,ecg,primary_set,"no window with I, II and V1 all passing QC (156 windows)"
+TRM199-RHC1,ecg,primary_set,"no window with I, II and V1 all passing QC (30 windows)"
+TRM215-RHC1,ecg,primary_set,missing lead(s): I
+TRM219-RHC1,ecg,primary_set,missing lead(s): V1
+TRM220-RHC1,ecg,all,lead II not in record
+TRM229-RHC1,ecg,primary_set,missing lead(s): I
+TRM231-RHC1,ecg,all,no 10-s window with lead II passing QC (75 windows)
+TRM231-RHC1,ecg,primary_set,missing lead(s): I
+TRM233-RHC1,ecg,primary_set,missing lead(s): I
+TRM234-RHC1,ecg,primary_set,missing lead(s): I
+TRM244-RHC1,ecg,primary_set,missing lead(s): V1
+TRM245-RHC1,ecg,primary_set,missing lead(s): V1
+TRM248-RHC1,ecg,primary_set,missing lead(s): V1
+TRM251-RHC1,ecg,primary_set,missing lead(s): V1
+TRM252-RHC1,ecg,all,lead II not in record
+TRM254-RHC1,ecg,all,no 10-s window with lead II passing QC (30 windows)
+TRM254-RHC1,ecg,primary_set,"no window with I, II and V1 all passing QC (30 windows)"
+TRM260-RHC1,ecg,primary_set,missing lead(s): I
+TRM262-RHC1,ecg,all,lead II not in record
+TRM265-RHC1,ecg,all,lead II not in record
+TRM267-RHC1,ecg,primary_set,missing lead(s): I
+TRM270-RHC1,ecg,primary_set,missing lead(s): I
+TRM276-RHC1,ecg,all,no 10-s window with lead II passing QC (30 windows)
+TRM276-RHC1,ecg,primary_set,"no window with I, II and V1 all passing QC (30 windows)"
+TRM277-RHC1,ecg,primary_set,missing lead(s): I
+TRM278-RHC1,ecg,primary_set,missing lead(s): I
+TRM279-RHC1,ecg,primary_set,"missing lead(s): I,V1"
+TRM281-RHC1,ecg,primary_set,missing lead(s): I
+TRM282-RHC1,ecg,primary_set,missing lead(s): I

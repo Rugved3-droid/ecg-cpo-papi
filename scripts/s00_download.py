@@ -1,6 +1,6 @@
 """Step 0.1a: mirror processed_data + meta_information of SCG-RHC v1.0.0 from PhysioNet.
 wget is unavailable on this machine and the /files/ directory index returns 502, so files are
-fetched individually from SHA256SUMS.txt and verified against it. raw_data/ and signal_preview/
+fetched individually from SHA256SUMS.txt and verified against it. raw_data/{macLabData,wearable_patch} and signal_preview/
 are skipped (not needed for Phase 0). Usage: python -I scripts/s00_download.py <dest_dir> [--headers-only]
 """
 import hashlib, sys, time, urllib.request
@@ -32,7 +32,7 @@ sums = dest / "SHA256SUMS.txt"
 if not sums.exists():
     fetch("SHA256SUMS.txt", sums)
 entries = [l.split(maxsplit=1) for l in sums.read_text().splitlines() if l.strip()]
-wanted = [(h, p.strip()) for h, p in entries if p.strip().startswith(("processed_data/", "meta_information/"))]
+wanted = [(h, p.strip()) for h, p in entries if p.strip().startswith(("processed_data/", "meta_information/", "raw_data/annotations/"))]
 if headers_only:
     wanted = [(h, p) for h, p in wanted if not p.endswith(".dat")]
 from concurrent.futures import ThreadPoolExecutor
