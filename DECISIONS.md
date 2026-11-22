@@ -35,3 +35,60 @@ Entries are dated. "User" = decision by the investigator. "Data" = a fact about 
 - **F2. BP provenance.** The only BP source is the line `BP (mmHg): S/D` in the annotation's intake header (copied to JSON `sbp`/`dbp`). No method or time is given, so it's treated as an intake (likely cuff) reading. JSON uses **−1 as a missing code** (TRM137-RHC1, TRM201-RHC1, TRM265-RHC1). TRM137-RHC1's annotation instead gives `MAP (mmHg): 90`. That value is used directly with `map_source = annotation_MAP`, since a MAP is what CPO needs and the annotation states it.
 - **F3. Some "baseline" phases were on inotropes.** TRM158-RHC2 (milrinone 0.4), TRM163-RHC1 (dobutamine 2), TRM267-RHC1 (dobutamine 1), TRM175-RHC1 (no Mac-Lab data), plus any others found by the label script. These are **kept, flagged `baseline_on_inotrope`**, and counted in the report. Whether to exclude them is left to you at protocol review.
 - **F4. Device/VAD/transplant status** (`Classification` = VAD/OHT; "s/p VAD", "CRT-D", "PPM", "ICD" in history) is **flagged, not excluded**. It affects CO (VAD) and rhythm (pacing).
+
+## 2026-11-21: after the Phase 0 report (before protocol dating)
+
+### D6. CI definition (User)
+**Primary CI = the dataset's thermodilution CI (`TDCIL/min/m^2`) as provided.** It reproduces Wang et al.'s 36 (CI < 2.2) and 15 (CI < 1.8) on the 73 first procedures. Mosteller CI (TD CO / Mosteller BSA) is a sensitivity analysis. `labels.csv`: `CI` = TDCI, `CI_mosteller` = sensitivity.
+
+### D7. ECG signal-quality filter (User)
+The primary SQI is beat-to-template correlation ≥ 0.66. zhao2018 ≠ "Unacceptable" is a sensitivity analysis.
+- User rationale: zhao2018 preferentially excludes wide-QRS patients, and QRS width plausibly relates to output.
+- Data note: at the window level, zhao2018 rejected narrow-QRS windows *more* often (28% vs 17% of lead II windows). At the patient level, adding it would remove 4 of the primary cohort, 3 of whom have QRS ≥ 120 ms (TRM152, TRM223, TRM255; plus TRM274, QRS 92 ms). The evidence for preferential exclusion is therefore weak and patient-level only.
+
+### D8. Exclusions (User)
+- **TRM137 (VAD) is excluded from all analyses** (CO isn't native cardiac output). Logged in `exclusions.csv`; `labels.csv` has `excluded_all`.
+- Primary cohort: 39 → **38**. TRM137 was in the I + II + V1 set.
+- TRM163 and TRM267 (baseline on inotrope) are kept in the primary analysis, with a pre-specified sensitivity analysis excluding them. Note: TRM267 has lead II only, so in the primary cohort this sensitivity removes only TRM163.
+
+### D9. Comparison with Wang et al. (User)
+- Report CO and CI Bland–Altman (bias, 95% LoA) over the full range and in their subgroups (reference CO < 6 L/min; CI < 2.2).
+- This is contextual, not head-to-head: cohorts and CV schemes differ (theirs n = 64, nested leave-pair-out, SCG + ECG + BMI; ours LOPO, ECG + age/sex).
+- Published numbers (abstract only; full text paywalled) from Wang J, Nouraie SM, Kelly NJ, Chan SY. *Deep Learning Predicts Cardiac Output from Seismocardiographic Signals in Heart Failure.* Am J Cardiol 2026;259:97–104 (online 2025), doi:10.1016/j.amjcard.2025.09.037:
+  - CO < 6 L/min: bias −0.01 L/min, LoA −0.88 to 0.87.
+  - CI < 2.2: bias 0.07 L/min/m², LoA −0.35 to 0.48.
+  - Full-range CO and CI: **placeholder** (not in the abstract).
+- Our model predicts CI < 2.2 (binary) and log PAPi. To give a Bland–Altman for CO/CI, a continuous CI (and CO) prediction from the same pipeline is needed; protocol S6 adds it.
+
+### D10. Blinded over-read (User)
+- `scripts/s05_overread_sheet.py` produces `overread/overread_sheet.csv` (rhythm, paced, bbb, comment), `overread/index.md` and `overread/plots/R##.png`, for all 63 ECG patients. Each plot shows up to 3 × 10-s strips + median beats.
+- Random review IDs, seed 20261121. The key is in `overread_key/review_key.csv`, outside the reviewer folder. No hemodynamics, labels, record IDs or automated calls are shown.
+- Pre-specified uses of the over-read:
+  - Paced status is a covariate in the primary model.
+  - Sensitivity analysis excludes any ventricular/BiV-paced patient.
+  - The over-read rhythm and BBB replace the automated calls as model features (automated calls are less reliable; phase0_report §5).
+
+### D11. PA plausibility rule (User, set before the investigator reviewed the 6 disagreement plots)
+Metadata PASP/PADP are primary unless PASP < 15 mmHg or PADP ≤ RAP. Then the trace values are used if the trace PA window passed shape QC; otherwise the patient is excluded from PAPi analyses.
+- "Passed shape QC" = `pa_trace_status == ok` (dwell found with ≥ 60% PA-like beats) and not `dwell_far_from_annotation`. This operationalisation is mine.
+- Result on primary rows:
+  - **TRM246-RHC1:** PADP 20 ≤ RAP 21. Trace 40.8/17.4 is used; PAPi 1.00 → 1.11. In the primary ECG cohort.
+  - **TRM254-RHC1:** PADP 27 = RAP 27. Trace 49.0/33.2 is used; PAPi 0.74 → 0.58. Not in any ECG cohort (no clean lead II window).
+  - No patient is excluded from PAPi by this rule.
+- **TRM259-RHC2 (metadata PA 16/5) isn't anyone's primary record** (TRM259's first procedure is RHC1), and it doesn't trigger the rule (16 ≥ 15; PADP 5 > RAP).
+- Note for the investigator: PADP ≤ RAP can be real (e.g. severe RV failure, pressure equalisation), so the rule may replace true values. Here the trace values are close to the metadata values in both cases.
+
+### D12. Foundation-model arm (User)
+**Dropped entirely.** It is removed from protocol.md.
+
+### D13. Disclosures (User)
+protocol.md gets a "Deviations and disclosures" section:
+- The exploratory correlations were seen before dating.
+- The D2 feature set is frozen.
+- The primary cohort is I + II + V1 (n = 38 after D8; the user's instruction said 39, but the exclusion of TRM137 makes it 38). The lead II set is sensitivity only.
+
+### D14. Targets (User)
+- Primary: **CI < 2.2** (binary, AUROC; 23/38 positives with TDCI) and **log(PAPi)** (continuous, Spearman ρ + MAE).
+- Secondary: **CPO < 0.8** (binary; 26/37) and CPO continuous, with the non-simultaneous-MAP limitation stated.
+
+**Gate:** no model is fit until the investigator confirms the over-read is complete and the protocol is dated.

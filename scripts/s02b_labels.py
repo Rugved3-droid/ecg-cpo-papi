@@ -137,13 +137,47 @@ for rid in recs:
 
 lab = pd.DataFrame(rows)
 lab["is_primary_label_row"] = lab.is_first_procedure & (lab.condition == "baseline")
+
+# ---- D6: primary CI = dataset thermodilution CI (TDCIL/min/m^2); Mosteller CI kept as sensitivity ----
+lab["CI_mosteller"] = lab["CI"]
+lab["CI"] = lab["CI_TD_meta"]
+lab["ci_source"] = np.where(lab.CI.notna(), "dataset_TDCI", "missing")
+
+# ---- D11: PA plausibility rule (baseline rows). Metadata primary unless PASP < 15 or PADP <= RAP; then use the
+# trace values if the trace PA window passed shape QC (status ok and not dwell_far_from_annotation), else no PAPi.
+lab["PAPi_meta_raw"] = lab["PAPi"]
+lab["pa_implausible_meta"] = (lab.condition == "baseline") & ((lab.PASP < 15) | (lab.PADP <= lab.RAP))
+lab["pa_source"] = np.where(lab.condition == "baseline", "metadata", "RHC_values.csv")
+for i, r in lab[lab.pa_implausible_meta].iterrows():
+    shape_ok = r.get("pa_trace_status") == "ok" and "dwell_far_from_annotation" not in str(r.get("pa_trace_flags", ""))
+    if shape_ok:
+        lab.loc[i, ["PASP_used", "PADP_used"]] = [r.PASP_trace, r.PADP_trace]
+        lab.loc[i, "pa_source"] = "trace (metadata implausible)"
+        lab.loc[i, "PAPi"] = (r.PASP_trace - r.PADP_trace) / r.RAP if r.RAP > 0 else np.nan
+    else:
+        lab.loc[i, "pa_source"] = "excluded (metadata implausible, trace failed shape QC)"
+        lab.loc[i, "PAPi"] = np.nan
+lab["PASP_used"] = lab.get("PASP_used", pd.Series(np.nan, index=lab.index)).fillna(lab.PASP)
+lab["PADP_used"] = lab.get("PADP_used", pd.Series(np.nan, index=lab.index)).fillna(lab.PADP)
+lab["log_PAPi"] = np.log(lab.PAPi.where(lab.PAPi > 0))
+
+# ---- D8: exclude VAD patient TRM137 from all analyses ----
+lab["excluded_all"] = lab.patient_id.eq("TRM137")
+lab["exclusion_reason"] = np.where(lab.excluded_all, "VAD (CO not native cardiac output); D8", "")
+
 for _, r in lab[lab.is_primary_label_row].iterrows():
-    for tgt, need in [("CI", ["CO", "bsa_m2"]), ("PAPi", ["PASP", "PADP", "RAP"]), ("CPO_W", ["MAP", "CO"])]:
+    if r.excluded_all:
+        excl.append(dict(record=r.record, stage="labels", target="all", reason=r.exclusion_reason)); continue
+    for tgt, need in [("CI", ["CI_TD_meta"]), ("PAPi", ["PASP_used", "PADP_used", "RAP"]), ("CPO_W", ["MAP", "CO"])]:
         if not np.isfinite(r[tgt]):
             miss = [n for n in need if not np.isfinite(r[n])]
-            excl.append(dict(record=r.record, stage="labels", target=tgt, reason="missing " + ",".join(miss) if miss else "RAP <= 0"))
+            reason = r.pa_source if tgt == "PAPi" and r.pa_source.startswith("excluded") else ("missing " + ",".join(miss) if miss else "RAP <= 0")
+            excl.append(dict(record=r.record, stage="labels", target=tgt, reason=reason))
 lab.to_csv("labels.csv", index=False)
-pd.DataFrame(excl, columns=["record", "stage", "target", "reason"]).to_csv("exclusions.csv", index=False)
+new = pd.DataFrame(excl, columns=["record", "stage", "target", "reason"])
+if Path("exclusions.csv").exists():  # keep rows written by later steps (e.g. stage=ecg from s03)
+    old = pd.read_csv("exclusions.csv"); new = pd.concat([new, old[old.stage != "labels"]])
+new.to_csv("exclusions.csv", index=False)
 p = lab[lab.is_primary_label_row]
 print(f"labels.csv: {len(lab)} rows ({(lab.condition=='baseline').sum()} baseline); primary rows {len(p)} patients")
 print("co_method:", p.co_method.value_counts().to_dict(), "| map_source:", p.map_source.value_counts().to_dict())
