@@ -121,7 +121,7 @@ Rerun the PAPi analysis using the raw metadata PA values for TRM246, with no ove
   - The 19 training-only encounters include both VAD encounters, 4 of 6 OHTx and all 3 NYHA-not-reported.
   - Their rhythm table shows 24 paced encounters (V-paced 14, AV-paced 9, A-paced 1). Our automated ECG called only 4 patients paced, which supports the over-read.
 
-### D20. OSF registration (User)
+### D20. OSF registration (User) — superseded by D30
 The protocol will be registered on OSF (osf.io) before any model is fit, and the registration DOI cited in the manuscript.
 **Gate (updated):** no modelling until (1) the over-read is complete, (2) the protocol is dated and (3) the OSF registration exists.
 
@@ -179,7 +179,7 @@ BBB is removed as a model feature and kept as descriptive only: 26/63 reads were
 
 The model uses rhythm only as sinus vs non-sinus, so reclassifying an "other" row changes the model only if it becomes "sinus".
 
-### D26. Exclusion: complex CHD with a systemic RV or single ventricle (User, 2026-11-22; structural, before any model fit, blinded to outcomes)
+### D26. Exclusion: complex CHD with a systemic RV or single ventricle (User, 2026-11-22; structural). Wording per D30: excluded on anatomical grounds (systemic RV after Mustard repair), decided before any model fit; this patient's hemodynamic values were visible in the Phase 0 report.
 - New exclusion criterion: "complex congenital heart disease with a systemic right ventricle or single-ventricle physiology".
 - **Excluded: TRM145 (R42).** History: "D-TGA s/p Blalock Hanlon & Mustard procedure, SSS s/p PM, aflutter s/p ablation, s/p atrial switch". After a Mustard switch the subpulmonary ventricle is the morphologic LV, so PAPi and RV-oriented ECG features aren't physiologically comparable.
 - Screen: all 73 patients' JSON `history of patient` and annotation `Notes:` were searched for Mustard, Senning, Fontan, Glenn, TGA/transposition, single/univentricular, HLHS/hypoplastic, systemic RV, Norwood, heterotaxy, atresia, DORV, ccTGA, Eisenmenger, and broader terms (congenital, CHD, tetralogy, Ebstein, truncus, AVSD). **Only TRM145 meets the criterion.** The regex is in `s02b_labels.py` and asserts that it finds only TRM145.
@@ -212,3 +212,9 @@ The model uses rhythm only as sinus vs non-sinus, so reclassifying an "other" ro
 
 ### D29. Rhythm "other" rows (User, 2026-11-22)
 All 8 "other" rows stay non-sinus. No reclassification.
+
+### D30. OSF dropped; git-commit freeze (User, 2026-11-22)
+- No OSF registration. The OSF line and DOI field are removed from protocol.md and replaced by: "Protocol frozen at git commit [hash], dated 2026-11-22, before any model was fit." D20 is superseded.
+- The gate is now (1) over-read complete and (2) protocol dated and frozen at a git commit.
+- D26 wording: "blinded to outcomes" becomes "excluded on anatomical grounds (systemic RV after Mustard repair), decided before any model fit; this patient's hemodynamic values were visible in the Phase 0 report." §1 and §9(f) are updated to match.
+- A commit can't contain its own hash. So v1.0 is the freeze commit, and a following header-only commit writes that hash into the header.

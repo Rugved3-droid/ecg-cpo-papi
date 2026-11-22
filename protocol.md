@@ -1,9 +1,9 @@
 # Pre-registration protocol (DRAFT for investigator review)
 
-**Status:** draft v0.6, regenerated 2026-11-22 after decisions D6–D29 (`DECISIONS.md`), with the over-read complete. **Not yet registered.**
-**Registration:** this protocol will be registered on OSF (osf.io) before any model is fit; the registration DOI will be cited in the manuscript.
-**Gate:** no model is fit until the investigator (1) confirms the blinded over-read is complete, (2) dates this protocol, and (3) the OSF registration exists.
-**Dated on:** ____________  **By:** ____________  **Frozen commit:** ____________  **Over-read completed on:** ____________  **OSF DOI:** ____________
+**Status:** draft v0.7 (pre-freeze), regenerated 2026-11-22 after decisions D6–D30 (`DECISIONS.md`), with the over-read complete. **Not yet registered.**
+**Freeze:** Protocol frozen at git commit [hash of this freeze commit], dated 2026-11-22, before any model was fit (D30).
+**Gate:** no model is fit until the investigator (1) confirms the blinded over-read is complete and (2) dates and freezes this protocol at a git commit (D30).
+**Dated on:** ____________  **By:** ____________  **Frozen commit:** ____________  **Over-read completed on:** ____________
 
 **Study question:** does a reduced-lead Mac-Lab ECG (I, II, V1) carry information about invasively measured cardiac index and right-heart function (PAPi), beyond heart rate, age, sex and ventricular pacing?
 **Data:** SCG-RHC v1.0.0 (PhysioNet, doi:10.13026/133d-pk11).
@@ -13,9 +13,9 @@
 
 ## 1. Cohort and unit of analysis
 - **Unit:** patient. Each patient's first available procedure (TRM153 → RHC2), baseline hemodynamics only.
-- **Excluded from all analyses** (structural, decided before any model fit, blinded to outcomes):
+- **Excluded from all analyses** (structural, decided before any model fit):
   - TRM137: VAD; CO is not native cardiac output (D8).
-  - Complex congenital heart disease with a systemic right ventricle or single-ventricle physiology (D26). This excludes TRM145 (d-TGA s/p Mustard atrial switch; the subpulmonary ventricle is the morphologic LV). A history screen of all 73 patients found no other case. Simple repaired shunts (TRM127 VSD, TRM166 ASD/PFO, TRM248 VSD) don't meet the criterion.
+  - Complex congenital heart disease with a systemic right ventricle or single-ventricle physiology (D26). This excludes TRM145 (d-TGA s/p Mustard atrial switch; the subpulmonary ventricle is the morphologic LV): excluded on anatomical grounds (systemic RV after Mustard repair), decided before any model fit; this patient's hemodynamic values were visible in the Phase 0 report. A history screen of all 73 patients found no other case. Simple repaired shunts (TRM127 VSD, TRM166 ASD/PFO, TRM248 VSD) don't meet the criterion.
 - **Primary analytic cohort:** patients with leads I, II and V1 passing QC — **n = 37**.
 - **Sensitivity cohort:** lead II set, **n = 61**. It contains all 37 and is used for sensitivity analyses only (D13).
 - **Kept in the primary analysis, flagged:** baseline on inotrope (TRM163 in the primary cohort; TRM267 in the lead II cohort only), OHT, device history.
@@ -173,7 +173,7 @@ Any post-hoc analysis is labelled post-hoc and can't alter the primary conclusio
 - **Pre-registration change 1 (pacing rule, D22, updated by D27):** V-paced = over-read ventricular/BiV OR (uncertain AND CRT or PPM in device history). ICD-only uncertain cases stay not paced. Made because of read quality (18/63 uncertain) and device plausibility, not outcomes. The "all uncertain = paced" sensitivity analysis (S5b) is kept. The PPM addition makes R16 (lead II cohort only) paced.
 - **Correction to one read (D27):** R55 paced BiV → ventricular, because the device history shows an ICD only, with no CRT. It's still paced, so the model is unaffected.
 - **Pre-registration change 2 (BBB, D23):** BBB is removed as a model feature and kept as descriptive only, because of read quality (26/63 uncertain). QRS duration stays in E.
-- **Pre-registration change 3 (exclusion, D26):** new criterion "complex congenital heart disease with a systemic right ventricle or single-ventricle physiology", which excludes TRM145 (R42; d-TGA s/p Mustard). This is a structural exclusion based on history, decided blinded to outcomes, and it reduces the primary cohort 38 → 37 and the lead II cohort 62 → 61. TRM145 was CI-negative (CI ≥ 2.2), so the primary CI < 2.2 count goes 23/38 → 23/37. TRM145 was also CPO-negative, so CPO < 0.8 goes 26/37 → 26/36. The criterion was prompted by the v0.5 check of over-read pacing against device history, where R42's BiV read didn't match its pacemaker history and the history showed the Mustard repair.
+- **Pre-registration change 3 (exclusion, D26):** new criterion "complex congenital heart disease with a systemic right ventricle or single-ventricle physiology", which excludes TRM145 (R42; d-TGA s/p Mustard). This patient was excluded on anatomical grounds (systemic RV after Mustard repair), decided before any model fit; this patient's hemodynamic values were visible in the Phase 0 report. The exclusion reduces the primary cohort 38 → 37 and the lead II cohort 62 → 61. TRM145 was CI-negative (CI ≥ 2.2), so the primary CI < 2.2 count goes 23/38 → 23/37. TRM145 was also CPO-negative, so CPO < 0.8 goes 26/37 → 26/36. The criterion was prompted by the v0.5 check of over-read pacing against device history, where R42's BiV read didn't match its pacemaker history and the history showed the Mustard repair.
 - **Rhythm (D29):** all 8 "other" reads stay non-sinus; none was reclassified.
 - All of these changes were made before any model was fit, and the investigator hadn't seen any model result.
 
