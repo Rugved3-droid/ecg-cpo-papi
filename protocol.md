@@ -1,21 +1,23 @@
 # Pre-registration protocol (DRAFT for investigator review)
 
-**Status:** draft v0.5, regenerated 2026-11-21 after decisions D6–D25 (`DECISIONS.md`), with the over-read complete. **Not yet registered.**
+**Status:** draft v0.6, regenerated 2026-11-22 after decisions D6–D29 (`DECISIONS.md`), with the over-read complete. **Not yet registered.**
 **Registration:** this protocol will be registered on OSF (osf.io) before any model is fit; the registration DOI will be cited in the manuscript.
 **Gate:** no model is fit until the investigator (1) confirms the blinded over-read is complete, (2) dates this protocol, and (3) the OSF registration exists.
 **Dated on:** ____________  **By:** ____________  **Frozen commit:** ____________  **Over-read completed on:** ____________  **OSF DOI:** ____________
 
 **Study question:** does a reduced-lead Mac-Lab ECG (I, II, V1) carry information about invasively measured cardiac index and right-heart function (PAPi), beyond heart rate, age, sex and ventricular pacing?
 **Data:** SCG-RHC v1.0.0 (PhysioNet, doi:10.13026/133d-pk11).
-**Inputs to this protocol:** the Phase 0 outputs (`labels.csv`, `ecg_features.csv`, `ecg_segments/`, `phase0_report.md`), the completed `overread/overread_sheet.csv`, and `DECISIONS.md` D1–D14 / F1–F4.
+**Inputs to this protocol:** the Phase 0 outputs (`labels.csv`, `ecg_features.csv`, `ecg_segments/`, `phase0_report.md`), the completed `overread/overread_sheet.csv`, and `DECISIONS.md` D1–D29 / F1–F4.
 
 ---
 
 ## 1. Cohort and unit of analysis
 - **Unit:** patient. Each patient's first available procedure (TRM153 → RHC2), baseline hemodynamics only.
-- **Excluded from all analyses:** TRM137 (VAD; CO is not native cardiac output) (D8).
-- **Primary analytic cohort:** patients with leads I, II and V1 passing QC — **n = 38**.
-- **Sensitivity cohort:** lead II set, **n = 62**. It contains all 38 and is used for sensitivity analyses only (D13).
+- **Excluded from all analyses** (structural, decided before any model fit, blinded to outcomes):
+  - TRM137: VAD; CO is not native cardiac output (D8).
+  - Complex congenital heart disease with a systemic right ventricle or single-ventricle physiology (D26). This excludes TRM145 (d-TGA s/p Mustard atrial switch; the subpulmonary ventricle is the morphologic LV). A history screen of all 73 patients found no other case. Simple repaired shunts (TRM127 VSD, TRM166 ASD/PFO, TRM248 VSD) don't meet the criterion.
+- **Primary analytic cohort:** patients with leads I, II and V1 passing QC — **n = 37**.
+- **Sensitivity cohort:** lead II set, **n = 61**. It contains all 37 and is used for sensitivity analyses only (D13).
 - **Kept in the primary analysis, flagged:** baseline on inotrope (TRM163 in the primary cohort; TRM267 in the lead II cohort only), OHT, device history.
 - **ECG input:** up to 3 QC-passing 10-s windows from the pre-intervention period. That is the whole record, or the first 5 min if the procedure included a challenge (F1). Features are the median over windows.
 - **Primary SQI:** beat-to-template correlation ≥ 0.66 (D7, D15).
@@ -24,16 +26,16 @@
   - zhao2018 is a sensitivity analysis (S3).
 
 ## 2. Targets
-Rule: a binary target needs ≥ 10 positives in the primary cohort; otherwise it is modelled as continuous. Counts below are for the primary cohort (n = 38) after D6, D8 and D11.
+Rule: a binary target needs ≥ 10 positives in the primary cohort; otherwise it is modelled as continuous. Counts below are for the primary cohort (n = 37) after D6, D8, D11 and D26.
 
 | Role | Target | Definition | Form / metric | Primary-cohort count |
 |---|---|---|---|---|
-| **Primary 1** | CI < 2.2 | dataset thermodilution CI, `TDCIL/min/m^2` (D6/D21: single method, clinical standard, avoids Fick's assumed VO2) | binary; **AUROC** | **23 / 38** (15 negatives) |
-| **Primary 2** | log(PAPi) | PAPi = (PASP − PADP)/RAP; PA pressures under plausibility rule D11 | continuous; **Spearman ρ + MAE** | all 38 (no threshold reaches 10 positives: < 1.85 = 6) |
-| Secondary | CPO < 0.8 | CPO = MAP × CO / 451; MAP = (SBP + 2·DBP)/3 from the intake BP | binary; AUROC | 26 / 37 |
-| Secondary | CPO | as above | continuous; Spearman ρ + MAE | 37 |
-| Secondary | CI < 1.8 | TDCI | binary; AUROC | 11 / 38 |
-| Secondary | CI | TDCI | continuous; Spearman ρ + MAE | 38 |
+| **Primary 1** | CI < 2.2 | dataset thermodilution CI, `TDCIL/min/m^2` (D6/D21: single method, clinical standard, avoids Fick's assumed VO2) | binary; **AUROC** | **23 / 37** (14 negatives) |
+| **Primary 2** | log(PAPi) | PAPi = (PASP − PADP)/RAP; PA pressures under plausibility rule D11 | continuous; **Spearman ρ + MAE** | all 37 (no threshold reaches 10 positives: < 1.85 = 6) |
+| Secondary | CPO < 0.8 | CPO = MAP × CO / 451; MAP = (SBP + 2·DBP)/3 from the intake BP | binary; AUROC | 26 / 36 |
+| Secondary | CPO | as above | continuous; Spearman ρ + MAE | 36 |
+| Secondary | CI < 1.8 | TDCI | binary; AUROC | 11 / 37 |
+| Secondary | CI | TDCI | continuous; Spearman ρ + MAE | 37 |
 
 CPO limitation, stated in advance: MAP comes from a single intake BP reading. Its method and time are unrecorded (likely cuff), and it is not simultaneous with CO. CPO is therefore secondary only (D3, D14).
 
@@ -43,13 +45,14 @@ D11 PA plausibility rule:
 - It affects TRM246 (trace used, in the primary cohort) and TRM254 (trace used, no ECG). Nobody is excluded.
 
 ## 3. Predictors
-**Over-read inputs (D10, D22–D24)**, from the blinded over-read (reader process disclosed in §9(f)). They are validated and derived by `scripts/s06_overread_apply.py` into `overread_derived.csv`.
-- **V-paced** (D22, a pre-registration change based on read quality) = over-read ventricular/BiV **or** (over-read "uncertain" **and** device history shows CRT).
-  - Device field: JSON `history of patient` plus the annotation `Notes:` line, matched on "CRT" (CRT-D / CRT-P). The two fields agree for every patient.
-  - Counts: primary cohort **8/38** (4 read V/BiV + 4 uncertain-with-CRT); lead II cohort **14/62**.
-  - Sensitivity S5b (D16, kept): every "uncertain" counts as paced. Primary 12/38; lead II 22/62.
-- **Rhythm:** sinus vs non-sinus (AF/flutter/other), binary. Primary cohort: sinus 27, AF 6, other 5.
-- **BBB:** **descriptive only; not a model feature** (D23). In the primary cohort: none 22, uncertain 15, RBBB 1. With only I/II/V1, 26/63 reads were "uncertain". QRS duration stays in the model.
+**Over-read inputs (D10, D22–D27, D29)**, from the blinded over-read (reader process disclosed in §9(f)). They are validated and derived by `scripts/s06_overread_apply.py` into `overread_derived.csv`.
+- **V-paced** (D22 as updated by D27; pre-registration changes based on read quality) = over-read ventricular/BiV **or** (over-read "uncertain" **and** device history shows CRT **or** PPM). ICD-only "uncertain" cases are not paced.
+  - Device field: JSON `history of patient` plus the annotation `Notes:` line, regex `CRT|PPM|PM` (CRT-D / CRT-P / permanent pacemaker). The two fields agree for every patient.
+  - R55 is corrected from BiV to ventricular (ICD only, no CRT; D27). It is still paced. The correction is applied in `s06_overread_apply.py`; the filled sheet is left as read.
+  - Counts: primary cohort **7/37** (2 BiV + 1 ventricular + 4 uncertain-with-CRT); lead II cohort **14/61** (2 BiV + 2 ventricular + 9 uncertain-with-CRT + 1 uncertain-with-PPM).
+  - Sensitivity S5b (D16, kept): every "uncertain" counts as paced. Primary 11/37; lead II 21/61.
+- **Rhythm:** sinus vs non-sinus (AF/flutter/other), binary. All 8 "other" reads stay non-sinus (D29). Primary cohort: sinus 27, AF 6, other 4.
+- **BBB:** **descriptive only; not a model feature** (D23). In the primary cohort: none 22, uncertain 14, RBBB 1. With only I/II/V1, 26/63 reads were "uncertain". QRS duration stays in the model.
 
 **Baseline model (B):** HR (ECG), age, sex, V-paced.
 **ECG-feature model (E):** B + the D2 features, frozen as specified (D13):
@@ -89,15 +92,15 @@ Automated interval definitions are fixed by `scripts/s03_ecg.py` at the frozen c
 - **Holm correction across the 2 primary targets**, at α = 0.05.
 - **Required alongside H1:** E's permutation p < 0.05 for that target.
 
-Expected precision at n = 38 (23/15), by Hanley–McNeil: an AUROC of 0.70 has a 95% CI half-width of about ±0.17. Only large effects are detectable. This is a feasibility study.
+Expected precision at n = 37 (23/14), by Hanley–McNeil: an AUROC of 0.70 has a 95% CI half-width of about ±0.17. Only large effects are detectable. This is a feasibility study.
 
 ## 7. Secondary and sensitivity analyses
 All of these are reported in full. None can change the primary conclusion.
-- **S1 Lead II only:** E2 vs B in the lead II cohort (n = 62), and E2 vs E in the primary cohort (paired).
+- **S1 Lead II only:** E2 vs B in the lead II cohort (n = 61), and E2 vs E in the primary cohort (paired).
 - **S2 Secondary targets:** CPO < 0.8, CPO continuous, CI continuous, CI < 1.8.
-- **S3 SQI:** additionally require zhao2018 ≠ "Unacceptable". The primary cohort becomes 34 (TRM152, TRM223, TRM255 and TRM274 lost; TRM137 already excluded).
+- **S3 SQI:** additionally require zhao2018 ≠ "Unacceptable". The primary cohort becomes 33 (TRM152, TRM223, TRM255 and TRM274 lost; TRM137 and TRM145 already excluded).
 - **S4 Inotropes:** exclude baseline-on-inotrope patients (TRM163 from the primary cohort; TRM163 and TRM267 from the lead II cohort).
-- **S5a Pacing exclusion:** exclude any patient over-read as ventricular- or BiV-paced (D10; 4 in the primary cohort, 5 in lead II). The definition is the over-read call, not the D22 rule.
+- **S5a Pacing exclusion:** exclude any patient over-read as ventricular- or BiV-paced (D10; 3 in the primary cohort, 4 in lead II, after the R55 correction). The definition is the over-read call, not the D27 rule.
 - **S5b Pacing coding:** count every over-read "uncertain" as V-paced in the B and E covariate, regardless of device history (D16).
 - **S8 PA override:** rerun the log(PAPi) analysis using TRM246's raw metadata PA values, with no D11 override (PAPi 1.00 instead of 1.11) (D18). TRM254 has no ECG, so it isn't affected.
 - **S6 CI definition:** use Mosteller CI (TD CO / Mosteller BSA) instead of dataset TDCI (D6).
@@ -105,8 +108,8 @@ All of these are reported in full. None can change the primary conclusion.
   - **Reference definition, used only within S7 (D21):** Wang et al.'s. CO = mean(Fick, TD) when both exist, else whichever exists (`CO_wang_ref`). CI = that CO / Mosteller BSA (`CI_wang_ref`; their BSA formula is unstated). Everywhere else in this protocol, CI is the dataset TDCI.
   - Fit E as ridge regressions for continuous `CI_wang_ref` and continuous `CO_wang_ref` with the same nested LOPO pipeline. Report Bland–Altman (bias, 95% LoA) of the LOPO predictions vs those reference values:
     - (a) over the full range
-    - (b) in the subgroup with reference CO < 6 L/min (primary cohort: 33/38)
-    - (c) in the subgroup with reference CI < 2.2 L/min/m² (24/38)
+    - (b) in the subgroup with reference CO < 6 L/min (primary cohort: 32/37)
+    - (c) in the subgroup with reference CI < 2.2 L/min/m² (24/37)
   - Our results are also reported for the subgroup with reference CI < 1.8, matching their Table 2.
   - Present these next to the published values (Wang et al., Table 2, verbatim; units L/min for CO, L/min/m² for CI):
 
@@ -124,7 +127,7 @@ All of these are reported in full. None can change the primary conclusion.
     Source: Wang J, Nouraie SM, Kelly NJ, Chan SY. *Deep Learning Predicts Cardiac Output from Seismocardiographic Signals in Heart Failure.* Am J Cardiol 2026;259:97–104, doi:10.1016/j.amjcard.2025.09.037. Taken from Table 2 of the PMC author manuscript.
   - To match their table, we also report RMSE, RMSE% and Pearson r.
   - **This comparison is contextual, not head-to-head.**
-    - Cohort and unit: theirs is 64 validation-test *encounters* from 83, with 19 training-only encounters including both VAD encounters and 4 of 6 OHTx. Ours is 38 patients, first procedure only.
+    - Cohort and unit: theirs is 64 validation-test *encounters* from 83, with 19 training-only encounters including both VAD encounters and 4 of 6 OHTx. Ours is 37 patients, first procedure only.
     - CV: theirs is encounter-level, target-matched, nested leave-pair-out, so repeat encounters of one patient can fall on both sides of a split. Ours is patient-level LOPO.
     - Inputs: triaxial SCG + single-lead patch ECG + BMI vs Mac-Lab I/II/V1 + age/sex.
     - Model class: a deep CNN on 30-s segments, averaged per encounter, vs ridge on ECG features.
@@ -149,17 +152,17 @@ Any post-hoc analysis is labelled post-hoc and can't alter the primary conclusio
 - rhythm comes from the blinded over-read instead of the automated call (D10);
 - the BBB pattern is removed as a feature (D23; 26/63 reads "uncertain" with leads I/II/V1 only).
 
-**(c) Cohort roles are fixed.** The primary cohort stays I + II + V1 (n = 38 after the TRM137 exclusion; 39 before it). The lead II set (n = 62) is sensitivity only.
+**(c) Cohort roles are fixed.** The primary cohort stays I + II + V1 (n = 37 after the TRM137 and TRM145 exclusions; 39 before them). The lead II set (n = 61) is sensitivity only.
 
 **(d) Other pre-dating knowledge:**
 - Phase 0 showed ρ(HR, CI) ≈ +0.09 and ρ(HR, SV) ≈ −0.45.
 - The CI < 2.2 counts were known when the threshold was chosen. The threshold was set by the ≥ 10-positives rule and clinical convention, not by any model result.
 - D6 (dataset TDCI as primary CI) was originally chosen partly because TDCI on our 73 first procedures gave the same counts (36 / 15) as Wang et al. Their full text (read afterwards) shows those counts are from their 64-encounter validation set, with an averaged-Fick/TD-CO CI, so the match was coincidental (D19).
 - D6 was then reconfirmed with a new rationale, which supersedes the original: a single measurement method; thermodilution is the clinical standard; Fick typically uses an assumed VO2 (D21). Both rationales are logged.
-- Under Wang's definition, the primary-cohort CI < 2.2 count would be 24 instead of 23 (phase0_report §3b). That definition is used only in S7.
+- Under Wang's definition, the primary-cohort CI < 2.2 count would be 24/37 instead of 23/37 (phase0_report §3b). That definition is used only in S7.
 - The D11 PA rule was set before the investigator reviewed the 6 trace/metadata disagreement plots.
 
-**(f) Over-read: reader process and pre-registration changes** (D22–D24)
+**(f) Over-read: reader process and pre-registration changes** (D22–D27, D29)
 - **Reader disclosure:** Rhythm, pacing and BBB were read by an isolated AI session with access only to the blinded plots (no IDs, hemodynamics or automated calls). All 63 calls were then reviewed and accepted by the investigator (R.P.), who was also blinded to hemodynamics. The review was not independent of the AI calls, so no inter-rater agreement is reported.
 - **Results (all 63):**
   - rhythm: 47 sinus / 8 AF / 8 other
@@ -167,9 +170,12 @@ Any post-hoc analysis is labelled post-hoc and can't alter the primary conclusio
   - BBB: 36 none / 26 uncertain / 1 RBBB (R43)
   - reader confidence: 14 high / 25 medium / 24 low
 - **Validation:** the sheet passed allowed-value validation with no violations (`outputs/overread_validation.txt`).
-- **Pre-registration change 1 (pacing rule, D22):** V-paced = over-read ventricular/BiV OR (uncertain AND CRT in device history). Made because of read quality (18/63 uncertain), not outcomes. The "all uncertain = paced" sensitivity analysis (S5b) is kept.
+- **Pre-registration change 1 (pacing rule, D22, updated by D27):** V-paced = over-read ventricular/BiV OR (uncertain AND CRT or PPM in device history). ICD-only uncertain cases stay not paced. Made because of read quality (18/63 uncertain) and device plausibility, not outcomes. The "all uncertain = paced" sensitivity analysis (S5b) is kept. The PPM addition makes R16 (lead II cohort only) paced.
+- **Correction to one read (D27):** R55 paced BiV → ventricular, because the device history shows an ICD only, with no CRT. It's still paced, so the model is unaffected.
 - **Pre-registration change 2 (BBB, D23):** BBB is removed as a model feature and kept as descriptive only, because of read quality (26/63 uncertain). QRS duration stays in E.
-- Both changes were made before any model was fit, and the investigator hadn't seen any model result.
+- **Pre-registration change 3 (exclusion, D26):** new criterion "complex congenital heart disease with a systemic right ventricle or single-ventricle physiology", which excludes TRM145 (R42; d-TGA s/p Mustard). This is a structural exclusion based on history, decided blinded to outcomes, and it reduces the primary cohort 38 → 37 and the lead II cohort 62 → 61. TRM145 was CI-negative (CI ≥ 2.2), so the primary CI < 2.2 count goes 23/38 → 23/37. TRM145 was also CPO-negative, so CPO < 0.8 goes 26/37 → 26/36. The criterion was prompted by the v0.5 check of over-read pacing against device history, where R42's BiV read didn't match its pacemaker history and the history showed the Mustard repair.
+- **Rhythm (D29):** all 8 "other" reads stay non-sinus; none was reclassified.
+- All of these changes were made before any model was fit, and the investigator hadn't seen any model result.
 
 **(e) Methods departures from the original brief:**
 - neurokit2 R-peak detection and DWT delineation were replaced by a polarity-independent detector and template delineation (`s03_ecg.py`). neurokit2 failed on wide, negative QRS complexes.

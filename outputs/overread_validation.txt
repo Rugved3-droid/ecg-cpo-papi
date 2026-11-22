@@ -2,5 +2,8 @@ rows: 63; duplicate review IDs: 0
 allowed-value violations: none
 missing columns: none
 generated columns unchanged: True
-device field: JSON 'history of patient' + annotation 'Notes:' (regex CRT); patients with CRT history: 19/63
-vpaced (all 63): 15 = {'not_paced': 48, 'uncertain+CRT_history': 10, 'overread_BiV': 4, 'overread_ventricular': 1}; vpaced_sens: 23
+correction: R55 paced BiV -> ventricular (ICD only, no CRT in device history; D27)
+device field: JSON 'history of patient' + annotation 'Notes:' (regex CRT|PPM|PM); CRT 19/63, PPM 2/63
+vpaced (all 63): 16 = {'not_paced': 47, 'uncertain+CRT_history': 10, 'overread_BiV': 3, 'overread_ventricular': 2, 'uncertain+PPM_history': 1}; vpaced_sens: 23
+[primary I+II+V1] n=37; vpaced 7 {'uncertain+CRT_history': 4, 'overread_BiV': 2, 'overread_ventricular': 1}; vpaced_sens 11; S5a read V/BiV 3; rhythm {'sinus': 27, 'AF': 6, 'other': 4}; bbb {'none': 22, 'uncertain': 14, 'RBBB': 1}; CI<2.2 23/37; CI<1.8 11/37; CPO<0.8 26/36; PAPi n 37, PAPi<1.85 6; CI_wang<2.2 24/37; CI_wang<1.8 12; CO_wang<6 32/37; inotrope ['TRM163']
+[lead II] n=61; vpaced 14 {'uncertain+CRT_history': 9, 'overread_ventricular': 2, 'overread_BiV': 2, 'uncertain+PPM_history': 1}; vpaced_sens 21; S5a read V/BiV 4; rhythm {'sinus': 46, 'AF': 8, 'other': 7}; bbb {'none': 36, 'uncertain': 24, 'RBBB': 1}; CI<2.2 30/61; CI<1.8 13/61; CPO<0.8 32/60; PAPi n 61, PAPi<1.85 8; CI_wang<2.2 33/61; CI_wang<1.8 14; CO_wang<6 50/61; inotrope ['TRM163', 'TRM267']

@@ -165,7 +165,7 @@ BBB is removed as a model feature and kept as descriptive only: 26/63 reads were
   - BBB 36/26/1
   - confidence 14/25/24
 
-### D25. Rhythm "other": the 8 rows, for possible reclassification (pending investigator)
+### D25. Rhythm "other": the 8 rows (resolved by D29: no reclassification)
 | ID | leads | paced read | conf | reader's reason |
 |---|---|---|---|---|
 | R03 | I+II+V1 | uncertain | low | Regular ~80 wide-complex; negative I and II with tall R in V1 (LV/BiV-paced-like); P waves not consistently seen; no spikes |
@@ -178,3 +178,37 @@ BBB is removed as a model feature and kept as descriptive only: 26/63 reads were
 | R53 | I+II+V1 | BiV | low | Sharp negative spikes in lead I just before each wide QRS; tall R in V1 with negative II (BiV/LV-paced-like); no P waves seen |
 
 The model uses rhythm only as sinus vs non-sinus, so reclassifying an "other" row changes the model only if it becomes "sinus".
+
+### D26. Exclusion: complex CHD with a systemic RV or single ventricle (User, 2026-11-22; structural, before any model fit, blinded to outcomes)
+- New exclusion criterion: "complex congenital heart disease with a systemic right ventricle or single-ventricle physiology".
+- **Excluded: TRM145 (R42).** History: "D-TGA s/p Blalock Hanlon & Mustard procedure, SSS s/p PM, aflutter s/p ablation, s/p atrial switch". After a Mustard switch the subpulmonary ventricle is the morphologic LV, so PAPi and RV-oriented ECG features aren't physiologically comparable.
+- Screen: all 73 patients' JSON `history of patient` and annotation `Notes:` were searched for Mustard, Senning, Fontan, Glenn, TGA/transposition, single/univentricular, HLHS/hypoplastic, systemic RV, Norwood, heterotaxy, atresia, DORV, ccTGA, Eisenmenger, and broader terms (congenital, CHD, tetralogy, Ebstein, truncus, AVSD). **Only TRM145 meets the criterion.** The regex is in `s02b_labels.py` and asserts that it finds only TRM145.
+- Simple shunt lesions were seen but **don't meet the criterion** and stay in: TRM127 (VSD repair), TRM166 (ASD/PFO closure), TRM248 (VSD).
+- Implemented in `s02b_labels.py` (`excluded_all`, `exclusions.csv`). Cohorts: primary 38 → **37**, lead II 62 → **61**, all labelled patients 72 → 71.
+
+### D27. Pacing rule update (User, 2026-11-22; supersedes D22's device criterion)
+- V-paced = over-read ventricular/BiV **or** (over-read "uncertain" **and** device history shows CRT **or PPM**).
+- Device field unchanged (JSON `history of patient` + annotation `Notes:`). Regex `CRT|PPM|\bPM\b`.
+  - The only "PM" match is TRM145 ("s/p PM"), which is excluded.
+  - PPM history: TRM198 (R15, read "none", stays not paced) and TRM278 (R16, read "uncertain", **now paced**; lead II cohort only).
+- ICD-only "uncertain" cases (R03, R05, etc.) stay not paced. S5b (all uncertain = paced) still covers them.
+- **R55 (TRM222) relabelled paced BiV → ventricular** (ICD only, no CRT). It's applied as a logged correction in `s06_overread_apply.py`; the filled sheet is left as read. Still paced, so V-paced is unchanged.
+- Counts (excluded patients dropped):
+
+  | | V-paced (D27) | S5b all-uncertain | S5a read V/BiV |
+  |---|---|---|---|
+  | primary (n = 37) | **7** (2 BiV R28/R53, 1 V R55, 4 uncertain+CRT) | 11 | 3 |
+  | lead II (n = 61) | **14** (2 BiV, 2 V R44/R55, 9 uncertain+CRT, 1 uncertain+PPM R16) | 21 | 4 |
+  | all 63 read | 16 (incl. R25/TRM137 and R42/TRM145, both excluded) | 23 | — |
+
+### D28. Recomputed primary-cohort counts after D26 (n = 37)
+- CI < 2.2 (TDCI): **23 / 37** (14 negatives). CI < 1.8: 11 / 37. TRM145 was CI-negative.
+- CPO < 0.8: **26 / 36** (TRM201 has no BP).
+- log(PAPi): 37; PAPi < 1.85 = 6.
+- Rhythm (over-read): sinus 27, AF 6, other 4. BBB (descriptive): none 22, uncertain 14, RBBB 1.
+- S3 (zhao2018): 37 → 33. S4: TRM163. S7 Wang reference: CI < 2.2 24/37, CI < 1.8 12/37, CO < 6 32/37.
+- Lead II (n = 61): CI < 2.2 30/61, CPO < 0.8 32/60.
+- Source: `outputs/overread_validation.txt`, `phase0_report.md`.
+
+### D29. Rhythm "other" rows (User, 2026-11-22)
+All 8 "other" rows stay non-sinus. No reclassification.

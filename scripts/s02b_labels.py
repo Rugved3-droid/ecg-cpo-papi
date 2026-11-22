@@ -167,9 +167,16 @@ lab["PASP_used"] = lab.get("PASP_used", pd.Series(np.nan, index=lab.index)).fill
 lab["PADP_used"] = lab.get("PADP_used", pd.Series(np.nan, index=lab.index)).fillna(lab.PADP)
 lab["log_PAPi"] = np.log(lab.PAPi.where(lab.PAPi > 0))
 
-# ---- D8: exclude VAD patient TRM137 from all analyses ----
-lab["excluded_all"] = lab.patient_id.eq("TRM137")
-lab["exclusion_reason"] = np.where(lab.excluded_all, "VAD (CO not native cardiac output); D8", "")
+# ---- structural exclusions from all analyses (decided before any model fit, blinded to outcomes) ----
+# D8: VAD (CO not native cardiac output). D26: complex congenital heart disease with a systemic RV or
+# single-ventricle physiology. History screened with the D26 regex below; only TRM145 (d-TGA s/p Mustard) met it.
+EXCLUDE_ALL = {"TRM137": "VAD (CO not native cardiac output); D8",
+               "TRM145": "complex CHD: d-TGA s/p Mustard atrial switch, systemic RV (subpulmonary ventricle is morphologic LV); D26"}
+D26_SCREEN = r"(?i)mustard|senning|fontan|glenn|transposition|TGA|single.?ventric|univentric|hypoplastic|HLHS|systemic (?:RV|right)|norwood|heterotaxy|atresia|DORV|double.?outlet|ccTGA|eisenmenger"
+_hit = lab[lab.is_primary_label_row & lab.history.fillna("").str.contains(D26_SCREEN, regex=True)].patient_id.tolist()
+assert set(_hit) == {"TRM145"}, f"D26 screen found new candidates: {_hit}"
+lab["excluded_all"] = lab.patient_id.isin(list(EXCLUDE_ALL))
+lab["exclusion_reason"] = lab.patient_id.map(EXCLUDE_ALL).fillna("")
 
 for _, r in lab[lab.is_primary_label_row].iterrows():
     if r.excluded_all:

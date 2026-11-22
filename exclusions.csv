@@ -1,5 +1,6 @@
 record,stage,target,reason
 TRM137-RHC1,labels,all,VAD (CO not native cardiac output); D8
+TRM145-RHC1,labels,all,"complex CHD: d-TGA s/p Mustard atrial switch, systemic RV (subpulmonary ventricle is morphologic LV); D26"
 TRM201-RHC1,labels,CPO_W,missing MAP
 TRM265-RHC1,labels,CPO_W,missing MAP
 TRM127-RHC1,ecg,primary_set,missing lead(s): V1
