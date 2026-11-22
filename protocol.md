@@ -1,6 +1,6 @@
 # Pre-registration protocol (DRAFT for investigator review)
 
-**Status:** draft v0.3, regenerated 2026-11-21 after decisions D6–D20 (`DECISIONS.md`). **Not yet registered.**
+**Status:** draft v0.4, regenerated 2026-11-21 after decisions D6–D21 (`DECISIONS.md`). **Not yet registered.**
 **Registration:** this protocol will be registered on OSF (osf.io) before any model is fit; the registration DOI will be cited in the manuscript.
 **Gate:** no model is fit until the investigator (1) confirms the blinded over-read is complete, (2) dates this protocol, and (3) the OSF registration exists.
 **Dated on:** ____________  **By:** ____________  **Frozen commit:** ____________  **Over-read completed on:** ____________  **OSF DOI:** ____________
@@ -28,7 +28,7 @@ Rule: a binary target needs ≥ 10 positives in the primary cohort; otherwise it
 
 | Role | Target | Definition | Form / metric | Primary-cohort count |
 |---|---|---|---|---|
-| **Primary 1** | CI < 2.2 | dataset thermodilution CI, `TDCIL/min/m^2` (D6; see §9(d) and D19) | binary; **AUROC** | **23 / 38** (15 negatives) |
+| **Primary 1** | CI < 2.2 | dataset thermodilution CI, `TDCIL/min/m^2` (D6/D21: single method, clinical standard, avoids Fick's assumed VO2) | binary; **AUROC** | **23 / 38** (15 negatives) |
 | **Primary 2** | log(PAPi) | PAPi = (PASP − PADP)/RAP; PA pressures under plausibility rule D11 | continuous; **Spearman ρ + MAE** | all 38 (no threshold reaches 10 positives: < 1.85 = 6) |
 | Secondary | CPO < 0.8 | CPO = MAP × CO / 451; MAP = (SBP + 2·DBP)/3 from the intake BP | binary; AUROC | 26 / 37 |
 | Secondary | CPO | as above | continuous; Spearman ρ + MAE | 37 |
@@ -98,10 +98,11 @@ All of these are reported in full. None can change the primary conclusion.
 - **S8 PA override:** rerun the log(PAPi) analysis using TRM246's raw metadata PA values, with no D11 override (PAPi 1.00 instead of 1.11) (D18). TRM254 has no ECG, so it isn't affected.
 - **S6 CI definition:** use Mosteller CI (TD CO / Mosteller BSA) instead of dataset TDCI (D6).
 - **S7 Contextual comparison with Wang et al. (D9):**
-  - Fit E as ridge regressions for continuous CI (TDCI) and continuous CO (thermodilution) with the same nested LOPO pipeline. Report Bland–Altman (bias, 95% LoA) of the LOPO predictions vs measured values:
+  - **Reference definition, used only within S7 (D21):** Wang et al.'s. CO = mean(Fick, TD) when both exist, else whichever exists (`CO_wang_ref`). CI = that CO / Mosteller BSA (`CI_wang_ref`; their BSA formula is unstated). Everywhere else in this protocol, CI is the dataset TDCI.
+  - Fit E as ridge regressions for continuous `CI_wang_ref` and continuous `CO_wang_ref` with the same nested LOPO pipeline. Report Bland–Altman (bias, 95% LoA) of the LOPO predictions vs those reference values:
     - (a) over the full range
-    - (b) in the subgroup with reference CO < 6 L/min
-    - (c) in the subgroup with reference CI < 2.2 L/min/m²
+    - (b) in the subgroup with reference CO < 6 L/min (primary cohort: 33/38)
+    - (c) in the subgroup with reference CI < 2.2 L/min/m² (24/38)
   - Our results are also reported for the subgroup with reference CI < 1.8, matching their Table 2.
   - Present these next to the published values (Wang et al., Table 2, verbatim; units L/min for CO, L/min/m² for CI):
 
@@ -123,7 +124,7 @@ All of these are reported in full. None can change the primary conclusion.
     - CV: theirs is encounter-level, target-matched, nested leave-pair-out, so repeat encounters of one patient can fall on both sides of a split. Ours is patient-level LOPO.
     - Inputs: triaxial SCG + single-lead patch ECG + BMI vs Mac-Lab I/II/V1 + age/sex.
     - Model class: a deep CNN on 30-s segments, averaged per encounter, vs ridge on ECG features.
-    - Reference values: theirs are CO = mean of Fick and TD (when both exist) and CI = that CO / BSA. Ours are TD CO and the dataset TDCI (D6, D19).
+    - Reference values: S7 uses their definition (D21), but their BSA formula is unstated (we use Mosteller), and their reference values are computed on a different encounter set.
     - Ridge predictions shrink toward the cohort mean, so a positive bias in the low-output subgroups is expected by construction.
     - These caveats are reported with the numbers.
 - **Dropped:** vasodilator Δ-tracking (D5); foundation-model embeddings (D12).
@@ -147,7 +148,9 @@ Any post-hoc analysis is labelled post-hoc and can't alter the primary conclusio
 **(d) Other pre-dating knowledge:**
 - Phase 0 showed ρ(HR, CI) ≈ +0.09 and ρ(HR, SV) ≈ −0.45.
 - The CI < 2.2 counts were known when the threshold was chosen. The threshold was set by the ≥ 10-positives rule and clinical convention, not by any model result.
-- D6 (dataset TDCI as primary CI) was chosen partly because TDCI on our 73 first procedures gave the same counts (36 / 15) as Wang et al. Their full text (read afterwards) shows those counts are from their 64-encounter validation set, with an averaged-Fick/TD-CO CI. The match was therefore coincidental (D19). D6 is retained as the investigator's decision. *[Investigator: confirm D6 or switch to averaged-CO CI before dating.]*
+- D6 (dataset TDCI as primary CI) was originally chosen partly because TDCI on our 73 first procedures gave the same counts (36 / 15) as Wang et al. Their full text (read afterwards) shows those counts are from their 64-encounter validation set, with an averaged-Fick/TD-CO CI, so the match was coincidental (D19).
+- D6 was then reconfirmed with a new rationale, which supersedes the original: a single measurement method; thermodilution is the clinical standard; Fick typically uses an assumed VO2 (D21). Both rationales are logged.
+- Under Wang's definition, the primary-cohort CI < 2.2 count would be 24 instead of 23 (phase0_report §3b). That definition is used only in S7.
 - The D11 PA rule was set before the investigator reviewed the 6 trace/metadata disagreement plots.
 
 **(e) Methods departures from the original brief:**

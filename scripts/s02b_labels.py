@@ -142,6 +142,12 @@ lab["is_primary_label_row"] = lab.is_first_procedure & (lab.condition == "baseli
 lab["CI_mosteller"] = lab["CI"]
 lab["CI"] = lab["CI_TD_meta"]
 lab["ci_source"] = np.where(lab.CI.notna(), "dataset_TDCI", "missing")
+# D21: Wang et al. reference definition, used ONLY in S7 (contextual comparison).
+# CO = mean(Fick, TD) when both > 0, else whichever exists; CI = that CO / BSA (Mosteller; their BSA formula is unstated).
+_both = lab.CO_TD.gt(0) & lab.CO_FICK.gt(0)
+lab["CO_wang_ref"] = np.where(_both, (lab.CO_TD + lab.CO_FICK) / 2, np.where(lab.CO_TD.gt(0), lab.CO_TD, np.where(lab.CO_FICK.gt(0), lab.CO_FICK, np.nan)))
+lab["CI_wang_ref"] = lab.CO_wang_ref / lab.bsa_m2
+lab["co_wang_ref_source"] = np.where(_both, "mean_fick_td", np.where(lab.CO_TD.gt(0), "td_only", np.where(lab.CO_FICK.gt(0), "fick_only", "missing")))
 
 # ---- D11: PA plausibility rule (baseline rows). Metadata primary unless PASP < 15 or PADP <= RAP; then use the
 # trace values if the trace PA window passed shape QC (status ok and not dwell_far_from_annotation), else no PAPi.

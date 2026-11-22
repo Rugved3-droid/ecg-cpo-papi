@@ -124,3 +124,17 @@ Rerun the PAPi analysis using the raw metadata PA values for TRM246, with no ove
 ### D20. OSF registration (User)
 The protocol will be registered on OSF (osf.io) before any model is fit, and the registration DOI cited in the manuscript.
 **Gate (updated):** no modelling until (1) the over-read is complete, (2) the protocol is dated and (3) the OSF registration exists.
+
+## 2026-11-21: protocol v0.3 → v0.4
+
+### D21. CI definition, final (User; the investigator called this "D20", renumbered because D20 is already the OSF decision)
+- **D6 stands: the dataset TDCI (`TDCIL/min/m^2`) is the primary CI.** New rationale: a single measurement method; thermodilution is the clinical standard; and Fick typically relies on an assumed VO2.
+- **D6's original rationale ("reproduces Wang et al.'s 36 / 15") is superseded per D19.** Both are kept in this log.
+- **Wang et al.'s reference definition is used ONLY within S7** (the contextual comparison), so that comparison matches their reference:
+  - CO = mean(Fick, TD) when both > 0, else whichever exists
+  - CI = that CO / BSA (Mosteller; their BSA formula is not stated)
+  - `labels.csv` columns: `CO_wang_ref`, `CI_wang_ref`, `co_wang_ref_source`
+- N and counts under both definitions are in `phase0_report.md` §3b. Primary cohort (n = 38):
+  - CI < 2.2: TDCI 23 vs Wang reference 24 (3 patients change class)
+  - CI < 1.8: 11 vs 12
+  - Wang reference CO < 6 L/min: 33

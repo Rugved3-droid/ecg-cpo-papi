@@ -92,6 +92,23 @@ for v, t in thr:
 w(md(pd.DataFrame(crow))); w()
 w("**The primary-set column is the real analytic N** (D1). Rule from the brief: a binary target needs ≥ 10 positives, otherwise it is modelled as continuous."); w()
 
+w("### 3b. CI under both definitions (D21)"); w()
+w("Primary analyses use the dataset TDCI. Wang et al.'s reference definition, mean(Fick, TD) CO / Mosteller BSA, is used **only** in S7 (the contextual comparison). Cohorts below exclude TRM137.")
+w()
+rows_ = []
+for nm, c in [("all patients", P), ("primary set I+II+V1", prim), ("lead II set", l2)]:
+    for lab_, col in [("dataset TDCI (primary)", "CI"), ("Wang reference CI (S7 only)", "CI_wang_ref")]:
+        x = c[col]
+        rows_.append({"cohort": nm, "definition": lab_, "N": int(x.notna().sum()), "CI < 2.2": int((x < 2.2).sum()),
+                      "CI < 1.8": int((x < 1.8).sum()), "median [IQR]": miqr(x).split(" (n=")[0]})
+    rows_.append({"cohort": nm, "definition": "Wang reference CO < 6 L/min (S7 only)", "N": int(c.CO_wang_ref.notna().sum()),
+                  "CI < 2.2": "", "CI < 1.8": "", "median [IQR]": f"CO < 6: {int((c.CO_wang_ref < 6).sum())}"})
+w(md(pd.DataFrame(rows_))); w()
+w(f"Wang reference CO source (all patients): {P.co_wang_ref_source.value_counts().to_dict()}. "
+  f"Patients whose CI < 2.2 classification differs between the two definitions: all {int(((P.CI < 2.2) != (P.CI_wang_ref < 2.2)).sum())}, "
+  f"primary set {int(((prim.CI < 2.2) != (prim.CI_wang_ref < 2.2)).sum())}.")
+w()
+
 # 4 sanity vs prior paper
 w("## 4. Sanity check against Wang et al. (36 with CI < 2.2; 15 with CI < 1.8, in their 64-encounter validation set)"); w()
 B = lab[lab.condition == "baseline"]

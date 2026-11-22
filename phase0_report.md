@@ -57,6 +57,24 @@ Median [IQR] (n). Histograms: `report_figs/label_hist.png`.
 
 **The primary-set column is the real analytic N** (D1). Rule from the brief: a binary target needs ≥ 10 positives, otherwise it is modelled as continuous.
 
+### 3b. CI under both definitions (D21)
+
+Primary analyses use the dataset TDCI. Wang et al.'s reference definition, mean(Fick, TD) CO / Mosteller BSA, is used **only** in S7 (the contextual comparison). Cohorts below exclude TRM137.
+
+| cohort | definition | N | CI < 2.2 | CI < 1.8 | median [IQR] |
+|---|---|---|---|---|---|
+| all patients | dataset TDCI (primary) | 72 | 35 | 15 | 2.20 [1.82–2.69] |
+| all patients | Wang reference CI (S7 only) | 72 | 39 | 17 | 2.19 [1.82–2.63] |
+| all patients | Wang reference CO < 6 L/min (S7 only) | 72 |  |  | CO < 6: 60 |
+| primary set I+II+V1 | dataset TDCI (primary) | 38 | 23 | 11 | 2.05 [1.75–2.41] |
+| primary set I+II+V1 | Wang reference CI (S7 only) | 38 | 24 | 12 | 2.06 [1.71–2.44] |
+| primary set I+II+V1 | Wang reference CO < 6 L/min (S7 only) | 38 |  |  | CO < 6: 33 |
+| lead II set | dataset TDCI (primary) | 62 | 30 | 13 | 2.20 [1.85–2.69] |
+| lead II set | Wang reference CI (S7 only) | 62 | 33 | 14 | 2.20 [1.83–2.67] |
+| lead II set | Wang reference CO < 6 L/min (S7 only) | 62 |  |  | CO < 6: 51 |
+
+Wang reference CO source (all patients): {'mean_fick_td': 64, 'td_only': 7, 'fick_only': 1}. Patients whose CI < 2.2 classification differs between the two definitions: all 6, primary set 3.
+
 ## 4. Sanity check against Wang et al. (36 with CI < 2.2; 15 with CI < 1.8, in their 64-encounter validation set)
 
 | definition | n | CI_lt_2_2 | CI_lt_1_8 |
