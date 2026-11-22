@@ -1,9 +1,9 @@
 # Pre-registration protocol (v1.0, frozen)
 
 **Status:** v1.0, **frozen**, dated 2026-11-22, after decisions D1–D31 (`DECISIONS.md`), with the over-read complete.
-**Freeze:** Protocol frozen at git commit [hash of this freeze commit], dated 2026-11-22, before any model was fit (D30).
+**Freeze:** Protocol frozen at git commit 8053e3681098e56b26562b3b68c3a4077c0a21c0, dated 2026-11-22, before any model was fit (D30).
 **Gate:** no model is fit until the investigator (1) confirms the blinded over-read is complete and (2) dates and freezes this protocol at a git commit (D30).
-**Dated on:** 2026-11-22  **By:** R.P.  **Frozen commit:** [hash of this freeze commit]  **Over-read completed on:** 2026-11-21
+**Dated on:** 2026-11-22  **By:** R.P.  **Frozen commit:** 8053e3681098e56b26562b3b68c3a4077c0a21c0  **Over-read completed on:** 2026-11-21
 
 **Study question:** does a reduced-lead Mac-Lab ECG (I, II, V1) carry information about invasively measured cardiac index and right-heart function (PAPi), beyond heart rate, age, sex and ventricular pacing?
 **Data:** SCG-RHC v1.0.0 (PhysioNet, doi:10.13026/133d-pk11).
