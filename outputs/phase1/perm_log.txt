@@ -1,0 +1,5 @@
+done leadII__CPOlt0p8__B.npz 3470s
+done leadII__CIlt2p2__B.npz 3597s
+done leadII__CIlt1p8__B.npz 3979s
+skip leadII__CIlt2p2__B.npz
+skip leadII__CPOlt0p8__B.npz
