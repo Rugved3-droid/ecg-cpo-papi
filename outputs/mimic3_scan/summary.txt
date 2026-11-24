@@ -1,0 +1,21 @@
+MIMIC-III Waveform DB Matched Subset v1.0 -- header scan (names only). Records scanned: 22317; errors: 0; patients: 10099
+
+| Criterion (channel listed in header) | records | patients |
+|---|---|---|
+| any ECG | 22223 | 10098 |
+| ECG lead II | 21873 | 10002 |
+| PA systolic+diastolic | 2368 | 1596 |
+| CVP | 6449 | 3643 |
+| CO numeric | 1002 | 728 |
+| ECG + PAP + CVP (PAPi) | 2039 | 1400 |
+| ECG + CO (CO/CI) | 1001 | 728 |
+| ECG + PAP + CVP + CO | 710 | 525 |
+| ECG + CO + ABP (CPO) | 833 | 616 |
+
+Among ECG + PAP + CVP + CO records:
+- ECG leads per record: {1: 81, 2: 209, 3: 148, 4: 130, 5: 97, 6: 29, 7: 8, 8: 8}
+- most common lead sets: {'II': 80, 'AVF;II': 69, 'II;V': 39, 'I;II': 38, 'II;MCL1': 35, 'AVF;II;MCL1': 33, 'II;MCL1;V': 24, 'I;II;III;MCL1;V': 21}
+- lead II present: 704 records / 521 patients
+- waveform hours per record: median 43.2, IQR 22.3-84.8
+
+Caveats: header listing != valid data (CO in particular is intermittent and often 0/absent between injections); headers carry no age/sex/diagnosis (those need the credentialed MIMIC-III Clinical Database); ICU monitor ECG is 1-3 leads, not a 12-lead.
