@@ -1,0 +1,14 @@
+Coverage of candidate records (counts only). Records: 2330; patients: 1596.
+
+| Criterion (valid data overlapping waveform time) | dev patients | test patients |
+|---|---|---|
+| PAPi inputs >= 10 min | 340 | 138 |
+| PAPi inputs >= 60 min | 331 | 132 |
+| PAPi inputs >= 10 min, lead II | 336 | 136 |
+| >= 1 CO event | 513 | 205 |
+| >= 3 CO events | 473 | 192 |
+| CO + ABP >= 10 min (CPO) | 99 | 41 |
+| PAPi + CO >= 10 min | 93 | 41 |
+
+Total CO events overlapping waveform: dev 5236, test 2222.
+CO events are counted as changes in the held CO numeric; this approximates distinct thermodilution measurements.
