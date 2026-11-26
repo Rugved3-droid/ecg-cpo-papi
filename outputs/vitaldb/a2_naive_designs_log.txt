@@ -1,0 +1,10 @@
+POST HOC, ILLUSTRATIVE
+      dataset    target                          design    n      R2   MAE  spearman   naive_p
+MIMIC-III dev        CO      random event split (leaky) 5205   0.288  1.03     0.521         0
+MIMIC-III dev        CO       patient-grouped (correct) 5205  0.0192  1.22     0.242  2.24e-70
+MIMIC-III dev log(PAPi)      random event split (leaky) 4565   0.348 0.377     0.561         0
+MIMIC-III dev log(PAPi)       patient-grouped (correct) 4565 -0.0285 0.489     0.157  1.57e-26
+      VitalDB        CO     random anchor split (leaky) 3269   0.756 0.813     0.861         0
+      VitalDB        CO leave-one-patient-out (correct) 3269   0.258  1.48     0.523 2.82e-229
+      VitalDB log(PAPi)     random anchor split (leaky) 3613   0.587 0.313     0.778         0
+      VitalDB log(PAPi) leave-one-patient-out (correct) 3613  -0.175 0.566    0.0977  4.06e-09

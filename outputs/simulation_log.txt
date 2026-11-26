@@ -1,0 +1,25 @@
+{'sim': '1b nested L2-logistic, 5 noise predictors', 'n': 20, 'event_rate': 0.6, 'reps': 40, 'LOPO_AUROC_mean': np.float64(0.14609375), 'LOPO_AUROC_p10': np.float64(0.0), 'LOPO_AUROC_p90': np.float64(0.596875), 'share_LOPO_below_0_3': np.float64(0.775), 'LPO_AUROC_mean': nan, 'LPO_reps': 0}
+{'sim': '1b nested L2-logistic, 5 noise predictors', 'n': 37, 'event_rate': 0.6, 'reps': 40, 'LOPO_AUROC_mean': np.float64(0.16992424242424242), 'LOPO_AUROC_p10': np.float64(0.0), 'LOPO_AUROC_p90': np.float64(0.6130303030303031), 'share_LOPO_below_0_3': np.float64(0.725), 'LPO_AUROC_mean': np.float64(0.530909090909091), 'LPO_reps': 10}
+{'sim': '1b nested L2-logistic, 5 noise predictors', 'n': 60, 'event_rate': 0.6, 'reps': 40, 'LOPO_AUROC_mean': np.float64(0.11689814814814817), 'LOPO_AUROC_p10': np.float64(0.0), 'LOPO_AUROC_p90': np.float64(0.5126157407407408), 'share_LOPO_below_0_3': np.float64(0.8), 'LPO_AUROC_mean': nan, 'LPO_reps': 0}
+{'sim': '1b nested L2-logistic, 5 noise predictors', 'n': 37, 'event_rate': 0.3, 'reps': 40, 'LOPO_AUROC_mean': np.float64(0.123513986013986), 'LOPO_AUROC_p10': np.float64(0.0), 'LOPO_AUROC_p90': np.float64(0.4835664335664336), 'share_LOPO_below_0_3': np.float64(0.775), 'LPO_AUROC_mean': nan, 'LPO_reps': 0}
+
+A2.5 ILLUSTRATIVE SIMULATIONS
+Sim 1: no-signal AUROC, LOPO vs leave-pair-out
+                                      sim  n  event_rate  reps  LOPO_AUROC_mean  LPO_AUROC_mean  LOPO_AUROC_p10  LOPO_AUROC_p90  share_LOPO_below_0_3  LPO_reps
+                        1a intercept-only 20         0.3     1            0.000           0.500             NaN             NaN                   NaN       NaN
+                        1a intercept-only 20         0.6     1            0.000           0.500             NaN             NaN                   NaN       NaN
+                        1a intercept-only 37         0.3     1            0.000           0.500             NaN             NaN                   NaN       NaN
+                        1a intercept-only 37         0.6     1            0.000           0.500             NaN             NaN                   NaN       NaN
+                        1a intercept-only 60         0.3     1            0.000           0.500             NaN             NaN                   NaN       NaN
+                        1a intercept-only 60         0.6     1            0.000           0.500             NaN             NaN                   NaN       NaN
+1b nested L2-logistic, 5 noise predictors 20         0.6    40            0.146             NaN             0.0           0.597                 0.775       0.0
+1b nested L2-logistic, 5 noise predictors 37         0.6    40            0.170           0.531             0.0           0.613                 0.725      10.0
+1b nested L2-logistic, 5 noise predictors 60         0.6    40            0.117             NaN             0.0           0.513                 0.800       0.0
+1b nested L2-logistic, 5 noise predictors 37         0.3    40            0.124             NaN             0.0           0.484                 0.775       0.0
+
+Sim 2: zero conditional ECG effect (20 reps; mean [min, max])
+  R2_random_split      0.504 [0.420, 0.560]
+  R2_patient_heldout   -0.371 [-0.820, -0.149]
+  trend_r_ECG          0.676 [0.581, 0.744]
+  trend_r_time         0.790 [0.764, 0.820]
+  trend_r_ECG_time     0.780 [0.752, 0.812]
