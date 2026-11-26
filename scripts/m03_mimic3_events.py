@@ -1,4 +1,4 @@
-"""MIMIC-III (DEV patients only): build the event/label table from the already-downloaded numerics.
+"""MIMIC-III (one split: dev, or test once D34 is committed): build the event/label table from the already-downloaded numerics.
 Events:
   CO   : each new valid CO numeric sample (value change) inside waveform time -> label CO (L/min)
   PAPi : per record, up to 12 time points >= 60 min apart where PAPSys>PAPDias>0 and CVP>0 inside waveform time
@@ -6,7 +6,7 @@ Events:
 Each event also carries numerics HR (median of the preceding 5 min) for the HR-only baseline, and ABPMean.
 Event time is expressed in waveform samples (125 Hz) from the start of the master waveform record, using the base
 times in the master and numerics headers. ECG window = the 120 s ending at the event (pulled by m04).
-Usage: .venv/Scripts/python -I scripts/m03_mimic3_events.py
+Usage: .venv/Scripts/python -I scripts/m03_mimic3_events.py [dev|test]   (default dev)
 """
 import datetime as dt
 from pathlib import Path
@@ -91,8 +91,10 @@ def record_events(rec, patient):
 
 
 if __name__ == "__main__":
+    import sys
+    split = sys.argv[1] if len(sys.argv) > 1 else "dev"; assert split in ("dev", "test")
     c = pd.read_csv(OUT / "coverage_records.csv")
-    c = c[(c.split == "dev") & c.no_numerics.isna() & c.no_needed_numerics.isna() & ((c.co_events_wave > 0) | (c.papi_wave_min >= 10))]
+    c = c[(c.split == split) & c.no_numerics.isna() & c.no_needed_numerics.isna() & ((c.co_events_wave > 0) | (c.papi_wave_min >= 10))]
     rows, bad = [], []
     for rec, pat in zip(c.record, c.patient):
         try:
@@ -101,8 +103,8 @@ if __name__ == "__main__":
             bad.append((rec, repr(e)[:120]))
     E = pd.DataFrame(rows)
     E.insert(0, "event_id", np.arange(len(E)))
-    E.to_csv(OUT / "dev_events.csv", index=False)
-    print(f"dev records used {len(c)}, failed {len(bad)}")
+    E.to_csv(OUT / f"{split}_events.csv", index=False)
+    print(f"{split} records used {len(c)}, failed {len(bad)}")
     print(E.groupby("kind").agg(events=("y", "size"), patients=("patient", "nunique")).to_string())
     for b in bad[:10]:
         print("FAIL", b)

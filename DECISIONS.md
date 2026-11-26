@@ -253,3 +253,12 @@ All 8 "other" rows stay non-sinus. No reclassification.
 3. CPO label: MBP must be 30–200 mmHg.
 4. Concordance exclusion zone applies to both observed and predicted changes. S5 (absolute levels) is implemented in v02.
 5. Pilot results (3 patients) are a smoke test only and are not reported as findings.
+
+### D34. MIMIC-III locked test set: pre-specified single evaluation (2026-11-25, written before any test label was read; user chose Path 1)
+- Pipeline unchanged from dev: m03 events (split=test; same plausibility rules), m04 windows, m05 features.
+- m08 trains on ALL dev events with the m06 feature sets and hyperparameters, and is applied once to the test set. No refitting or tuning after that.
+- Primary: ECG vs HR_lin, on CO and log(PAPi).
+  - ΔMAE = MAE_HR − MAE_ECG and Δtrend_r, with a paired patient-cluster bootstrap over test patients (2000 resamples).
+  - "ECG adds value" for a target only if the ΔMAE 95% CI excludes 0 in favour of ECG.
+- Secondary: ECG+ABP vs HR_lin and ECG+ABP vs ABP (abp_ok cohort). CNN not evaluated: it underperformed on dev.
+- Dev results (m06): ECG did not beat HR_lin on MAE for either target. The test set is a confirmation, not a model selection.
