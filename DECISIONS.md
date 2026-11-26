@@ -278,3 +278,25 @@ All 8 "other" rows stay non-sinus. No reclassification.
   - The SCG-RHC serial-challenge extension is infeasible (F1: no vasodilator start times).
 - Journals: JCMC goes fully OA in 2026 and is removed. EHJ-ACVC IF 7.8 (2025, subscription) is confirmed.
 - protocol_addendum_v2.md (A2) is frozen at the commit that adds it, before any A2 analysis runs. ECG-FM is deferred.
+
+### D36. Round-2 external critique → bounded diagnostic pass A3 (2026-11-26, logged before running; all post hoc/diagnostic)
+- **A3.1 VitalDB, past-only (no longer called "causal"):**
+  - Direct contrasts with time alone (T+HR+ECG vs T; T+ECG vs T), using ΔMAE, Δ equal-weight MAE, Δ change r, Δ direction accuracy, and Δ continuous 15-min change MAE (paired patient bootstrap).
+  - Prediction timeline (time to calibration, label availability).
+  - Alternative baseline (first 6 valid anchors).
+  - Majority-direction comparator learned in training folds.
+  - Ties count as misses. Overlapping pairs are kept and disclosed.
+- **A3.2 MIMIC:** L4 vs L3 contrast, to isolate the morphology block.
+- **A3.3 SCG-RHC lead II CI<1.8 B = 0.204 diagnostics:**
+  - Per-event share of correctly ranked pairs.
+  - Distribution of selected λ.
+  - Fixed-λ LPO sensitivity.
+  - Permutation null for B's LPO AUROC at n = 61 / 13 events.
+  - E2 primary (0.825) vs lead II (0.571) is reported as a case-mix change, not independent replication.
+  - LPO bootstrap = fixed score matrix, no refit; disclosed.
+- **Wording:**
+  - Classification is split into "evidence of improvement" and "improvement ≥ SESOI excluded".
+  - SESOIs are called exploratory precision benchmarks.
+  - The PAPi claim becomes "no consistent incremental performance demonstrated".
+  - M0 trend r is shown as "—".
+- **Venue:** first choice Anesthesia & Analgesia (author charges to be verified); stretch J Clin Anesth; fallbacks JCVA, Physiol Meas.
