@@ -31,7 +31,7 @@ PDFs and the graphical-abstract images come from Word and PowerPoint, via `build
 - **References:** all 28 resolve to Crossref or DataCite metadata (`build/refs/meta.json`).
 - **Abstract:** 250 words. The limit is 150–250.
 - **Keywords:** 6. The limit is 4–6.
-- **Main text:** 3,292 words.
+- **Main text:** 3,308 words.
 
 ## Graphic Abstract specification
 
@@ -50,16 +50,11 @@ PDFs and the graphical-abstract images come from Word and PowerPoint, via `build
 - It is labelled "Graphic Abstract".
 - It was built from scratch to this specification, not from the journal's .pptx template. If the portal insists, paste the content into their template.
 
-## OPEN AUTHOR ITEMS (resolve before submitting)
-
-1. **Author list.** Your message ended with "...and Adam Budzikowski and". Is there a fourth author? If so, give their name, degree and affiliation. The title page currently lists three authors.
-2. **ORCIDs.** Md Fahim and Adam Budzikowski need ORCIDs on the portal. Both co-authors must also approve the submission.
-3. **Author contributions.** Budzikowski's contribution is listed as review, editing and supervision. Confirm that this is accurate.
-4. **Ethics wording.** Confirm the wording is acceptable to SUNY Downstate. The safest route is a not-human-subjects or exempt determination letter from the IRB for public de-identified data.
-5. **Code availability.** The current text says "on request; public on acceptance". A public GitHub repository at submission would be stronger. The repo has no remote yet.
-6. **Funding and competing interests.** Confirm "none" for both.
-7. **Cost.** At acceptance, choose the standard subscription route and do not select Open Choice. Open Choice carries an APC; the subscription route is free.
-8. **Preprint.** None exists. If you post one, disclose it in the cover letter.
+## Author items: resolved 2026-11-26
+- Three authors only; all approved. Co-author ORCIDs are not needed in the manuscript (enter on the portal if prompted).
+- Contributions and ethics wording accepted as written; no IRB letter needed.
+- Code is public: https://github.com/Rugved3-droid/ecg-cpo-papi (branch `public` -> `main`; full history through 120f580, so every freeze commit is verifiable). The paper package itself is NOT pushed (local `master` only).
+- At acceptance: choose the subscription route, do NOT select Open Choice (APC).
 
 ## Disclosed limitations (already in the text)
 

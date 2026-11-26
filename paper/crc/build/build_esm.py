@@ -65,6 +65,7 @@ tab(pd.DataFrame([
     ["2026-11-25/26", "e819063, 120f580", "Diagnostic pass A3 after second critique (logged before running): time-only comparator, "
                                            "6-anchor baseline, morphology block, lead II baseline AUROC diagnostics"],
 ], columns=["Date", "Commit", "Event"]), size=8)
+P("All commits are public at https://github.com/Rugved3-droid/ecg-cpo-papi.")
 P("Development choices in MIMIC-III (feature set, hyperparameters, a 1-D convolutional network that was not carried forward) "
   "were made on development patients only. No model was refit after the test set was read.")
 

@@ -29,6 +29,7 @@ for t in [
     "The manuscript has not been published and is not under consideration elsewhere. All authors approved the submission. "
     "The study used only public, de-identified data. The authors have no competing interests and received no funding. "
     "Use of large language model tools for analysis code and methods critique is described in the Methods. "
+    "Code, frozen protocols and their commit history are public at https://github.com/Rugved3-droid/ecg-cpo-papi. "
     "We intend to publish under the journal's standard subscription model.",
     "Thank you for considering our work.",
     "Sincerely,\n\nRugved Parmar, MBBS\nDepartment of Internal Medicine, SUNY Downstate Health Sciences University, Brooklyn, NY, USA\n"

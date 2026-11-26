@@ -241,9 +241,9 @@ DECL = [
     ("Consent to publish", "Not applicable. The manuscript contains no individually identifiable data or images."),
     ("Data availability", "All three datasets are publicly available: SCG-RHC and the MIMIC-III Waveform Database Matched Subset from "
      "PhysioNet [" + str(num["scgrhc"]) + "," + str(num["mimic3wdb"]) + "], and VitalDB from vitaldb.net [" + str(num["vitaldb"]) + "]. "
-     "Derived per-window features and all result tables are available from the corresponding author on reasonable request."),
-    ("Code availability", "The analysis code, frozen protocols, decision log and commit history are available from the corresponding author "
-     "on reasonable request and will be deposited in a public repository on acceptance."),
+     "Derived SCG-RHC and MIMIC-III files and all aggregate result tables are included in the code repository."),
+    ("Code availability", "The analysis code, frozen protocols (with the commits at which each was frozen), decision log and aggregate "
+     "result tables are publicly available at https://github.com/Rugved3-droid/ecg-cpo-papi under the MIT license."),
     ("Author contributions", "Conceptualization: Rugved Parmar; Methodology: Rugved Parmar, Md Fahim; Formal analysis and investigation: "
      "Rugved Parmar; Writing - original draft preparation: Rugved Parmar; Writing - review and editing: Md Fahim, Adam Budzikowski; "
      "Supervision: Adam Budzikowski. All authors read and approved the final manuscript."),
