@@ -30,3 +30,24 @@ Run once, 2026-11-25. Analysis cohort: 62 cases. Dropped for fewer than 12 valid
 - The pre-specified positive result for CO is therefore explained by the stereotyped course of liver transplantation (anhepatic phase, then reperfusion). Over that course, both the ECG (temperature, potassium, drugs) and CO change.
 - **Conclusion:** no evidence that the ECG carries CO, CPO or PAPi information beyond heart rate and surgical phase.
 - Baseline B is negative pooled because the within-patient relation between HR and CO is heterogeneous: r(HR, CO) is positive in only 56% of patients, with median 0.16.
+
+## POST HOC, ILLUSTRATIVE: how naive designs manufacture a signal (v04)
+
+| Dataset, target | Leaky random split R² | Correct patient-held-out R² |
+|---|---|---|
+| MIMIC-III dev, CO | 0.285 | 0.025 |
+| MIMIC-III dev, log(PAPi) | 0.348 | −0.045 |
+| VitalDB, CO | 0.756 | 0.258 |
+| VitalDB, log(PAPi) | 0.587 | −0.175 |
+
+Treating events as independent gives p ≤ 10⁻⁸ for every design, including those whose R² is below zero.
+
+## POST HOC, EXPLANATORY: temperature, potassium, ionised calcium (v05)
+
+- **Coverage** among valid CO anchors: temperature 98%, K 64%, iCa 63% (lab values interpolated only with a lab result within 60 min on each side).
+- **Physiology does not explain the ECG model:**
+  - E's predicted CO deviation correlates with surgical time at r 0.27, and with temperature, K and iCa at |r| ≤ 0.10.
+  - Temperature, K and iCa together track CO at r 0.05.
+- **E+P+T vs T:** 0.562 vs 0.562. The 0.09 gain over P+T reflects P+T being a degraded time model (lab variables are missing for about a third of anchors), not added ECG information.
+- **ECG features over time:** HR (r 0.46) and QTc (r 0.34) drift with surgical time within patients.
+- **T-wave amplitude:** within-patient r with CO is −0.30, falling to −0.12 after a per-patient time trend is removed (cubic −0.16, quintic −0.12). This is a small residual association and hypothesis-generating only. Possible explanations include volume or impedance (Brody-type) effects.
