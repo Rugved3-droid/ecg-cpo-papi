@@ -1,4 +1,4 @@
-# VitalDB within-patient trending protocol (v1.0, FROZEN)
+# VitalDB within-patient trending protocol (v1.0, FROZEN at b4920ab56a8fcbfcee8049457de95cce1046fea5)
 
 By R.P. Drafted 2026-11-25. The cohort was built from metadata only (`scripts/v00_vitaldb_cohort.py`). No VitalDB signal or label values had been downloaded when this draft was written.
 
