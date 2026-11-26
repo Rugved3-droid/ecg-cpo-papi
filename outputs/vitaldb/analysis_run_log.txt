@@ -1,0 +1,39 @@
+               target model  n_cases  n_anchors  trend_r  median_patient_r  MAE_dev  concordance  n_conc_pairs   r_lo   r_hi  MAE_abs  R2_abs  spearman_abs
+                   CO     B       54       3269   -0.130             0.156    1.146          NaN           0.0 -0.236 -0.003      NaN     NaN           NaN
+                   CO B_num       54       3269   -0.154             0.110    1.146          NaN           0.0 -0.254 -0.035      NaN     NaN           NaN
+                   CO     E       54       3269    0.389             0.378    1.042        0.619         436.0  0.325  0.455      NaN     NaN           NaN
+                   CO  E_II       54       3269    0.400             0.417    1.038        0.604         452.0  0.329  0.474      NaN     NaN           NaN
+            log(PAPi)     B       56       3613    0.071             0.041    0.352          NaN           NaN -0.028  0.165      NaN     NaN           NaN
+            log(PAPi) B_num       56       3613    0.082             0.048    0.352          NaN           NaN -0.013  0.172      NaN     NaN           NaN
+            log(PAPi)     E       56       3613    0.053             0.037    0.372          NaN           NaN -0.010  0.113      NaN     NaN           NaN
+            log(PAPi)  E_II       56       3613    0.021             0.023    0.375          NaN           NaN -0.045  0.084      NaN     NaN           NaN
+        CO_nolag (S1)     B       54       3271   -0.108             0.122    1.145          NaN           0.0 -0.217  0.016      NaN     NaN           NaN
+        CO_nolag (S1)     E       54       3271    0.333             0.333    1.067        0.546         436.0  0.262  0.405      NaN     NaN           NaN
+             CPO (S3)     B       54       3262    0.119             0.045    0.200          NaN           NaN  0.006  0.222      NaN     NaN           NaN
+             CPO (S3)     E       54       3262    0.317             0.332    0.193          NaN           NaN  0.261  0.370      NaN     NaN           NaN
+       CO abp_ok (S4)     B       53       3147   -0.144             0.141    1.136          NaN           0.0 -0.253 -0.009      NaN     NaN           NaN
+       CO abp_ok (S4)     E       53       3147    0.401             0.387    1.033        0.631         371.0  0.336  0.472      NaN     NaN           NaN
+       CO abp_ok (S4)     A       53       3147    0.539             0.539    0.942        0.702         440.0  0.479  0.598      NaN     NaN           NaN
+log(PAPi) abp_ok (S4)     B       55       3510    0.101             0.048    0.345          NaN           NaN  0.013  0.191      NaN     NaN           NaN
+log(PAPi) abp_ok (S4)     E       55       3510    0.057             0.047    0.364          NaN           NaN -0.008  0.123      NaN     NaN           NaN
+log(PAPi) abp_ok (S4)     A       55       3510    0.111             0.086    0.359          NaN           NaN  0.045  0.181      NaN     NaN           NaN
+          CO abs (S5)     B       54       3269      NaN               NaN      NaN          NaN           NaN    NaN    NaN    1.757   0.004         0.185
+          CO abs (S5)     E       54       3269      NaN               NaN      NaN          NaN           NaN    NaN    NaN    1.481   0.258         0.523
+   log(PAPi) abs (S5)     B       56       3613      NaN               NaN      NaN          NaN           NaN    NaN    NaN    0.530  -0.032        -0.368
+   log(PAPi) abs (S5)     E       56       3613      NaN               NaN      NaN          NaN           NaN    NaN    NaN    0.566  -0.175         0.098
+
+               target contrast  delta_r      lo     hi      p  p_holm H1_supported
+                   CO      E-B   0.5192  0.3885 0.6378 0.0010  0.0020         True
+                   CO   E_II-B   0.5296  0.4007 0.6415 0.0010     NaN          NaN
+                   CO  E-B_num   0.5439  0.4217 0.6548 0.0010     NaN          NaN
+            log(PAPi)      E-B  -0.0172 -0.1178 0.0797 0.7256  0.7256        False
+            log(PAPi)   E_II-B  -0.0498 -0.1503 0.0466 0.3198     NaN          NaN
+            log(PAPi)  E-B_num  -0.0283 -0.1212 0.0613 0.5367     NaN          NaN
+        CO_nolag (S1)      E-B   0.4411  0.3103 0.5575 0.0010     NaN          NaN
+             CPO (S3)      E-B   0.1974  0.0879 0.3091 0.0010     NaN          NaN
+       CO abp_ok (S4)      E-B   0.5450  0.4123 0.6534 0.0010     NaN          NaN
+       CO abp_ok (S4)      A-B   0.6824  0.5330 0.8059 0.0010     NaN          NaN
+       CO abp_ok (S4)      A-E   0.1374  0.0816 0.1929 0.0010     NaN          NaN
+log(PAPi) abp_ok (S4)      E-B  -0.0438 -0.1305 0.0468 0.3368     NaN          NaN
+log(PAPi) abp_ok (S4)      A-B   0.0102 -0.0943 0.1244 0.8446     NaN          NaN
+log(PAPi) abp_ok (S4)      A-E   0.0540 -0.0142 0.1257 0.1349     NaN          NaN
