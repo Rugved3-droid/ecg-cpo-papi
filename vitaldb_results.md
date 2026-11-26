@@ -139,3 +139,16 @@ Treating events as independent gives p ≤ 10⁻⁸ for every design, including 
   - the A2.1 real-time result.
 - The estimated value of the ECG depended on four design choices: validation split, LOO estimator, comparator and baseline definition.
 - **SCG-RHC CI<1.8:** an exploratory signal in 37 patients (LPO 0.885) whose performance did not carry over to the overlapping lead II cohort. E2 scored 0.825 in the 37 patients vs 0.571 in the 61, which points to case mix.
+
+## A3.3 SCG-RHC lead II CI<1.8: why baseline B scores LPO AUROC 0.204 (s10)
+
+- **λ selection:** the inner loop chose the strongest penalty on the grid (λ = 1000) in 3,658 of 3,660 pair fits. B is therefore close to an intercept-only model.
+- **Per-event ranking:** 6 of the 13 events have 0–2% of pairs ranked correctly (TRM170, TRM223, TRM273, TRM198, TRM278, TRM235).
+- **Fixed-λ LPO (no inner selection):** AUROC rises from 0.204 (λ = 1000) to 0.361 (λ ≤ 0.03). The inner selection pushes B to its lowest value. Even unpenalised, B ranks below chance.
+- **Permutation null** (100 outcome shuffles, full nested LPO rerun each time):
+  - mean 0.487; 2.5–97.5% range 0.161–0.727.
+  - Share of permutations at or below the observed value: 0.069 (one-sided).
+- **Interpretation:** B = 0.204 is compatible with no signal. Under the nested LPO procedure with 13 events, chance alone spans 0.16–0.73.
+  - The "significant" E2 vs B difference (0.367) therefore reflects B's chance-low score, not E2 information. This agrees with E2's worse Brier score.
+  - It also means that single LPO AUROCs in this cohort size carry a chance spread of about ±0.28. E's 0.885 in the 37-patient cohort sits above this lead II null range (not formally tested in that cohort).
+- Outputs: outputs/phase1/a3_lpo_B_per_event.csv, outputs/phase1/a3_lpo_perm.csv.
