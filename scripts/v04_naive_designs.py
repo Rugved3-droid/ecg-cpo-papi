@@ -17,6 +17,7 @@ import v02_vitaldb_models as V
 
 warnings.filterwarnings("ignore")
 SEED = 20261125
+SEED_M = 20261124  # A2.2: MIMIC folds use the m06 seed so the grouped row matches m06 (D35)
 
 
 def cv(X, y, g, splitter):
@@ -38,8 +39,8 @@ E = pd.read_csv("outputs/mimic3/dev_events.csv").merge(pd.read_csv("outputs/mimi
 for tgt, kind, f in [("CO", "CO", lambda v: v), ("log(PAPi)", "PAPi", np.log)]:
     d = E[(E.kind == kind) & E.hr_num.notna()].reset_index(drop=True)
     X, y, g = d[V.ECG].values.astype(float), f(d.y.values), d.patient.values
-    for lab, sp in [("random event split (leaky)", KFold(5, shuffle=True, random_state=SEED)),
-                    ("patient-grouped (correct)", GroupKFold(5, shuffle=True, random_state=SEED))]:
+    for lab, sp in [("random event split (leaky)", KFold(5, shuffle=True, random_state=SEED_M)),
+                    ("patient-grouped (correct)", GroupKFold(5, shuffle=True, random_state=SEED_M))]:
         rows.append(dict(dataset="MIMIC-III dev", target=tgt, **score(y, cv(X, y, g, sp), lab)))
 # VitalDB analysis cases, absolute levels
 C = pd.read_csv("outputs/vitaldb/cohort.csv"); ids = set(C.caseid[C.role == "analysis"])
