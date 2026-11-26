@@ -131,3 +131,33 @@ This follows the user's stated plan: find the signal first, then explain it.
 3. `f02_fm_mimic.py`, `f03_fm_vitaldb.py`, `f04_fm_scg.py`: outcome analyses. Each refuses to run unless the gate passed.
 4. `f05_fm_finetune.py`: FT, secondary.
 5. `f06_fm_summary.py`: Holm adjustment, equivalence table, `fm_results.md`.
+
+## Amendment A4.0a: CPO and PAPi become the primary targets (2026-11-26)
+
+Made at the user's request, before any outcome script (f02–f05) had run or any outcome label had been read by A4 code. Only the label-free embedding step (f01) was running. This amendment replaces A4.3. CO becomes secondary everywhere.
+
+**Six primaries, Holm-adjusted across all six:**
+
+| | Cohort | Contrast | Metric |
+|---|---|---|---|
+| P1 | MIMIC-III test | L2+FM vs L2 | CPO MAE improvement (W) |
+| P2 | MIMIC-III test | L2+FM vs L2 | log(PAPi) MAE improvement |
+| P3 | VitalDB past-only (3-anchor) | T+HR+FM vs T | CPO change-MAE improvement (W) |
+| P4 | VitalDB past-only (3-anchor) | T+HR+FM vs T | log(PAPi) change-MAE improvement |
+| P5 | SCG-RHC primary (n = 37) | B+FM vs B | CPO < 0.8 W leave-pair-out AUROC |
+| P6 | SCG-RHC primary (n = 37) | B+FM vs B | log(PAPi) MAE improvement (nested ridge, LOPO) |
+
+**CPO definitions:**
+- MIMIC-III: CO (monitor numerics) × monitor mean arterial pressure / 451, restricted to CO events with ABP mean between 30 and 200 mmHg.
+- VitalDB: as in protocol_vitaldb.md S3.
+- SCG-RHC: CPO_W, as in protocol.md.
+
+**CPO SESOI: 0.02 W.** This is the CO SESOI (0.10 L/min) at a mean arterial pressure of about 90 mmHg (0.10 × 90 / 451 = 0.020).
+
+**Positivity rule:** unchanged from A4.3. P3 and P4 must also show the gain with the 6-anchor baseline, and their 15-min direction accuracy versus T must not be worse.
+
+**Direction of change for log targets:** a change counts when |Δ| ≥ 0.10 log units (about 10% relative change), replacing "10% of the log-scale baseline".
+
+**Other changes:**
+- The SCG-RHC permutation null (100 permutations) moves to P5.
+- FT (fine-tuning) is trained for CPO, log(PAPi) and CO, in that order.

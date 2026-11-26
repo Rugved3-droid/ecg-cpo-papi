@@ -1,6 +1,8 @@
 """A4.2-A4.4 MIMIC-III (protocol_addendum_a4.md; POST HOC; disclosed reanalysis of the unlocked test set).
 Same learner as the A2.2 ladder (m06 GBM), trained on all development events, scored once on test.
-Models: L1 HR monitor, L2 HR ECG, L4 full ECG, L2+FM (hr_ecg + FM32), L4+FM.  P1 = CO MAE improvement, L2+FM vs L2.
+Models: L1 HR monitor, L2 HR ECG, L4 full ECG, L2+FM (hr_ecg + FM32), L4+FM.
+Amendment A4.0a: P1 = CPO MAE improvement (W), P2 = log(PAPi) MAE improvement, both L2+FM vs L2; CO secondary.
+CPO = CO x monitor mean arterial pressure / 451, CO events with ABP mean 30-200 mmHg.
 Leakage illustration: dev-only random 5-fold vs patient-grouped 5-fold R2 of L2+FM for CO.
 Usage: .venv/Scripts/python -I scripts/f02_fm_mimic.py
 """
@@ -38,9 +40,12 @@ if __name__ == "__main__":
     dev, test = with_fm("dev"), with_fm("test")
     assert not set(dev.patient) & set(test.patient)
     rng = np.random.default_rng(SEED); R, K, PR, prim = [], [], [], {}
-    for target, kind, f in [("CO", "CO", lambda v: v), ("log(PAPi)", "PAPi", np.log)]:
+    for target, kind in [("CPO", "CO"), ("log(PAPi)", "PAPi"), ("CO", "CO")]:
         tr = dev[(dev.kind == kind) & dev.hr_num.notna()].copy(); te = test[(test.kind == kind) & test.hr_num.notna()].copy()
-        tr["_y"] = f(tr.y.values); te["_y"] = f(te.y.values)
+        if target == "CPO":
+            tr = tr[tr.abp_mean.between(30, 200)].copy(); te = te[te.abp_mean.between(30, 200)].copy()
+        f = {"CPO": lambda d: d.y.values * d.abp_mean.values / 451, "log(PAPi)": lambda d: np.log(d.y.values), "CO": lambda d: d.y.values}[target]
+        tr["_y"] = f(tr); te["_y"] = f(te)
         P = {n: predict(tr, te, c) for n, c in MODELS.items()}
         r, c = evaluate(te, P, list(MODELS), PAIRS, f"{target} A4", rng); R += r; K += c
         d = dmae_draws(te, P["L2+FM"], P["L2 HR ECG"], np.random.default_rng(SEED + 1))
@@ -62,7 +67,8 @@ if __name__ == "__main__":
     R, K = pd.DataFrame(R), pd.DataFrame(K)
     R.to_csv(L.OUT / "mimic_results.csv", index=False); K.to_csv(L.OUT / "mimic_contrasts.csv", index=False)
     pd.concat(PR).to_csv(L.OUT / "mimic_test_predictions.csv", index=False)
-    json.dump(dict(P1=prim["CO"], PAPi_same_contrast=prim["log(PAPi)"], leakage_R2_CO_L2FM=lk), open(L.OUT / "mimic_primary.json", "w"), indent=1)
+    json.dump(dict(P1=prim["CPO"], P2=prim["log(PAPi)"], CO_secondary=prim["CO"], leakage_R2_CO_L2FM=lk), open(L.OUT / "mimic_primary.json", "w"), indent=1)
     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 30)
     print("A4 MIMIC-III (post hoc; unlocked test set reanalysis)\n"); print(R.round(3).to_string(index=False)); print(); print(K.round(4).to_string(index=False))
-    print("\nP1:", json.dumps(prim["CO"])); print("log(PAPi) same contrast:", json.dumps(prim["log(PAPi)"])); print("leakage R2 (dev, CO, L2+FM):", lk)
+    print("\nP1 CPO:", json.dumps(prim["CPO"])); print("P2 log(PAPi):", json.dumps(prim["log(PAPi)"])); print("CO (secondary):", json.dumps(prim["CO"]))
+    print("leakage R2 (dev, CO, L2+FM):", lk)

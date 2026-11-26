@@ -313,3 +313,4 @@ All 8 "other" rows stay non-sinus. No reclassification.
 - A label-free HR sanity gate must pass before any outcome is read.
 - Interpretation (occlusion, integrated gradients, PC–feature/time correlations) runs only if a primary is positive.
 - Scripts f00–f06 run in the user's terminal.
+- **D37a (2026-11-26, before any A4 outcome script ran):** at the user's request, CPO and PAPi become the six primaries across the three cohorts. CO becomes secondary. CPO SESOI = 0.02 W (the CO SESOI at MAP 90). See protocol_addendum_a4.md, A4.0a.

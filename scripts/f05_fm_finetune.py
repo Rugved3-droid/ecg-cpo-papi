@@ -82,11 +82,14 @@ if __name__ == "__main__":
         ids["row"] = np.arange(len(ids)); d = d.merge(ids, on="event_id")
         S[split] = (d, np.load(L.RAW / f"mimic_{split}_h4.npy", mmap_mode="r"))
     out, preds = {}, []
-    for target, kind, f in [("CO", "CO", lambda v: v), ("log(PAPi)", "PAPi", np.log)]:
+    for target, kind in [("CPO", "CO"), ("log(PAPi)", "PAPi"), ("CO", "CO")]:  # amendment A4.0a: CPO and PAPi first
         (dv, Hd), (ts, Ht) = S["dev"], S["test"]
         tr = dv[(dv.kind == kind) & dv.hr_num.notna() & (dv.n_valid_crops > 0) & dv.hr_ecg.notna()].reset_index(drop=True)
         te = ts[(ts.kind == kind) & ts.hr_num.notna() & (ts.n_valid_crops > 0) & ts.hr_ecg.notna()].reset_index(drop=True)
-        y_tr, y_te = f(tr.y.values), f(te.y.values); mu, sd = y_tr.mean(), y_tr.std(); hm, hs = tr.hr_ecg.mean(), tr.hr_ecg.std()
+        if target == "CPO":
+            tr = tr[tr.abp_mean.between(30, 200)].reset_index(drop=True); te = te[te.abp_mean.between(30, 200)].reset_index(drop=True)
+        f = {"CPO": lambda d: d.y.values * d.abp_mean.values / 451, "log(PAPi)": lambda d: np.log(d.y.values), "CO": lambda d: d.y.values}[target]
+        y_tr, y_te = f(tr), f(te); mu, sd = y_tr.mean(), y_tr.std(); hm, hs = tr.hr_ecg.mean(), tr.hr_ecg.std()
         z = lambda v: ((v - mu) / sd).astype(np.float32); zh = lambda v: ((v - hm) / hs).astype(np.float32)
         pts = np.array(sorted(tr.patient.unique())); vp = set(np.random.default_rng(SEED).choice(pts, max(1, len(pts) // 10), replace=False))
         iv = tr.patient.isin(vp).values; it = ~iv

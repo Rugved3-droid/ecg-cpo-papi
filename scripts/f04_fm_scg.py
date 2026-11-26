@@ -1,7 +1,8 @@
 """A4.2-A4.4 SCG-RHC (protocol_addendum_a4.md; POST HOC). B vs B+FM (B + FM8, the first 8 MIMIC-dev PCs of the lead II
-ECGFounder embedding), same nested L2 pipeline (phase1_lib). P3 = CI<2.2 leave-pair-out AUROC, primary cohort (n=37).
-Secondary: CI<1.8 (exploratory), lead II cohort (n=61), log(PAPi) MAE (nested ridge, LOPO), permutation null for P3.
-Usage: .venv/Scripts/python -I scripts/f04_fm_scg.py [n_perm]     (n_perm permutations of the P3 outcome; resumable)
+ECGFounder embedding), same nested L2 pipeline (phase1_lib), primary cohort (n=37).
+Amendment A4.0a: P5 = CPO<0.8 W leave-pair-out AUROC; P6 = log(PAPi) MAE improvement (nested ridge, LOPO).
+Secondary: CI<2.2, CI<1.8 (exploratory), lead II cohort (n=61), permutation null for P5.
+Usage: .venv/Scripts/python -I scripts/f04_fm_scg.py [n_perm]     (n_perm permutations of the P5 outcome; resumable)
 """
 import sys, json, time
 from pathlib import Path
@@ -59,25 +60,27 @@ if __name__ == "__main__":
     d = data(); rng = np.random.default_rng(SEED); R, K = [], []
     cohorts = {"primary": d[d.in_primary_set].reset_index(drop=True), "leadII": d[d.in_leadII_set].reset_index(drop=True)}
     for coh, df in cohorts.items():
-        for tname in ["CI<2.2", "CI<1.8"]:
+        for tname in ["CPO<0.8", "CI<2.2", "CI<1.8"]:
             t0 = time.time(); r, c = lpo_block(df, tname, rng, coh); R += r; K.append(c)
             print(f"{coh} {tname}: B {r[0]['AUROC_LPO']:.3f}  B+FM {r[1]['AUROC_LPO']:.3f}  ({time.time() - t0:.0f}s)", flush=True)
         r, c = papi_block(df, coh); R += r; K.append(c)
     R, K = pd.DataFrame(R), pd.DataFrame(K)
     R.to_csv(L.OUT / "scg_results.csv", index=False); K.to_csv(L.OUT / "scg_contrasts.csv", index=False)
-    p3 = K[(K.cohort == "primary") & (K.target == "CI<2.2")].iloc[0].to_dict()
-    json.dump(dict(P3={k: (float(v) if isinstance(v, (float, np.floating)) else v) for k, v in p3.items()}), open(L.OUT / "scg_primary.json", "w"), indent=1)
+    fl = lambda r: {k: (float(v) if isinstance(v, (float, np.floating, int, np.integer)) else v) for k, v in r.items()}
+    p5 = K[(K.cohort == "primary") & (K.target == "CPO<0.8")].iloc[0].to_dict()
+    p6 = K[(K.cohort == "primary") & (K.target == "log(PAPi)")].iloc[0].to_dict()
+    json.dump(dict(P5=fl(p5), P6=fl(p6)), open(L.OUT / "scg_primary.json", "w"), indent=1)
     print(); print(R.round(3).to_string(index=False)); print(); print(K.round(4).to_string(index=False))
-    if n_perm:  # permutation null for the P3 B+FM AUROC (full nested LPO per permutation)
-        df = cohorts["primary"]; keep, y, _ = PD.target(df, "CI<2.2"); sub = df[keep].reset_index(drop=True)
-        f = L.OUT / "scg_perm_P3.csv"; done = len(pd.read_csv(f)) if f.exists() else 0
+    if n_perm:  # permutation null for the P5 B+FM AUROC (full nested LPO per permutation)
+        df = cohorts["primary"]; keep, y, _ = PD.target(df, "CPO<0.8"); sub = df[keep].reset_index(drop=True)
+        f = L.OUT / "scg_perm_P5.csv"; done = len(pd.read_csv(f)) if f.exists() else 0
         prng = np.random.default_rng(SEED + 7)
         perms = [prng.permutation(len(sub)) for _ in range(n_perm)]
         for r in range(done, n_perm):
-            t0 = time.time(); sp = sub.copy(); sp["CI"] = sub.CI.values[perms[r]]
-            _, yp, S = lpo_scores(sp, "CI<2.2", "B+FM"); a = pair_matrix(yp, S)[2].mean()
+            t0 = time.time(); sp = sub.copy(); sp["CPO_W"] = sub.CPO_W.values[perms[r]]
+            _, yp, S = lpo_scores(sp, "CPO<0.8", "B+FM"); a = pair_matrix(yp, S)[2].mean()
             pd.DataFrame([dict(perm=r, auroc=a)]).to_csv(f, mode="a", header=not f.exists(), index=False)
             print(f"perm {r + 1}/{n_perm}: AUROC {a:.3f} ({time.time() - t0:.0f}s)", flush=True)
-        P = pd.read_csv(f); obs = float(p3["delta"]) + R[(R.cohort == "primary") & (R.target == "CI<2.2") & (R.model == "B")].AUROC_LPO.iloc[0]
-        print(f"P3 permutation null (n={len(P)}): mean {P.auroc.mean():.3f}, 2.5-97.5% {P.auroc.quantile(.025):.3f}-{P.auroc.quantile(.975):.3f}; "
+        P = pd.read_csv(f); obs = float(p5["delta"]) + R[(R.cohort == "primary") & (R.target == "CPO<0.8") & (R.model == "B")].AUROC_LPO.iloc[0]
+        print(f"P5 permutation null (n={len(P)}): mean {P.auroc.mean():.3f}, 2.5-97.5% {P.auroc.quantile(.025):.3f}-{P.auroc.quantile(.975):.3f}; "
               f"observed B+FM {obs:.3f}, one-sided p = {(1 + (P.auroc >= obs).sum()) / (len(P) + 1):.3f}")

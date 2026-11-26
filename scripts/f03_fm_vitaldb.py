@@ -1,7 +1,8 @@
 """A4.2-A4.4 VitalDB (protocol_addendum_a4.md; POST HOC). Past-only centering exactly as A2.1/A3.1 (v06 machinery);
 FM32 PCs are predictors centered like every other predictor. Same GBM learner, leave-one-case-out.
-P2 = CO change-MAE improvement, T+HR+FM vs T (3-anchor baseline). Positive only if also shown with the 6-anchor
-baseline and 15-min direction accuracy vs T is not worse (upper bound >= 0).
+Amendment A4.0a: P3 = CPO change-MAE improvement, P4 = log(PAPi) change-MAE improvement, both T+HR+FM vs T
+(3-anchor baseline); CO secondary. Positive only if also shown with the 6-anchor baseline and 15-min direction accuracy
+vs T is not worse (upper bound >= 0).
 Usage: .venv/Scripts/python -I scripts/f03_fm_vitaldb.py
 """
 import sys, json, warnings
@@ -17,6 +18,15 @@ from v09_vitaldb_a3 import chg15, boot_pair
 warnings.filterwarnings("ignore")
 R6.MODELS.update({"T+HR+FM": ["t_s", "hr_ecg"] + L.FM32, "T+FM": ["t_s"] + L.FM32})
 BASE = ["T", "T+HR", "T+FM", "T+HR+FM"]
+_LOG = [False]; _dir = R6.direction
+
+
+def _direction(df, p, lag=3, thr=0.10):
+    """log targets: |change| >= 0.10 log units (about 10% relative) instead of 10% of the log-scale baseline"""
+    return _dir(df.assign(_base_y=1.0) if _LOG[0] else df, p, lag, thr)
+
+
+R6.direction = _direction
 PAIRS = [("T+HR+FM", "T"), ("T+HR+FM", "T+HR"), ("T+FM", "T")]
 
 
@@ -48,16 +58,16 @@ if __name__ == "__main__":
     assert D.loc[D.ecg_ok == 1, L.FM32[0]].notna().mean() > 0.95, "FM missing for >5% of ecg_ok anchors"
     D["log_papi"] = np.log(D.papi); D["cpo"] = D.co * D.mbp_lab / 451
     rng = np.random.default_rng(V.SEED); R, K = [], []
-    for label, col, nb, models, dirn in [("CO baseline=3", "co", 3, BASE, True), ("CO baseline=6", "co", 6, BASE, True),
-                                         ("log(PAPi) baseline=3", "log_papi", 3, BASE, False), ("CPO baseline=3", "cpo", 3, BASE, False)]:
-        R6.NB = nb
+    plan = [(f"{t} baseline={nb}", col, nb, BASE, True) for t, col in [("CPO", "cpo"), ("log(PAPi)", "log_papi"), ("CO", "co")] for nb in (3, 6)]
+    for label, col, nb, models, dirn in plan:
+        R6.NB = nb; _LOG[0] = label.startswith("log")
         rows, BS, P, df, DIR = R6.run(D, label, col, models, rng, dirn=dirn); R += rows
         if dirn:
             K += contrasts(rows, BS, P, df, DIR, label, rng)
         else:
             for a, b in PAIRS:
                 K += R6.contrast(BS, a, b, rows, label)
-    R6.NB = 3  # positive reference arm (A2.1), abp_ok anchors
+    R6.NB = 3; _LOG[0] = False  # positive reference arm (A2.1), abp_ok anchors
     rows, BS, P, df, DIR = R6.run(D, "CO abp_ok baseline=3", "co", ["T+HR", "T+HR+FM", "T+HR+ABP"], rng, dirn=True); R += rows
     for a, b in [("T+HR+FM", "T+HR"), ("T+HR+ABP", "T+HR")]:
         K += R6.contrast(BS, a, b, rows, "CO abp_ok baseline=3", DIR, rng)
@@ -72,10 +82,13 @@ if __name__ == "__main__":
                change_r_lo=r["r_lo"], change_r_hi=r["r_hi"], median_patient_r=r["median_patient_r"]) for r in rows]
     R, K = pd.DataFrame(R), pd.DataFrame(K)
     R.to_csv(L.OUT / "vitaldb_results.csv", index=False); K.to_csv(L.OUT / "vitaldb_contrasts.csv", index=False)
-    p2 = pick(K, "CO baseline=3", "T+HR+FM vs T", "MAE (improvement)")
-    chk6 = pick(K, "CO baseline=6", "T+HR+FM vs T", "MAE (improvement)")
-    chkd = pick(K, "CO baseline=3", "T+HR+FM vs T", "direction_acc")
-    json.dump(dict(P2=p2, check_6anchor=chk6, check_direction=chkd), open(L.OUT / "vitaldb_primary.json", "w"), indent=1)
+    J = {}
+    for key, t in [("P3", "CPO"), ("P4", "log(PAPi)"), ("CO_secondary", "CO")]:
+        J[key] = dict(primary=pick(K, f"{t} baseline=3", "T+HR+FM vs T", "MAE (improvement)"),
+                      check_6anchor=pick(K, f"{t} baseline=6", "T+HR+FM vs T", "MAE (improvement)"),
+                      check_direction=pick(K, f"{t} baseline=3", "T+HR+FM vs T", "direction_acc"))
+    json.dump(J, open(L.OUT / "vitaldb_primary.json", "w"), indent=1)
     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 30)
     print("A4 VitalDB (post hoc)\n"); print(R.round(3).to_string(index=False)); print(); print(K.round(4).to_string(index=False))
-    print("\nP2:", p2); print("6-anchor check:", chk6); print("direction check:", chkd)
+    for k, v in J.items():
+        print(f"\n{k}:", v)
