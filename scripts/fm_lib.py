@@ -56,7 +56,12 @@ def load_model(threads=None):
     m = Net1D(in_channels=1, base_filters=64, ratio=1, filter_list=[64, 160, 160, 400, 400, 1024, 1024],
               m_blocks_list=[2, 2, 2, 3, 3, 4, 4], kernel_size=16, stride=2, groups_width=16, verbose=False,
               use_bn=False, use_do=False, n_classes=150)
-    sd = torch.load(CKPT, map_location="cpu", weights_only=True)["state_dict"]
+    # the checkpoint stores numpy scalars (e.g. a saved metric) next to the weights; allow-list only those types
+    allow = [(np._core.multiarray.scalar, "numpy.core.multiarray.scalar"), np.dtype,
+             (type(np.dtype(np.float64)), "numpy.dtypes.Float64DType"), (type(np.dtype(np.float32)), "numpy.dtypes.Float32DType"),
+             (type(np.dtype(np.int64)), "numpy.dtypes.Int64DType")]
+    with torch.serialization.safe_globals(allow):
+        sd = torch.load(CKPT, map_location="cpu", weights_only=True)["state_dict"]
     r = m.load_state_dict(sd, strict=False)
     assert not r.missing_keys, f"missing keys: {r.missing_keys[:5]}"
     return m.eval()
