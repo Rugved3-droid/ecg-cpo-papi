@@ -239,3 +239,10 @@ All 8 "other" rows stay non-sinus. No reclassification.
    - Ties in penalty choice go to the larger λ.
    - Bootstrap CIs are percentile intervals; single-class resamples are redrawn.
 9. Header: By R.P.; over-read completed 2026-11-21; dated 2026-11-22.
+
+### D32. VitalDB within-patient trending study (drafted 2026-11-25, pending user approval)
+- Why: the MIMIC-III development CV (510 pts) showed no ECG information beyond HR for CO or log(PAPi). Its sparse CO and 125 Hz monitor ECG could not test trending. VitalDB is open access and has continuous 500 Hz ECG together with continuous thermodilution CO (Vigilance), PA pressures and CVP.
+- Cohort (metadata only, v00): 65 cases/65 patients with Vigilance/CO and ECG_II. 3 pilot cases (945, 2326, 2700; seed 20261125) are for pipeline engineering only. Analysis cohort: CO 62, PAPi 57.
+- No train/test split: with 62 patients, a single frozen leave-one-patient-out analysis replaces dev/test. All settings are carried over from MIMIC-III (features, GBM hyperparameters, plausibility rules) so that nothing is tuned on VitalDB.
+- Protocol: protocol_vitaldb.md v0.1. It is frozen at a git commit before any analysis-case label is read.
+- The MIMIC-III locked test set is still unopened. That decision is separate and still pending.
