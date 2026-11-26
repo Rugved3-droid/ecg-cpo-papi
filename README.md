@@ -1,25 +1,66 @@
-# ECG -> CPO / PAPi feasibility (SCG-RHC), Phase 0
+# Does the ECG add hemodynamic information beyond heart rate?
 
-Phase 0 only: data, labels, ECG extraction and counts. No model is trained here.
+Analysis code, frozen protocols, decision log and aggregate results for:
 
-## Setup
+> Parmar R, Fahim M, Budzikowski A. *Does the electrocardiogram add hemodynamic information beyond heart rate? A three-cohort study of cardiac output, cardiac power output and pulmonary artery pulsatility index.* (submitted)
+
+**Bottom line:** in three open cohorts, ECG-derived features showed no consistent incremental value over heart rate or elapsed time for cardiac output (CO), cardiac power output (CPO) or the pulmonary artery pulsatility index (PAPi). The apparent signals came from four design choices:
+
+- random (leaky) splits;
+- leave-one-out AUROC;
+- weak heart-rate comparators;
+- baselines that use future data.
+
+## Cohorts
+
+| Cohort | Source | Setting | Scripts |
+|---|---|---|---|
+| SCG-RHC | PhysioNet, doi:10.13026/133d-pk11 (open, ODC-By 1.0) | Right-heart catheterization, 37 / 61 patients | `scripts/s00`–`s10`, `phase1_*` |
+| MIMIC-III Waveform Database Matched Subset | PhysioNet, doi:10.13026/c2294b (open, ODbL 1.0) | ICU monitor ECG, locked patient-level test set | `scripts/m00`–`m09`, `mimic_ecg.py` |
+| VitalDB | vitaldb.net, Lee et al. Sci Data 2022 | Liver transplantation, continuous thermodilution CO | `scripts/v00`–`v09` |
+
+## Prespecification (verifiable in this history)
+
+| Protocol | Frozen at commit | Date |
+|---|---|---|
+| SCG-RHC `protocol.md` v1.0 | `8053e36` (hash recorded in `696bb51`) | 2026-11-22 |
+| VitalDB `protocol_vitaldb.md` v1.0 | `b4920ab` (hash recorded in `2ca03bf`) | 2026-11-25 |
+| MIMIC-III locked test evaluation (D34) | `8d678c2`, before any test label was read | 2026-11-25 |
+| Addendum A2 `protocol_addendum_v2.md` | `ffd29c0` | 2026-11-25 |
+| Diagnostic pass A3 (D36) | `3dd19d8`, logged before running | 2026-11-25 |
+
+Every deviation and decision is logged in `DECISIONS.md`. Analyses run after the original protocols are labelled post hoc throughout.
+
+## Results
+
+| Analysis | Results |
+|---|---|
+| SCG-RHC | `phase1_results.md`, `outputs/phase1/` |
+| MIMIC-III | `outputs/mimic3/` (`test_*`, `a2_ladder_*`, `a3_L4_vs_L3*`) |
+| VitalDB, A2/A3 and SCG-RHC leave-pair-out | `vitaldb_results.md`, `outputs/vitaldb/` |
+| Equivalence summary | `outputs/a2_equivalence.csv` |
+| Simulations | `outputs/simulation/` |
+
+## Reproduce
+
 ```
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m pip install -r requirements.txt   # plus: vitaldb
 ```
 
-## Rerun (from the repo root)
-| Step | Command | Output |
-|---|---|---|
-| 0.1a download | `python -I scripts/s00_download.py data_raw/scg-rhc` | `data_raw/scg-rhc/` (processed_data + meta_information, SHA256-verified) |
-| 0.1b inventory | `.venv/Scripts/python -I scripts/s01_inventory.py data_raw/scg-rhc` | `inventory.md`, `outputs/inventory_*.csv` |
-| 0.2a PA trace cross-check | `.venv/Scripts/python -I scripts/s02a_pa_trace.py data_raw/scg-rhc` | `outputs/pa_trace.csv`, `qc_plots/pa_windows/` |
-| 0.2b labels | `.venv/Scripts/python -I scripts/s02b_labels.py data_raw/scg-rhc` | `labels.csv`, `exclusions.csv`, `outputs/annotation_phases.csv` |
-| 0.3 ECG | `.venv/Scripts/python -I scripts/s03_ecg.py data_raw/scg-rhc` | `ecg_features.csv`, `ecg_windows.csv`, `ecg_segments/`, `qc_plots/ecg*/`, appends `exclusions.csv` |
-| 0.4 report | `.venv/Scripts/python -I scripts/s04_report.py` | `phase0_report.md`, `report_figs/` |
+- Run the scripts in numeric order within each prefix. Each script's docstring gives its usage.
+- Raw data are not included. Download them from the sources above:
+  - SCG-RHC: `s00_download.py`.
+  - MIMIC-III: `m00`–`m04` stream from PhysioNet.
+  - VitalDB: the `vitaldb` package via `v00`/`v01`.
+- Long jobs (permutations, leave-pair-out) take hours on a CPU.
 
-Run the steps in this order. Decisions are logged in `DECISIONS.md`; `protocol.md` is the pre-registration draft (not yet frozen). The download step needs `raw_data/annotations/` too, which it now fetches.
+## Licenses
 
-`wget` is not available on this machine, and the PhysioNet `/files/` directory index returned 502 errors. So `s00_download.py` fetches each file listed in `SHA256SUMS.txt` and checks its hash. `raw_data/macLabData`, `raw_data/wearable_patch` and `signal_preview/` are not downloaded.
+- **Code:** MIT (see `LICENSE`).
+- **Derived data files** remain under the source licenses:
+  - SCG-RHC derivatives (`labels.csv`, `ecg_*`, `overread*`, `qc_plots/`): ODC-By 1.0. Cite Chan et al., PhysioNet 2023.
+  - MIMIC-III derivatives under `outputs/mimic3*`: ODbL 1.0.
+- Please also cite PhysioNet (Goldberger et al., Circulation 2000), MIMIC-III (Johnson et al., Sci Data 2016) and VitalDB (Lee et al., Sci Data 2022).
 
-Dataset: Chan M, Klein L, Fan J, Inan O. SCG-RHC (v1.0.0). PhysioNet 2023. doi:10.13026/133d-pk11.
+Analysis code was written with the assistance of Claude Code (Anthropic) under the direction of the first author. The authors reviewed all code and outputs.
