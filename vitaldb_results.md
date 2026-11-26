@@ -51,3 +51,53 @@ Treating events as independent gives p ≤ 10⁻⁸ for every design, including 
 - **E+P+T vs T:** 0.562 vs 0.562. The 0.09 gain over P+T reflects P+T being a degraded time model (lab variables are missing for about a third of anchors), not added ECG information.
 - **ECG features over time:** HR (r 0.46) and QTc (r 0.34) drift with surgical time within patients.
 - **T-wave amplitude:** within-patient r with CO is −0.30, falling to −0.12 after a per-patient time trend is removed (cubic −0.16, quintic −0.12). This is a small residual association and hypothesis-generating only. Possible explanations include volume or impedance (Brody-type) effects.
+
+# Addendum A2 results (protocol_addendum_v2.md, frozen ffd29c0; all post hoc relative to the original protocols)
+
+## A2.3 SCG-RHC leave-pair-out (LPO) repair (s09)
+
+| Cohort | Target | B | E | E2 | E vs B Δ [95% CI] |
+|---|---|---|---|---|---|
+| primary n=37 | CI<2.2 (23 ev) | 0.503 | 0.640 | 0.478 | 0.137 [−0.087, 0.373] |
+| primary | CI<1.8 (11 ev) | 0.378 | 0.885 | 0.825 | 0.507 [0.252, 0.724] |
+| primary | CPO<0.8 (26 ev) | 0.646 | 0.738 | 0.635 | 0.092 [−0.150, 0.315] |
+| lead II n=61 | CI<2.2 (30 ev) | 0.461 | — | 0.384 | E2: −0.077 [−0.253, 0.099] |
+| lead II | CI<1.8 (13 ev) | 0.204 | — | 0.571 | E2: 0.367 [0.159, 0.559] |
+| lead II | CPO<0.8 (32 ev) | 0.511 | — | 0.425 | E2: −0.086 [−0.200, 0.030] |
+
+**CI<2.2:**
+- The LPO repair removes the B = 0.000 artifact (B is now 0.503).
+- E (0.640) is not shown to beat B.
+- Brier and log loss show no gain.
+
+**CI<1.8, primary cohort:**
+- E is strong: LPO AUROC 0.885 [0.759, 0.979], Brier improvement 0.109 [0.037, 0.182].
+- It stays exploratory: 11 events, a secondary threshold, post hoc repair.
+
+**CI<1.8, lead II cohort:**
+- **It does not replicate.** E2 alone is 0.571 [0.394, 0.739], close to chance, and its Brier score is worse than B (−0.007 [−0.014, −0.001]).
+- The "significant" E2 vs B Δ comes from B scoring 0.204 [0.072, 0.362], significantly below 0.5.
+- B's low score is not the intercept artifact, which LPO cancels (simulation: no-signal LPO 0.53). It is unexplained: either a chance inverse association of baseline covariates or residual estimator bias. It is reported as such.
+
+## A2.4 Equivalence summary (v08 → outputs/a2_equivalence.csv)
+
+| Classification | Contrasts |
+|---|---|
+| **Benefit ruled out** (CI upper bound below the SESOI) | All 8 MIMIC-III test contrasts: CO and log(PAPi) MAE and trend r, both the prespecified D34 contrasts and the same-learner morphology ladder |
+| | VitalDB retrospective E+T vs T |
+| | VitalDB log(PAPi), retrospective and real-time MAE |
+| | VitalDB real-time 15-min direction accuracy for CO |
+| **Benefit shown** | VitalDB prespecified E vs B (CO), which is fully explained by time in the retrospective design |
+| | VitalDB real-time T+HR+ECG vs T+HR for CO (change r 0.23 [0.08, 0.36]; MAE 0.15 [0.02, 0.29] L/min) and CPO (change r 0.26) |
+| | SCG-RHC CI<1.8, primary cohort only (does not replicate in lead II) |
+| **Inconclusive** | SCG-RHC log(PAPi) MAE |
+| | VitalDB real-time log(PAPi) change r |
+| | SCG-RHC CI<2.2 and CPO<0.8 (no AUROC SESOI prespecified; not shown) |
+
+## Revised overall conclusion
+
+- **Absolute levels:** a clinically meaningful incremental benefit of the ECG over HR is excluded in the MIMIC-III locked test, for both CO and PAPi.
+- **Short-term trending:** a gain of 5 percentage points or more in 15-min direction accuracy is excluded (VitalDB).
+- **Slow drift:** with a real-time start-of-case calibration, the ECG adds modest information beyond time and HR about slow drift of CO and CPO. This was seen post hoc, in liver transplantation only, and errors remain large (MAE about 1.5 L/min).
+- **PAPi:** no evidence of ECG information in any design.
+- **Design dependence:** the apparent value of the ECG depends strongly on the comparator and the validation design, as reproduced by the A2.5 simulations.
