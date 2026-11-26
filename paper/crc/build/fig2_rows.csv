@@ -1,0 +1,28 @@
+group,label,est,lo,hi,SESOI,prespecified
+MIMIC-III locked test: ECG features vs HR,CO MAE,-0.0283126801265811,-0.0970210096729639,0.0361061515612449,0.1,True
+MIMIC-III locked test: ECG features vs HR,CO trend r,-0.180144105335682,-0.2708344398810926,-0.0958957362300861,0.1,True
+MIMIC-III locked test: ECG features vs HR,log(PAPi) MAE,0.0135970748162849,-0.0066627998963665,0.0352680559363442,0.05,True
+MIMIC-III locked test: ECG features vs HR,log(PAPi) trend r,-0.0056041706476456,-0.0935677728438348,0.0906143944068983,0.1,True
+"MIMIC-III, same learner: full ECG vs ECG-derived HR",CO MAE,-0.0200300865229134,-0.0847916694842274,0.0370777194440408,0.1,False
+"MIMIC-III, same learner: full ECG vs ECG-derived HR",CO trend r,-0.0717732078221729,-0.1399419870207464,-0.0028134830715859,0.1,False
+"MIMIC-III, same learner: full ECG vs ECG-derived HR",log(PAPi) MAE,0.0116333183721729,-0.0072884479110696,0.0319332685600371,0.05,False
+"MIMIC-III, same learner: full ECG vs ECG-derived HR",log(PAPi) trend r,-0.0122344190144583,-0.0764007389191802,0.0495163205542241,0.1,False
+"MIMIC-III, same learner: morphology block (vs HR + rhythm)",CO MAE,-0.0204854919339056,-0.078728406009156,0.0352383183156742,0.1,False
+"MIMIC-III, same learner: morphology block (vs HR + rhythm)",CO trend r,-0.0818458799935271,-0.1490611882669389,-0.0113316323605644,0.1,False
+"MIMIC-III, same learner: morphology block (vs HR + rhythm)",log(PAPi) MAE,0.0176679755502341,-0.0033290406411445,0.040211384116071,0.05,False
+"MIMIC-III, same learner: morphology block (vs HR + rhythm)",log(PAPi) trend r,0.0028938040366619,-0.0548239771304122,0.0688296475810467,0.1,False
+"VitalDB, retrospective centering",CO trend r: E vs B,0.5191933244041085,0.3884500292309764,0.6377758620113102,0.1,True
+"VitalDB, retrospective centering",log(PAPi) trend r: E vs B,-0.0171665861735921,-0.1177617642755183,0.0796511071041495,0.1,True
+"VitalDB, retrospective centering",CO trend r: E+T vs T,0.0116276376159577,-0.0282584776050789,0.0520052430354293,0.1,False
+"VitalDB, past-only baseline (3 anchors), CO",change r: T+HR+E vs T+HR,0.2303739468326923,0.082652990058562,0.3644543548432331,0.1,False
+"VitalDB, past-only baseline (3 anchors), CO",MAE: T+HR+E vs T+HR,0.149772468273559,0.0232639810820573,0.2875592384054961,0.1,False
+"VitalDB, past-only baseline (3 anchors), CO",15-min direction: T+HR+E vs T+HR,-0.0124888492417485,-0.0574016821842692,0.0338651761517614,0.05,False
+"VitalDB, past-only baseline (3 anchors), CO",change r: T+HR+E vs T,0.1970042677380393,0.0429270220775051,0.3210261688314015,0.1,False
+"VitalDB, past-only baseline (3 anchors), CO",MAE: T+HR+E vs T,0.0812826931901316,-0.0261736833538263,0.1850941899091408,0.1,False
+"VitalDB, past-only baseline (3 anchors), CO",15-min direction: T+HR+E vs T,-0.0642283675289919,-0.1056033539042669,-0.0228228486040986,0.05,False
+"VitalDB, past-only baseline (6 anchors), CO",change r: T+HR+E vs T+HR,0.0977411812839853,-0.0050413354735891,0.2005030226552391,0.1,False
+"VitalDB, past-only baseline (6 anchors), CO",MAE: T+HR+E vs T+HR,0.036331339834466,-0.0817545467609054,0.1572817732469288,0.1,False
+"VitalDB, past-only baseline (6 anchors), CO",15-min direction: T+HR+E vs T+HR,-0.0125361620057858,-0.0580394413354568,0.0359122847512819,0.05,False
+"VitalDB, past-only baseline (6 anchors), CO",change r: T+HR+E vs T,0.0966008643358186,-0.0301438898743571,0.2089052053416988,0.1,False
+"VitalDB, past-only baseline (6 anchors), CO",MAE: T+HR+E vs T,-0.0273642261812288,-0.1298795241163593,0.0708616730573594,0.1,False
+"VitalDB, past-only baseline (6 anchors), CO",15-min direction: T+HR+E vs T,-0.0684667309546769,-0.1196257601322097,-0.0167418399653782,0.05,False

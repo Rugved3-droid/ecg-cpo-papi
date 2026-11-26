@@ -1,0 +1,1110 @@
+{
+ "fincke": {
+  "src": "crossref",
+  "DOI": "10.1016/j.jacc.2004.03.060",
+  "title": "Cardiac power is the strongest hemodynamic correlate of mortality in cardiogenic shock: A report from the SHOCK trial registry",
+  "year": 2004,
+  "journal": "Journal of the American College of Cardiology",
+  "volume": "44",
+  "issue": "2",
+  "page": "340-348",
+  "authors": [
+   [
+    "Fincke",
+    "Rupert"
+   ],
+   [
+    "Hochman",
+    "Judith S."
+   ],
+   [
+    "Lowe",
+    "April M."
+   ],
+   [
+    "Menon",
+    "Venu"
+   ],
+   [
+    "Slater",
+    "James N."
+   ],
+   [
+    "Webb",
+    "John G."
+   ],
+   [
+    "LeJemtel",
+    "Thierry H."
+   ],
+   [
+    "Cotter",
+    "Gad"
+   ]
+  ]
+ },
+ "korabathina": {
+  "src": "crossref",
+  "DOI": "10.1002/ccd.23309",
+  "title": "The pulmonary artery pulsatility index identifies severe right ventricular dysfunction in acute inferior myocardial infarction",
+  "year": 2012,
+  "journal": "Cathet Cardio Intervent",
+  "volume": "80",
+  "issue": "4",
+  "page": "593-600",
+  "authors": [
+   [
+    "Korabathina",
+    "Ravi"
+   ],
+   [
+    "Heffernan",
+    "Kevin S."
+   ],
+   [
+    "Paruchuri",
+    "Vikram"
+   ],
+   [
+    "Patel",
+    "Ayan R."
+   ],
+   [
+    "Mudd",
+    "James O."
+   ],
+   [
+    "Prutkin",
+    "Jordan M."
+   ],
+   [
+    "Orr",
+    "Nicole M."
+   ],
+   [
+    "Weintraub",
+    "Andrew"
+   ],
+   [
+    "Kimmelstiel",
+    "Carey D."
+   ],
+   [
+    "Kapur",
+    "Navin K."
+   ]
+  ]
+ },
+ "kang": {
+  "src": "crossref",
+  "DOI": "10.1016/j.healun.2015.06.009",
+  "title": "Pulmonary artery pulsatility index predicts right ventricular failure after left ventricular assist device implantation",
+  "year": 2016,
+  "journal": "The Journal of Heart and Lung Transplantation",
+  "volume": "35",
+  "issue": "1",
+  "page": "67-73",
+  "authors": [
+   [
+    "Kang",
+    "Guson"
+   ],
+   [
+    "Ha",
+    "Richard"
+   ],
+   [
+    "Banerjee",
+    "Dipanjan"
+   ]
+  ]
+ },
+ "kochav": {
+  "src": "crossref",
+  "DOI": "10.1016/j.cardfail.2018.03.008",
+  "title": "Prognostic Impact of Pulmonary Artery Pulsatility Index (PAPi) in Patients With Advanced Heart Failure: Insights From the ESCAPE Trial",
+  "year": 2018,
+  "journal": "Journal of Cardiac Failure",
+  "volume": "24",
+  "issue": "7",
+  "page": "453-459",
+  "authors": [
+   [
+    "Kochav",
+    "Stephanie Meller"
+   ],
+   [
+    "Flores",
+    "Raul J."
+   ],
+   [
+    "Truby",
+    "Lauren K."
+   ],
+   [
+    "Topkara",
+    "Veli K."
+   ]
+  ]
+ },
+ "attia": {
+  "src": "crossref",
+  "DOI": "10.1038/s41591-018-0240-2",
+  "title": "Screening for cardiac contractile dysfunction using an artificial intelligence–enabled electrocardiogram",
+  "year": 2019,
+  "journal": "Nat Med",
+  "volume": "25",
+  "issue": "1",
+  "page": "70-74",
+  "authors": [
+   [
+    "Attia",
+    "Zachi I."
+   ],
+   [
+    "Kapa",
+    "Suraj"
+   ],
+   [
+    "Lopez-Jimenez",
+    "Francisco"
+   ],
+   [
+    "McKie",
+    "Paul M."
+   ],
+   [
+    "Ladewig",
+    "Dorothy J."
+   ],
+   [
+    "Satam",
+    "Gaurav"
+   ],
+   [
+    "Pellikka",
+    "Patricia A."
+   ],
+   [
+    "Enriquez-Sarano",
+    "Maurice"
+   ],
+   [
+    "Noseworthy",
+    "Peter A."
+   ],
+   [
+    "Munger",
+    "Thomas M."
+   ],
+   [
+    "Asirvatham",
+    "Samuel J."
+   ],
+   [
+    "Scott",
+    "Christopher G."
+   ],
+   [
+    "Carter",
+    "Rickey E."
+   ],
+   [
+    "Friedman",
+    "Paul A."
+   ]
+  ]
+ },
+ "schlesinger": {
+  "src": "crossref",
+  "DOI": "10.1016/j.jacadv.2022.100003",
+  "title": "A Deep Learning Model for Inferring Elevated Pulmonary Capillary Wedge Pressures From the 12-Lead Electrocardiogram",
+  "year": 2022,
+  "journal": "JACC: Advances",
+  "volume": "1",
+  "issue": "1",
+  "page": "100003",
+  "authors": [
+   [
+    "Schlesinger",
+    "Daphne E."
+   ],
+   [
+    "Diamant",
+    "Nathaniel"
+   ],
+   [
+    "Raghu",
+    "Aniruddh"
+   ],
+   [
+    "Reinertsen",
+    "Erik"
+   ],
+   [
+    "Young",
+    "Katherine"
+   ],
+   [
+    "Batra",
+    "Puneet"
+   ],
+   [
+    "Pomerantsev",
+    "Eugene"
+   ],
+   [
+    "Stultz",
+    "Collin M."
+   ]
+  ]
+ },
+ "raghu": {
+  "src": "crossref",
+  "DOI": "10.1038/s41598-023-30900-9",
+  "title": "ECG-guided non-invasive estimation of pulmonary congestion in patients with heart failure",
+  "year": 2023,
+  "journal": "Sci Rep",
+  "volume": "13",
+  "issue": "1",
+  "page": "3923",
+  "authors": [
+   [
+    "Raghu",
+    "Aniruddh"
+   ],
+   [
+    "Schlesinger",
+    "Daphne"
+   ],
+   [
+    "Pomerantsev",
+    "Eugene"
+   ],
+   [
+    "Devireddy",
+    "Srikanth"
+   ],
+   [
+    "Shah",
+    "Pinak"
+   ],
+   [
+    "Garasic",
+    "Joseph"
+   ],
+   [
+    "Guttag",
+    "John"
+   ],
+   [
+    "Stultz",
+    "Collin M."
+   ]
+  ]
+ },
+ "wang": {
+  "src": "crossref",
+  "DOI": "10.1016/j.amjcard.2025.09.037",
+  "title": "Deep Learning Predicts Cardiac Output from Seismocardiographic Signals in Heart Failure",
+  "year": 2026,
+  "journal": "The American Journal of Cardiology",
+  "volume": "259",
+  "issue": null,
+  "page": "97-104",
+  "authors": [
+   [
+    "Wang",
+    "Jesse"
+   ],
+   [
+    "Nouraie",
+    "Seyed M."
+   ],
+   [
+    "Kelly",
+    "Neil J."
+   ],
+   [
+    "Chan",
+    "Stephen Y."
+   ]
+  ]
+ },
+ "saugel": {
+  "src": "crossref",
+  "DOI": "10.1016/j.bja.2020.09.049",
+  "title": "Cardiac output estimation using pulse wave analysis—physiology, algorithms, and technologies: a narrative review",
+  "year": 2021,
+  "journal": "British Journal of Anaesthesia",
+  "volume": "126",
+  "issue": "1",
+  "page": "67-76",
+  "authors": [
+   [
+    "Saugel",
+    "Bernd"
+   ],
+   [
+    "Kouz",
+    "Karim"
+   ],
+   [
+    "Scheeren",
+    "Thomas W.L."
+   ],
+   [
+    "Greiwe",
+    "Gillis"
+   ],
+   [
+    "Hoppe",
+    "Phillip"
+   ],
+   [
+    "Romagnoli",
+    "Stefano"
+   ],
+   [
+    "de Backer",
+    "Daniel"
+   ]
+  ]
+ },
+ "critchley1999": {
+  "src": "crossref",
+  "DOI": "10.1023/a:1009982611386",
+  "title": "A Meta-Analysis of Studies Using Bias and Precision Statistics to Compare Cardiac Output Measurement Techniques",
+  "year": 1999,
+  "journal": "J Clin Monit Comput",
+  "volume": "15",
+  "issue": "2",
+  "page": "85-91",
+  "authors": [
+   [
+    "Critchley",
+    "Lester A. H."
+   ],
+   [
+    "Critchley",
+    "Julian A. J. H."
+   ]
+  ]
+ },
+ "critchley2010": {
+  "src": "crossref",
+  "DOI": "10.1213/ane.0b013e3181f08a5b",
+  "title": "A Critical Review of the Ability of Continuous Cardiac Output Monitors to Measure Trends in Cardiac Output",
+  "year": 2010,
+  "journal": "Anesthesia &amp; Analgesia",
+  "volume": "111",
+  "issue": "5",
+  "page": "1180-1192",
+  "authors": [
+   [
+    "Critchley",
+    "Lester A."
+   ],
+   [
+    "Lee",
+    "Anna"
+   ],
+   [
+    "Ho",
+    "Anthony M.-H."
+   ]
+  ]
+ },
+ "brody": {
+  "src": "crossref",
+  "DOI": "10.1161/01.res.4.6.731",
+  "title": "A Theoretical Analysis of Intracavitary Blood Mass Influence on the Heart-Lead Relationship",
+  "year": 1956,
+  "journal": "Circulation Research",
+  "volume": "4",
+  "issue": "6",
+  "page": "731-738",
+  "authors": [
+   [
+    "BRODY",
+    "DANIEL A."
+   ]
+  ]
+ },
+ "hilmi": {
+  "src": "crossref",
+  "DOI": "10.1002/lt.21381",
+  "title": "The Impact of Postreperfusion Syndrome on Short-Term Patient and Liver Allograft Outcome in Patients Undergoing Orthotopic Liver Transplantation",
+  "year": 2008,
+  "journal": "Liver Transplantation",
+  "volume": "14",
+  "issue": "4",
+  "page": "504-508",
+  "authors": [
+   [
+    "Hilmi",
+    "Ibtesam"
+   ],
+   [
+    "Horton",
+    "Charles N."
+   ],
+   [
+    "Planinsic",
+    "Raymond M."
+   ],
+   [
+    "Sakai",
+    "Tetsuro"
+   ],
+   [
+    "Nicolau-Raducu",
+    "Ramona"
+   ],
+   [
+    "Damian",
+    "Daniela"
+   ],
+   [
+    "Gligor",
+    "Silivu"
+   ],
+   [
+    "Marcos",
+    "Amadeo"
+   ]
+  ]
+ },
+ "saeb": {
+  "src": "crossref",
+  "DOI": "10.1093/gigascience/gix019",
+  "title": "The need to approximate the use-case in clinical machine learning",
+  "year": 2017,
+  "journal": "GigaScience",
+  "volume": "6",
+  "issue": "5",
+  "page": "gix019",
+  "authors": [
+   [
+    "Saeb",
+    "Sohrab"
+   ],
+   [
+    "Lonini",
+    "Luca"
+   ],
+   [
+    "Jayaraman",
+    "Arun"
+   ],
+   [
+    "Mohr",
+    "David C."
+   ],
+   [
+    "Kording",
+    "Konrad P."
+   ]
+  ]
+ },
+ "roberts": {
+  "src": "crossref",
+  "DOI": "10.1111/ecog.02881",
+  "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+  "year": 2017,
+  "journal": "Ecography",
+  "volume": "40",
+  "issue": "8",
+  "page": "913-929",
+  "authors": [
+   [
+    "Roberts",
+    "David R."
+   ],
+   [
+    "Bahn",
+    "Volker"
+   ],
+   [
+    "Ciuti",
+    "Simone"
+   ],
+   [
+    "Boyce",
+    "Mark S."
+   ],
+   [
+    "Elith",
+    "Jane"
+   ],
+   [
+    "Guillera‐Arroita",
+    "Gurutzeta"
+   ],
+   [
+    "Hauenstein",
+    "Severin"
+   ],
+   [
+    "Lahoz‐Monfort",
+    "José J."
+   ],
+   [
+    "Schröder",
+    "Boris"
+   ],
+   [
+    "Thuiller",
+    "Wilfried"
+   ],
+   [
+    "Warton",
+    "David I."
+   ],
+   [
+    "Wintle",
+    "Brendan A."
+   ],
+   [
+    "Hartig",
+    "Florian"
+   ],
+   [
+    "Dormann",
+    "Carsten F."
+   ]
+  ]
+ },
+ "kaufman": {
+  "src": "crossref",
+  "DOI": "10.1145/2382577.2382579",
+  "title": "Leakage in data mining",
+  "year": 2012,
+  "journal": "ACM Trans. Knowl. Discov. Data",
+  "volume": "6",
+  "issue": "4",
+  "page": "1-21",
+  "authors": [
+   [
+    "Kaufman",
+    "Shachar"
+   ],
+   [
+    "Rosset",
+    "Saharon"
+   ],
+   [
+    "Perlich",
+    "Claudia"
+   ],
+   [
+    "Stitelman",
+    "Ori"
+   ]
+  ]
+ },
+ "kapoor": {
+  "src": "crossref",
+  "DOI": "10.1016/j.patter.2023.100804",
+  "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+  "year": 2023,
+  "journal": "Patterns",
+  "volume": "4",
+  "issue": "9",
+  "page": "100804",
+  "authors": [
+   [
+    "Kapoor",
+    "Sayash"
+   ],
+   [
+    "Narayanan",
+    "Arvind"
+   ]
+  ]
+ },
+ "parker": {
+  "src": "crossref",
+  "DOI": "10.1186/1471-2105-8-326",
+  "title": "Stratification bias in low signal microarray studies",
+  "year": 2007,
+  "journal": "BMC Bioinformatics",
+  "volume": "8",
+  "issue": "1",
+  "page": "326",
+  "authors": [
+   [
+    "Parker",
+    "Brian J"
+   ],
+   [
+    "Günter",
+    "Simon"
+   ],
+   [
+    "Bedo",
+    "Justin"
+   ]
+  ]
+ },
+ "airola": {
+  "src": "crossref",
+  "DOI": "10.1016/j.csda.2010.11.018",
+  "title": "An experimental comparison of cross-validation techniques for estimating the area under the ROC curve",
+  "year": 2011,
+  "journal": "Computational Statistics &amp; Data Analysis",
+  "volume": "55",
+  "issue": "4",
+  "page": "1828-1844",
+  "authors": [
+   [
+    "Airola",
+    "Antti"
+   ],
+   [
+    "Pahikkala",
+    "Tapio"
+   ],
+   [
+    "Waegeman",
+    "Willem"
+   ],
+   [
+    "De Baets",
+    "Bernard"
+   ],
+   [
+    "Salakoski",
+    "Tapio"
+   ]
+  ]
+ },
+ "varma": {
+  "src": "crossref",
+  "DOI": "10.1186/1471-2105-7-91",
+  "title": "Bias in error estimation when using cross-validation for model selection",
+  "year": 2006,
+  "journal": "BMC Bioinformatics",
+  "volume": "7",
+  "issue": "1",
+  "page": "91",
+  "authors": [
+   [
+    "Varma",
+    "Sudhir"
+   ],
+   [
+    "Simon",
+    "Richard"
+   ]
+  ]
+ },
+ "lakens": {
+  "src": "crossref",
+  "DOI": "10.1177/1948550617697177",
+  "title": "Equivalence Tests",
+  "year": 2017,
+  "journal": "Social Psychological and Personality Science",
+  "volume": "8",
+  "issue": "4",
+  "page": "355-362",
+  "authors": [
+   [
+    "Lakens",
+    "Daniël"
+   ]
+  ]
+ },
+ "tripodai": {
+  "src": "crossref",
+  "DOI": "10.1136/bmj-2023-078378",
+  "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+  "year": 2024,
+  "journal": "BMJ",
+  "volume": "385",
+  "issue": null,
+  "page": "e078378",
+  "authors": [
+   [
+    "Collins",
+    "Gary S"
+   ],
+   [
+    "Moons",
+    "Karel G M"
+   ],
+   [
+    "Dhiman",
+    "Paula"
+   ],
+   [
+    "Riley",
+    "Richard D"
+   ],
+   [
+    "Beam",
+    "Andrew L"
+   ],
+   [
+    "Van Calster",
+    "Ben"
+   ],
+   [
+    "Ghassemi",
+    "Marzyeh"
+   ],
+   [
+    "Liu",
+    "Xiaoxuan"
+   ],
+   [
+    "Reitsma",
+    "Johannes B"
+   ],
+   [
+    "van Smeden",
+    "Maarten"
+   ],
+   [
+    "Boulesteix",
+    "Anne-Laure"
+   ],
+   [
+    "Camaradou",
+    "Jennifer Catherine"
+   ],
+   [
+    "Celi",
+    "Leo Anthony"
+   ],
+   [
+    "Denaxas",
+    "Spiros"
+   ],
+   [
+    "Denniston",
+    "Alastair K"
+   ],
+   [
+    "Glocker",
+    "Ben"
+   ],
+   [
+    "Golub",
+    "Robert M"
+   ],
+   [
+    "Harvey",
+    "Hugh"
+   ],
+   [
+    "Heinze",
+    "Georg"
+   ],
+   [
+    "Hoffman",
+    "Michael M"
+   ],
+   [
+    "Kengne",
+    "André Pascal"
+   ],
+   [
+    "Lam",
+    "Emily"
+   ],
+   [
+    "Lee",
+    "Naomi"
+   ],
+   [
+    "Loder",
+    "Elizabeth W"
+   ],
+   [
+    "Maier-Hein",
+    "Lena"
+   ],
+   [
+    "Mateen",
+    "Bilal A"
+   ],
+   [
+    "McCradden",
+    "Melissa D"
+   ],
+   [
+    "Oakden-Rayner",
+    "Lauren"
+   ],
+   [
+    "Ordish",
+    "Johan"
+   ],
+   [
+    "Parnell",
+    "Richard"
+   ],
+   [
+    "Rose",
+    "Sherri"
+   ],
+   [
+    "Singh",
+    "Karandeep"
+   ],
+   [
+    "Wynants",
+    "Laure"
+   ],
+   [
+    "Logullo",
+    "Patricia"
+   ]
+  ]
+ },
+ "riley": {
+  "src": "crossref",
+  "DOI": "10.1136/bmj.m441",
+  "title": "Calculating the sample size required for developing a clinical prediction model",
+  "year": 2020,
+  "journal": "BMJ",
+  "volume": null,
+  "issue": null,
+  "page": "m441",
+  "authors": [
+   [
+    "Riley",
+    "Richard D"
+   ],
+   [
+    "Ensor",
+    "Joie"
+   ],
+   [
+    "Snell",
+    "Kym I E"
+   ],
+   [
+    "Harrell",
+    "Frank E"
+   ],
+   [
+    "Martin",
+    "Glen P"
+   ],
+   [
+    "Reitsma",
+    "Johannes B"
+   ],
+   [
+    "Moons",
+    "Karel G M"
+   ],
+   [
+    "Collins",
+    "Gary"
+   ],
+   [
+    "van Smeden",
+    "Maarten"
+   ]
+  ]
+ },
+ "goldberger": {
+  "src": "crossref",
+  "DOI": "10.1161/01.cir.101.23.e215",
+  "title": "PhysioBank, PhysioToolkit, and PhysioNet",
+  "year": 2000,
+  "journal": "Circulation",
+  "volume": "101",
+  "issue": "23",
+  "page": null,
+  "authors": [
+   [
+    "Goldberger",
+    "Ary L."
+   ],
+   [
+    "Amaral",
+    "Luis A. N."
+   ],
+   [
+    "Glass",
+    "Leon"
+   ],
+   [
+    "Hausdorff",
+    "Jeffrey M."
+   ],
+   [
+    "Ivanov",
+    "Plamen Ch."
+   ],
+   [
+    "Mark",
+    "Roger G."
+   ],
+   [
+    "Mietus",
+    "Joseph E."
+   ],
+   [
+    "Moody",
+    "George B."
+   ],
+   [
+    "Peng",
+    "Chung-Kang"
+   ],
+   [
+    "Stanley",
+    "H. Eugene"
+   ]
+  ]
+ },
+ "vitaldb": {
+  "src": "crossref",
+  "DOI": "10.1038/s41597-022-01411-5",
+  "title": "VitalDB, a high-fidelity multi-parameter vital signs database in surgical patients",
+  "year": 2022,
+  "journal": "Sci Data",
+  "volume": "9",
+  "issue": "1",
+  "page": "279",
+  "authors": [
+   [
+    "Lee",
+    "Hyung-Chul"
+   ],
+   [
+    "Park",
+    "Yoonsang"
+   ],
+   [
+    "Yoon",
+    "Soo Bin"
+   ],
+   [
+    "Yang",
+    "Seong Mi"
+   ],
+   [
+    "Park",
+    "Dongnyeok"
+   ],
+   [
+    "Jung",
+    "Chul-Woo"
+   ]
+  ]
+ },
+ "mimic3": {
+  "src": "crossref",
+  "DOI": "10.1038/sdata.2016.35",
+  "title": "MIMIC-III, a freely accessible critical care database",
+  "year": 2016,
+  "journal": "Sci Data",
+  "volume": "3",
+  "issue": "1",
+  "page": "160035",
+  "authors": [
+   [
+    "Johnson",
+    "Alistair E.W."
+   ],
+   [
+    "Pollard",
+    "Tom J."
+   ],
+   [
+    "Shen",
+    "Lu"
+   ],
+   [
+    "Lehman",
+    "Li-wei H."
+   ],
+   [
+    "Feng",
+    "Mengling"
+   ],
+   [
+    "Ghassemi",
+    "Mohammad"
+   ],
+   [
+    "Moody",
+    "Benjamin"
+   ],
+   [
+    "Szolovits",
+    "Peter"
+   ],
+   [
+    "Anthony Celi",
+    "Leo"
+   ],
+   [
+    "Mark",
+    "Roger G."
+   ]
+  ]
+ },
+ "scgrhc": {
+  "src": "datacite",
+  "DOI": "10.13026/133d-pk11",
+  "title": "SCG-RHC: Wearable Seismocardiogram Signal and Right Heart Catheter Database",
+  "year": 2023,
+  "publisher": "PhysioNet",
+  "version": "1.0.0",
+  "authors": [
+   [
+    "Chan",
+    "Michael"
+   ],
+   [
+    "Klein",
+    "Liviu"
+   ],
+   [
+    "Fan",
+    "Joanna"
+   ],
+   [
+    "Inan",
+    "Omer"
+   ]
+  ]
+ },
+ "mimic3wdb": {
+  "src": "datacite",
+  "DOI": "10.13026/c2294b",
+  "title": "MIMIC-III Waveform Database Matched Subset",
+  "year": 2020,
+  "publisher": "PhysioNet",
+  "version": "1.0",
+  "authors": [
+   [
+    "Moody",
+    "Benjamin"
+   ],
+   [
+    "Moody",
+    "George"
+   ],
+   [
+    "Villarroel",
+    "Mauricio"
+   ],
+   [
+    "Clifford",
+    "Gari"
+   ],
+   [
+    "Silva",
+    "Ikaro"
+   ]
+  ]
+ }
+}

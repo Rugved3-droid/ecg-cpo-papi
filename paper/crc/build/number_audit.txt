@@ -1,0 +1,88 @@
+scg_p_n	37
+mim_co_total_pat	714
+mim_co_pat	204
+vdb_co_cases	54
+scg_lopo_ci22_E	0.50
+mim_co_dmae_full	−0.028, 95% CI −0.097 to 0.036
+vdb_co_dr_full	0.52, 95% CI 0.39 to 0.64
+vdb_co_ETvT_full	0.01, 95% CI −0.03 to 0.05
+k3_THRECGvT_dir	−6.4
+nd_vdb_co_ok	0.26
+nd_vdb_co_leak	0.76
+scg_l_n	61
+vdb_screen	65
+vdb_pilot	3
+vdb_analysis	62
+vdb_papi_cases	56
+scg_p_ci22	23
+scg_p_ci18	11
+mimdev_co_ev	5,205
+mimdev_co_pat	510
+mim_co_ev	2,214
+mim_gap_test	131
+vdb_co_anch	3,269
+vdb_papi_anch	3,613
+vdb_ecgok	97.3
+scg_lopo_ci22_E_full	0.50, 95% CI 0.30 to 0.69
+scg_perm_ci22_E	0.14
+scg_papi_mae_E	0.50
+scg_papi_mae_B	0.47
+scg_papi_dmae_full	−0.02, 95% CI −0.14 to 0.09
+scg_papi_holm	0.66
+lpo_primary_CIlt22_B	0.50
+lpo_primary_CIlt22_E	0.64
+lpoc_primary_CIlt22_EvsB_AUROC_LPO_full	0.14, 95% CI −0.09 to 0.37
+lpo_primary_CIlt18_E_full	0.88, 95% CI 0.76 to 0.98
+lpoc_primary_CIlt18_EvsB_Brier_full	0.109, 95% CI 0.037 to 0.182
+lpo_leadII_CIlt18_E2_full	0.57, 95% CI 0.39 to 0.74
+lpoc_leadII_CIlt18_E2vsB_Brier_full	−0.007, 95% CI −0.014 to −0.001
+lpo_primary_CIlt18_E2	0.83
+lpo_leadII_CIlt18_B_full	0.20, 95% CI 0.07 to 0.36
+perm_n	100
+perm_mean	0.49
+perm_lo	0.16
+perm_hi	0.73
+perm_p	0.069
+mim_co_ECG_mae	1.23
+mim_co_HR_lin_mae	1.20
+mim_co_ECG_pe	61
+mim_co_HR_lin_pe	58
+mim_co_dtr_full	−0.18, 95% CI −0.27 to −0.10
+mim_papi_dmae_full	0.014, 95% CI −0.007 to 0.035
+lad_co_dmae_full	−0.020, 95% CI −0.085 to 0.037
+lad_papi_dmae_full	0.012, 95% CI −0.007 to 0.032
+l43_co_dmae_full	−0.020, 95% CI −0.079 to 0.035
+l43_papi_dmae_full	0.018, 95% CI −0.003 to 0.040
+vdb_co_E_r	0.39
+vdb_co_B_r	−0.13
+vdb_co_holm	0.002
+vdb_papi_dr_full	−0.02, 95% CI −0.12 to 0.08
+vdb_papi_holm	0.726
+vdb_conc	62
+vdb_conc_n	436
+vdb_co_T_r_full	0.56, 95% CI 0.49 to 0.63
+vdb_cpo_ETvT_full	0.01, 95% CI −0.04 to 0.06
+k3_THRECGvTHR_r_full	0.23, 95% CI 0.08 to 0.36
+k3_THRECGvTHR_mae_full	0.15, 95% CI 0.02 to 0.29
+k3_THRECGvT_r_full	0.20, 95% CI 0.04 to 0.32
+k3_THRECGvT_mae_full	0.08, 95% CI −0.03 to 0.19
+k3_THRECGvT_dir_full	−6.4, 95% CI −10.6 to −2.3
+k3_THRECGvT_c15_full	−0.20, 95% CI −0.25 to −0.16
+k6_THRECGvTHR_r_full	0.10, 95% CI −0.01 to 0.20
+rt3_THRECG_dir	53.9
+rt3_T_dir	60.3
+rt3_maj	53.6
+tl_calib	83
+tl_calib_iqr	78–98
+nd_mim_co_leak	0.29
+nd_mim_co_ok	0.02
+sim2_R2_random_split	0.50
+sim2_R2_patient_heldout	−0.37
+sim2_trend_r_ECG	0.68
+sim2_trend_r_time	0.79
+sim2_trend_r_ECG_time	0.78
+sim1_lopo_lo	0.12
+sim1_lopo_hi	0.17
+sim1_lpo	0.53
+vdb_B_medpt	0.16
+vdb_A_vs_E_full	0.14, 95% CI 0.08 to 0.19
