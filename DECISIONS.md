@@ -300,3 +300,16 @@ All 8 "other" rows stay non-sinus. No reclassification.
   - The PAPi claim becomes "no consistent incremental performance demonstrated".
   - M0 trend r is shown as "—".
 - **Venue:** first choice Anesthesia & Analgesia (author charges to be verified); stretch J Clin Anesth; fallbacks JCVA, Physiol Meas.
+
+### D37. Black-box foundation-model arm A4 (2026-11-26, logged and frozen before any embedding or outcome model is run)
+- The user asked for a black-box model that can find any ECG signal for CO, CPO and PAPi, with interpretation after a positive result. The published analyses tested only hand-crafted features (plus a small dev-only CNN in MIMIC-III).
+- The CRC submission is on hold until A4 is complete.
+- Encoder: ECGFounder single-lead.
+  - MIT licence; weights sha256 f863a388...; code 04edac7; stored in D:\ecg-fm-models.
+  - Representation: frozen 1,024-d embeddings → PCA fit on MIMIC-III dev only (32 PCs; 8 for SCG-RHC).
+  - Secondary arm: partial fine-tuning of stages 5-6 in MIMIC-III.
+- Same learners, comparators and patient-held-out validation as A2/A3. Elapsed time is a comparator in VitalDB.
+- Three primaries with Holm adjustment. The VitalDB positivity rule also requires the 6-anchor baseline and direction checks.
+- A label-free HR sanity gate must pass before any outcome is read.
+- Interpretation (occlusion, integrated gradients, PC–feature/time correlations) runs only if a primary is positive.
+- Scripts f00–f06 run in the user's terminal.
