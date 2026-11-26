@@ -262,3 +262,19 @@ All 8 "other" rows stay non-sinus. No reclassification.
   - "ECG adds value" for a target only if the ΔMAE 95% CI excludes 0 in favour of ECG.
 - Secondary: ECG+ABP vs HR_lin and ECG+ABP vs ABP (abp_ok cohort). CNN not evaluated: it underperformed on dev.
 - Dev results (m06): ECG did not beat HR_lin on MAE for either target. The test set is a confirmation, not a model selection.
+
+### D35. External methods critique → addendum protocol A2 (2026-11-25; user approved starting "can we start doing it")
+- An LLM reviewer's critique was checked against the code and data. Accepted:
+  - Wording: "prespecified and frozen at commit hashes", not "pre-registered".
+  - The "about 3%" PAPi statement is removed.
+  - The v04 seed mismatch with m06 is fixed.
+  - The SCG-RHC permutation test is a global null (it shuffles the outcome and tests E's AUROC), not a conditional test.
+  - Linear HR baseline vs GBM ECG is not a same-learner comparison.
+  - VitalDB full-case centering is retrospective, not causal.
+  - The claim is narrowed to "no consistent incremental value".
+- Rejected:
+  - VitalDB S5 R² 0.26 has no oracle offset (S5 is undemeaned).
+  - The MIMIC trend-r bootstrap already resamples patients.
+  - The SCG-RHC serial-challenge extension is infeasible (F1: no vasodilator start times).
+- Journals: JCMC goes fully OA in 2026 and is removed. EHJ-ACVC IF 7.8 (2025, subscription) is confirmed.
+- protocol_addendum_v2.md (A2) is frozen at the commit that adds it, before any A2 analysis runs. ECG-FM is deferred.
