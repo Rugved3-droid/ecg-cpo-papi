@@ -246,3 +246,10 @@ All 8 "other" rows stay non-sinus. No reclassification.
 - No train/test split: with 62 patients, a single frozen leave-one-patient-out analysis replaces dev/test. All settings are carried over from MIMIC-III (features, GBM hyperparameters, plausibility rules) so that nothing is tuned on VitalDB.
 - Protocol: protocol_vitaldb.md v0.1. It is frozen at a git commit before any analysis-case label is read.
 - The MIMIC-III locked test set is still unopened. That decision is separate and still pending.
+
+### D33. VitalDB pilot fixes and freeze (2026-11-25; user approved the protocol choices ("let's move forward"); the changes below were made on the 3 pilot cases only, before the freeze)
+1. Baseline B uses heart rate from the ECG window (hr_ecg), not the monitor HR. On the pilots, Solar8000/HR read up to 222 bpm while the ECG showed at most 152 (electrocautery). A noisy baseline would favour E. The monitor HR becomes S6 (B_num).
+2. ABP signal QC: abp_ok requires the waveform ≥95% present, MAP 20–200 and SBP < 300. On the pilots, flush and zeroing artifacts gave MAP from −21 to 32,132, which would corrupt the per-patient means.
+3. CPO label: MBP must be 30–200 mmHg.
+4. Concordance exclusion zone applies to both observed and predicted changes. S5 (absolute levels) is implemented in v02.
+5. Pilot results (3 patients) are a smoke test only and are not reported as findings.

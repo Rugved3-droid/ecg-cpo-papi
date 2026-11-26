@@ -1,8 +1,8 @@
-# VitalDB within-patient trending protocol (v0.1, DRAFT, not frozen)
+# VitalDB within-patient trending protocol (v1.0, FROZEN)
 
 By R.P. Drafted 2026-11-25. The cohort was built from metadata only (`scripts/v00_vitaldb_cohort.py`). No VitalDB signal or label values had been downloaded when this draft was written.
 
-**Freeze rule:** the protocol is frozen at a git commit, recorded in this header, before any label value is read for an analysis case. Pilot cases (§1) may be used to build the pipeline before the freeze.
+**Freeze:** dated 2026-11-25 and frozen at the git commit that sets this header, before any label value of an analysis case was read. Before the freeze, the pipeline was built and smoke-tested on the 3 pilot cases only (D33). `v01_vitaldb_extract.py` refuses to run on analysis cases unless this header says FROZEN. Code: `scripts/v00`–`v02`.
 
 ## 0. Question and why this dataset
 
@@ -26,7 +26,7 @@ Phase 1 (SCG-RHC, n=37) and the MIMIC-III development cross-validation (510 pati
   - Vigilance continuous CO is averaged over the preceding minutes and lags physiology by roughly 3–6 min. The label window is shifted later so it matches the ECG window.
   - The no-lag alternative is sensitivity analysis S1.
 - **PAPi label:** (median PA_SBP − median PA_DBP) / median CVP, each over [t−1, t+1] min from the Solar8000 numerics. PA pressures respond instantly, so there is no lag. The target is log(PAPi).
-- **CPO (secondary):** CO label × median `Solar8000/ART_MBP` over [t+1, t+6] / 451.
+- **CPO (secondary):** CO label × median `Solar8000/ART_MBP` over [t+1, t+6] / 451. Valid only if that MBP is 30–200 mmHg (D33).
 - **Plausibility rules:** these are carried over unchanged from MIMIC-III (m03, set on MIMIC development labels) and are not re-tuned here. An anchor is invalid for a target if any rule fails.
   - CO 1–15 L/min.
   - PA systolic 10–120, PA diastolic 2–60, PA pulse pressure ≥ 5, CVP 1–30 mmHg.
@@ -34,9 +34,9 @@ Phase 1 (SCG-RHC, n=37) and the MIMIC-III development cross-validation (510 pati
 
 ## 3. Predictors
 
-- **B (baseline):** heart rate, as the median of `Solar8000/HR` over the ECG window.
+- **B (baseline):** heart rate measured from the same ECG window (`hr_ecg`, from the median RR). The monitor HR (`Solar8000/HR`) showed electrocautery artifacts on the pilot cases (up to 222 bpm while the ECG showed at most 152). A noisy baseline would favour E, so it is used only as sensitivity analysis S6 (`B_num`) (D33).
 - **E (main model):** the ECG feature set exactly as in m06 `ECG` (hr_ecg, RR variability, QRS, PR, QT/QTc, amplitudes, T wave, lead flags), computed from lead II at its native 500 Hz with the existing feature code. No new features are added.
-- **A (comparison arm, secondary):** E plus the m06 `ABP` features from `SNUADC/ART` over the same window.
+- **A (comparison arm, secondary):** E plus the m06 `ABP` features from `SNUADC/ART` over the same window. ABP signal QC (set on the pilot cases, D33): a window counts as `abp_ok` only if the waveform is ≥95% present, features compute, MAP is 20–200 mmHg and SBP is < 300 mmHg.
 - **Within-patient transform:** every predictor and every label is expressed as a deviation from that patient's own mean over the patient's valid anchors.
   - For a held-out patient, this uses its own feature means, which need no labels.
   - Its label mean is used only to score predictions, never to make them.
@@ -53,7 +53,7 @@ Phase 1 (SCG-RHC, n=37) and the MIMIC-III development cross-validation (510 pati
 - **Primary:** within-patient trend r. This is the Pearson r between predicted and observed deviations, pooled over all valid anchors of all patients (the same as m06 `trend_r`).
 - **Secondary:**
   - The median of per-patient r.
-  - Four-quadrant concordance of 15-minute changes (exclusion zone 10% of the mean CO, applied to CO only).
+  - Four-quadrant concordance of 15-minute changes, for CO only. The exclusion zone is 10% of the patient's mean CO and applies to both observed and predicted changes.
   - MAE of deviations.
   - Per-patient r distribution plots.
 - **Uncertainty:** patient-cluster bootstrap, 2,000 resamples, percentile intervals.
@@ -72,6 +72,7 @@ H1, tested separately for CO and log(PAPi): E tracks changes better than B.
 - **S3. CPO:** E vs B on CPO deviations. CPO depends on MAP, which the ECG does not contain, so this is expected to be weak.
 - **S4. Comparison arm:** A vs B and A vs E, on CO and log(PAPi).
 - **S5. Absolute levels:** E vs B on undemeaned labels under leave-one-patient-out. This is descriptive only, since 62 patients is too few for between-patient claims.
+- **S6. Monitor HR baseline:** E vs B_num.
 
 ## 8. Null-result rule
 
