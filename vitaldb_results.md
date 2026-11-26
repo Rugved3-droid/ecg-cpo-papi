@@ -101,3 +101,41 @@ Treating events as independent gives p ≤ 10⁻⁸ for every design, including 
 - **Slow drift:** with a real-time start-of-case calibration, the ECG adds modest information beyond time and HR about slow drift of CO and CPO. This was seen post hoc, in liver transplantation only, and errors remain large (MAE about 1.5 L/min).
 - **PAPi:** no evidence of ECG information in any design.
 - **Design dependence:** the apparent value of the ECG depends strongly on the comparator and the validation design, as reproduced by the A2.5 simulations.
+
+# A3 diagnostic pass (D36; post hoc, after the round-2 external critique)
+
+## A3.1 VitalDB past-only: direct comparison with time alone, and baseline sensitivity
+
+| Baseline | Contrast | Δ change r | Δ MAE improvement (L/min) | Δ 15-min direction | Δ 15-min change MAE improvement |
+|---|---|---|---|---|---|
+| first 3 anchors | T+HR+ECG vs T+HR | 0.230 [0.083, 0.364] | 0.150 [0.023, 0.288] | −0.013 [−0.057, 0.034] | 0.023 [−0.035, 0.079] |
+| first 3 anchors | **T+HR+ECG vs T** | 0.197 [0.043, 0.321] | **0.081 [−0.026, 0.185]** | **−0.064 [−0.106, −0.023]** | **−0.204 [−0.246, −0.162]** |
+| first 3 anchors | T+ECG vs T | 0.187 [0.021, 0.321] | 0.094 [−0.025, 0.204] | −0.069 [−0.113, −0.025] | −0.212 [−0.258, −0.167] |
+| first 6 anchors | T+HR+ECG vs T+HR | 0.098 [−0.005, 0.201] | 0.036 [−0.082, 0.157] | −0.013 [−0.058, 0.036] | −0.004 [−0.066, 0.053] |
+| first 6 anchors | T+HR+ECG vs T | 0.097 [−0.030, 0.209] | −0.027 [−0.130, 0.071] | −0.069 [−0.120, −0.017] | −0.229 [−0.282, −0.180] |
+
+- **The A2.1 "benefit shown" for CO does not survive:**
+  - Against time alone, there is no MAE gain, and direction and 15-min change error are significantly worse.
+  - With a 30-min baseline, even the gain over T+HR disappears.
+- **Explanation:** the A2.1 gain came from a weak comparator (adding HR degraded the time model) and from one baseline definition.
+- **Timeline:**
+  - Calibration (3rd baseline anchor + 6 min label window) completes at a median of 83 min from recording start (IQR 78–98), because valid Vigilance CO starts late.
+  - The baseline span is 10–15 min.
+  - Predictions use only past ECG. The baseline CO label is needed only to convert predicted change to absolute CO. In 96% of cases the first scored anchor precedes that conversion being available.
+- **Majority direction** learned in training folds: 0.536 (same as observed). Ties count as misses; overlapping pairs are kept.
+
+## A3.2 MIMIC morphology block (L4 vs L3)
+
+| Target | Δ MAE improvement | Δ trend r |
+|---|---|---|
+| CO | −0.021 [−0.079, 0.035] | −0.082 [−0.149, −0.011] |
+| log(PAPi) | 0.018 [−0.003, 0.040] | 0.003 [−0.055, 0.069] |
+
+## Revised overall conclusion (supersedes the A2 "slow drift" statement)
+
+- Across three cohorts, ECG-derived models showed **no consistent incremental value** over HR or elapsed time for CO, CPO or PAPi.
+- The two apparent positive VitalDB results disappear against a stronger comparator or a different baseline:
+  - the prespecified E vs linear-HR result, under retrospective centering;
+  - the A2.1 real-time result.
+- The estimated value of the ECG depended on four design choices: validation split, LOO estimator, comparator and baseline definition.
+- **SCG-RHC CI<1.8:** an exploratory signal in 37 patients (LPO 0.885) whose performance did not carry over to the overlapping lead II cohort. E2 scored 0.825 in the 37 patients vs 0.571 in the 61, which points to case mix.

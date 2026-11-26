@@ -1,0 +1,4 @@
+A3.2 DIAGNOSTIC: morphology block (L4 vs L3), MIMIC-III test
+                  analysis                  contrast    dMAE  dMAE_lo  dMAE_hi  dMAE_eq  dMAE_eq_lo  dMAE_eq_hi  dtrend_r  dtrend_r_lo  dtrend_r_hi
+       CO morphology block L4 full ECG vs L3 +rhythm -0.0205  -0.0787   0.0352  -0.0295     -0.0762      0.0191   -0.0818      -0.1491      -0.0113
+log(PAPi) morphology block L4 full ECG vs L3 +rhythm  0.0177  -0.0033   0.0402   0.0054     -0.0134      0.0247    0.0029      -0.0548       0.0688
