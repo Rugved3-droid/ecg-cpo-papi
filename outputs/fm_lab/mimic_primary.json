@@ -1,0 +1,36 @@
+{
+ "P1": {
+  "contrast": "L2+FM vs L2 HR ECG",
+  "metric": "MAE improvement",
+  "delta": -0.02025888646555421,
+  "lo": -0.03319491099939995,
+  "hi": -0.00721123661213843,
+  "p_boot": 0.0029985007496251873,
+  "n_events": 1126,
+  "n_patients": 88
+ },
+ "P2": {
+  "contrast": "L2+FM vs L2 HR ECG",
+  "metric": "MAE improvement",
+  "delta": -0.02215275581889342,
+  "lo": -0.03503714673292181,
+  "hi": -0.009098650748954402,
+  "p_boot": 0.0009995002498750624,
+  "n_events": 1818,
+  "n_patients": 137
+ },
+ "CO_secondary": {
+  "contrast": "L2+FM vs L2 HR ECG",
+  "metric": "MAE improvement",
+  "delta": -0.04073193116666585,
+  "lo": -0.07723305349894473,
+  "hi": -0.005714478818553197,
+  "p_boot": 0.01899050474762619,
+  "n_events": 2214,
+  "n_patients": 204
+ },
+ "leakage_R2_CO_L2FM": {
+  "random 5-fold": 0.05960011929621567,
+  "patient-grouped 5-fold": -0.03434259462741429
+ }
+}

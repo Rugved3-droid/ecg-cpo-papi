@@ -329,3 +329,8 @@ All 8 "other" rows stay non-sinus. No reclassification.
 - Label sets were fixed in protocol_addendum_a5.md before any score was computed: S_LV has 7 labels and S_RV has 5, taken from the ECGFounder 150-label head.
 - A5 is run through f02–f04 and f06 with ECG_FMSET=LAB.
 - The diagnosis-code transfer and the LVEF transfer both wait on PhysioNet credentialing.
+
+### D40. A5 result (2026-11-26): null
+- None of the six primaries is positive. In P1–P4 the two-score model is significantly worse than its reference, with Holm p ≤ 0.009. In P5 and P6 the result is inconclusive or benefit is ruled out.
+- On SCG-RHC CI<1.8, B+LAB beats the below-chance B again: primary 0.196 (−0.007 to 0.402), lead II 0.289 (0.111 to 0.465). But lead II CI<2.2 is significantly worse (−0.145). This mixed pattern is read as small-n noise, not signal.
+- The ECG-phenotype route is closed for these cohorts. Outputs are in outputs/fm_lab/; fm_results.md carries the A4 template title, but the scores are A5.
