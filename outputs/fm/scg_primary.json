@@ -1,0 +1,22 @@
+{
+ "P5": {
+  "cohort": "primary",
+  "target": "CPO<0.8",
+  "contrast": "B+FM vs B",
+  "metric": "AUROC_LPO",
+  "delta": -0.06153846153846154,
+  "lo": -0.25,
+  "hi": 0.10769230769230775,
+  "p_boot": 0.5077461269365318
+ },
+ "P6": {
+  "cohort": "primary",
+  "target": "log(PAPi)",
+  "contrast": "B+FM vs B",
+  "metric": "MAE improvement",
+  "delta": -0.026491127814603888,
+  "lo": -0.08079473283549099,
+  "hi": 0.02887166066572015,
+  "p_boot": 0.3618190904547726
+ }
+}

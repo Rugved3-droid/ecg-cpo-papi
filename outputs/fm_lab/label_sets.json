@@ -1,0 +1,39 @@
+{
+ "labels": {
+  "s_lv": [
+   "LEFT ATRIAL ENLARGEMENT",
+   "LOW VOLTAGE QRS",
+   "ANTERIOR INFARCT",
+   "LEFT BUNDLE BRANCH BLOCK",
+   "LEFT VENTRICULAR HYPERTROPHY",
+   "PROLONGED QT",
+   "NONSPECIFIC INTRAVENTRICULAR CONDUCTION DELAY"
+  ],
+  "s_rv": [
+   "RIGHT BUNDLE BRANCH BLOCK",
+   "RIGHT AXIS DEVIATION",
+   "RIGHT ATRIAL ENLARGEMENT",
+   "RIGHT VENTRICULAR HYPERTROPHY",
+   "PULMONARY DISEASE PATTERN"
+  ]
+ },
+ "indices": {
+  "s_lv": [
+   13,
+   15,
+   17,
+   20,
+   26,
+   80,
+   89
+  ],
+  "s_rv": [
+   11,
+   37,
+   60,
+   82,
+   86
+  ]
+ },
+ "z_from": "mimic_dev windows"
+}

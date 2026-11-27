@@ -1,0 +1,86 @@
+{
+ "P3": {
+  "primary": {
+   "target": "CPO baseline=3",
+   "contrast": "T+HR+FM vs T",
+   "metric": "MAE (improvement)",
+   "delta": -0.02143831728374157,
+   "lo": -0.04860688082074645,
+   "hi": 0.005993830765055242,
+   "p_boot": 0.12093953023488256
+  },
+  "check_6anchor": {
+   "target": "CPO baseline=6",
+   "contrast": "T+HR+FM vs T",
+   "metric": "MAE (improvement)",
+   "delta": -0.008833328947382979,
+   "lo": -0.027000351385107944,
+   "hi": 0.009692235230107002,
+   "p_boot": 0.34382808595702147
+  },
+  "check_direction": {
+   "target": "CPO baseline=3",
+   "contrast": "T+HR+FM vs T",
+   "metric": "direction_acc",
+   "delta": 0.0,
+   "lo": -0.04568875398083319,
+   "hi": 0.044787589585193396
+  }
+ },
+ "P4": {
+  "primary": {
+   "target": "log(PAPi) baseline=3",
+   "contrast": "T+HR+FM vs T",
+   "metric": "MAE (improvement)",
+   "delta": -0.042604380680890674,
+   "lo": -0.08245306355505207,
+   "hi": -0.005830980817930246,
+   "p_boot": 0.025987006496751622
+  },
+  "check_6anchor": {
+   "target": "log(PAPi) baseline=6",
+   "contrast": "T+HR+FM vs T",
+   "metric": "MAE (improvement)",
+   "delta": -0.053689682866127075,
+   "lo": -0.08891014111021356,
+   "hi": -0.015098519614800361,
+   "p_boot": 0.005997001499250375
+  },
+  "check_direction": {
+   "target": "log(PAPi) baseline=3",
+   "contrast": "T+HR+FM vs T",
+   "metric": "direction_acc",
+   "delta": -0.01016456921587609,
+   "lo": -0.04783190396017219,
+   "hi": 0.023533769063180804
+  }
+ },
+ "CO_secondary": {
+  "primary": {
+   "target": "CO baseline=3",
+   "contrast": "T+HR+FM vs T",
+   "metric": "MAE (improvement)",
+   "delta": 0.006835450488465122,
+   "lo": -0.14308590645651686,
+   "hi": 0.1425626169294937,
+   "p_boot": 0.9255372313843079
+  },
+  "check_6anchor": {
+   "target": "CO baseline=6",
+   "contrast": "T+HR+FM vs T",
+   "metric": "MAE (improvement)",
+   "delta": 0.04267612019934375,
+   "lo": -0.08658627154107837,
+   "hi": 0.1681486495851315,
+   "p_boot": 0.5027486256871564
+  },
+  "check_direction": {
+   "target": "CO baseline=3",
+   "contrast": "T+HR+FM vs T",
+   "metric": "direction_acc",
+   "delta": -0.012488849241748439,
+   "lo": -0.050484310165975106,
+   "hi": 0.028764928514594695
+  }
+ }
+}

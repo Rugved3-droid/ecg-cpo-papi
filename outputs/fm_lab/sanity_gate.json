@@ -1,0 +1,9 @@
+{
+ "mimic_dev_R2": 0.5850474096096498,
+ "mimic_dev_n": 9716,
+ "vitaldb_R2": 0.9229068583660891,
+ "vitaldb_n": 4798,
+ "threshold": 0.5,
+ "status": "PASS",
+ "note": "A5 reuses the A4.1 encoder gate (same encoder, same inputs)"
+}
