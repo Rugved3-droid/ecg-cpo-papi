@@ -2,7 +2,7 @@
 ECGFounder embedding), same nested L2 pipeline (phase1_lib), primary cohort (n=37).
 Amendment A4.0a: P5 = CPO<0.8 W leave-pair-out AUROC; P6 = log(PAPi) MAE improvement (nested ridge, LOPO).
 Secondary: CI<2.2, CI<1.8 (exploratory), lead II cohort (n=61), permutation null for P5.
-Usage: .venv/Scripts/python -I scripts/f04_fm_scg.py [n_perm]     (n_perm permutations of the P5 outcome; resumable)
+Usage: .venv/Scripts/python -I scripts/f04_fm_scg.py [n_perm] [perm_target]   (default P5 CPO<0.8; CI<1.8 = exploratory D38; resumable)
 """
 import sys, json, time
 from pathlib import Path
@@ -71,16 +71,22 @@ if __name__ == "__main__":
     p6 = K[(K.cohort == "primary") & (K.target == "log(PAPi)")].iloc[0].to_dict()
     json.dump(dict(P5=fl(p5), P6=fl(p6)), open(L.OUT / "scg_primary.json", "w"), indent=1)
     print(); print(R.round(3).to_string(index=False)); print(); print(K.round(4).to_string(index=False))
-    if n_perm:  # permutation null for the P5 B+FM AUROC (full nested LPO per permutation)
-        df = cohorts["primary"]; keep, y, _ = PD.target(df, "CPO<0.8"); sub = df[keep].reset_index(drop=True)
-        f = L.OUT / "scg_perm_P5.csv"; done = len(pd.read_csv(f)) if f.exists() else 0
+    # permutation null for the B+FM LPO AUROC (full nested LPO per permutation). Default target = P5 (CPO<0.8).
+    # D38 (post hoc, decided after reading f04 output): CI<1.8 may be passed as argv[2]; labelled exploratory.
+    ptgt = sys.argv[2] if len(sys.argv) > 2 else "CPO<0.8"; pcol = PD.TARGETS[ptgt][0]
+    for coh in (["primary"] if ptgt == "CPO<0.8" else ["primary", "leadII"]):
+        if not n_perm:
+            break
+        df = cohorts[coh]; keep, y, _ = PD.target(df, ptgt); sub = df[keep].reset_index(drop=True)
+        tag = "P5" if ptgt == "CPO<0.8" else ptgt.replace("<", "lt").replace(".", "")
+        f = L.OUT / f"scg_perm_{tag}_{coh}.csv"; done = len(pd.read_csv(f)) if f.exists() else 0
         prng = np.random.default_rng(SEED + 7)
         perms = [prng.permutation(len(sub)) for _ in range(n_perm)]
         for r in range(done, n_perm):
-            t0 = time.time(); sp = sub.copy(); sp["CPO_W"] = sub.CPO_W.values[perms[r]]
-            _, yp, S = lpo_scores(sp, "CPO<0.8", "B+FM"); a = pair_matrix(yp, S)[2].mean()
+            t0 = time.time(); sp = sub.copy(); sp[pcol] = sub[pcol].values[perms[r]]
+            _, yp, S = lpo_scores(sp, ptgt, "B+FM"); a = pair_matrix(yp, S)[2].mean()
             pd.DataFrame([dict(perm=r, auroc=a)]).to_csv(f, mode="a", header=not f.exists(), index=False)
-            print(f"perm {r + 1}/{n_perm}: AUROC {a:.3f} ({time.time() - t0:.0f}s)", flush=True)
-        P = pd.read_csv(f); obs = float(p5["delta"]) + R[(R.cohort == "primary") & (R.target == "CPO<0.8") & (R.model == "B")].AUROC_LPO.iloc[0]
-        print(f"P5 permutation null (n={len(P)}): mean {P.auroc.mean():.3f}, 2.5-97.5% {P.auroc.quantile(.025):.3f}-{P.auroc.quantile(.975):.3f}; "
+            print(f"{coh} {ptgt} perm {r + 1}/{n_perm}: AUROC {a:.3f} ({time.time() - t0:.0f}s)", flush=True)
+        P = pd.read_csv(f); obs = R[(R.cohort == coh) & (R.target == ptgt) & (R.model == "B+FM")].AUROC_LPO.iloc[0]
+        print(f"{coh} {ptgt} permutation null (n={len(P)}): mean {P.auroc.mean():.3f}, 2.5-97.5% {P.auroc.quantile(.025):.3f}-{P.auroc.quantile(.975):.3f}; "
               f"observed B+FM {obs:.3f}, one-sided p = {(1 + (P.auroc >= obs).sum()) / (len(P) + 1):.3f}")

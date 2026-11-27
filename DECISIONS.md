@@ -314,3 +314,13 @@ All 8 "other" rows stay non-sinus. No reclassification.
 - Interpretation (occlusion, integrated gradients, PC–feature/time correlations) runs only if a primary is positive.
 - Scripts f00–f06 run in the user's terminal.
 - **D37a (2026-11-26, before any A4 outcome script ran):** at the user's request, CPO and PAPi become the six primaries across the three cohorts. CO becomes secondary. CPO SESOI = 0.02 W (the CO SESOI at MAP 90). See protocol_addendum_a4.md, A4.0a.
+
+### D38. A4 primary outcome read; exploratory follow-ups (2026-11-26, after f02-f04 output was read)
+- All six primaries point the wrong way: adding FM makes the error worse or the AUROC lower. P1, P2 and P4 are significantly worse; P3, P5 and P6 are inconclusive. No primary is positive, so the A4.5 interpretation step does not run.
+- Secondary signals were noted. They are post hoc and hypothesis-generating only:
+  - VitalDB CO change_r rises with FM; full-case trend_r +0.055 (0.020 to 0.089).
+  - abp_ok direction accuracy, T+HR+FM vs T+HR: +0.065 (0.017 to 0.116).
+  - MIMIC-III CO L4+FM vs L4: trend_r +0.106.
+  - SCG-RHC CI<1.8: B+FM 0.699 and 0.636. The B reference is below chance (0.378 and 0.204), which inflates the contrast.
+- Added (post hoc, exploratory): a permutation null for the absolute B+FM CI<1.8 LPO AUROC in both SCG-RHC cohorts (`f04_fm_scg.py 100 "CI<1.8"`). It tests B+FM against chance, not against the below-chance B.
+- The P5 permutation is no longer informative because B+FM < B. It is not run.
