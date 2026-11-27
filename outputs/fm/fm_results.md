@@ -21,6 +21,12 @@ P4 checks: 6-anchor improvement -0.054 (-0.089 to -0.015); direction accuracy vs
 - P5 SCG-RHC CPO<0.8 LPO AUROC, B+FM vs B: **not positive** under the A4.3 rule
 - P6 SCG-RHC log(PAPi) MAE, B+FM vs B: **not positive** under the A4.3 rule
 
+## Secondary: partial fine-tuning (MIMIC-III test)
+
+- CPO: FT MAE 0.234 vs L2 0.234; improvement 0.001 (-0.011 to 0.013); benefit >= SESOI ruled out; 1 epochs
+- log(PAPi): FT MAE 0.526 vs L2 0.527; improvement 0.001 (-0.015 to 0.019); benefit >= SESOI ruled out; 3 epochs
+- CO: FT MAE 1.170 vs L2 1.202; improvement 0.032 (-0.025 to 0.090); benefit >= SESOI ruled out; 7 epochs
+
 ## Secondary contrasts
 
 ### MIMIC-III
