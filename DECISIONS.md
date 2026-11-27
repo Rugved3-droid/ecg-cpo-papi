@@ -324,3 +324,8 @@ All 8 "other" rows stay non-sinus. No reclassification.
   - SCG-RHC CI<1.8: B+FM 0.699 and 0.636. The B reference is below chance (0.378 and 0.204), which inflates the contrast.
 - Added (post hoc, exploratory): a permutation null for the absolute B+FM CI<1.8 LPO AUROC in both SCG-RHC cohorts (`f04_fm_scg.py 100 "CI<1.8"`). It tests B+FM against chance, not against the below-chance B.
 - The P5 permutation is no longer informative because B+FM < B. It is not run.
+
+### D39. A5: prespecified diagnosis-label scores (2026-11-26)
+- Label sets were fixed in protocol_addendum_a5.md before any score was computed: S_LV has 7 labels and S_RV has 5, taken from the ECGFounder 150-label head.
+- A5 is run through f02–f04 and f06 with ECG_FMSET=LAB.
+- The diagnosis-code transfer and the LVEF transfer both wait on PhysioNet credentialing.

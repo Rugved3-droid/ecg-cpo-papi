@@ -8,6 +8,10 @@ FM_DIR = Path(r"D:\ecg-fm-models"); CKPT = FM_DIR / "ckpt" / "1_lead_ECGFounder.
 SHA256 = "f863a38897fb49a27fec7e44008ea3c7bdbd29c77fa4a02ecbb8c56df4f37603"
 FS = 500; CROP = 5000; SPLIT_STAGE = 5   # stages [0, 5) frozen/cached for FT; [5, 7) trainable
 OUT = Path("outputs/fm"); RAW = Path("data_raw/fm")
+import os
+A5 = os.environ.get("ECG_FMSET") == "LAB"   # A5 (protocol_addendum_a5.md): prespecified diagnosis-label scores replace FM PCs
+if A5:
+    OUT = Path("outputs/fm_lab")
 
 
 def filter_bandpass(signal, fs=FS):
@@ -92,6 +96,8 @@ def embed(m, C, want_h=False):
     return f.numpy(), p.numpy(), (h.numpy().astype(np.float16) if want_h else None)
 
 FM32 = [f"fm{k + 1}" for k in range(32)]; FM8 = FM32[:8]
+if A5:
+    FM32 = ["s_lv", "s_rv"]; FM8 = FM32
 
 
 def require_gate():
