@@ -57,4 +57,4 @@ if __name__ == "__main__":
     lines += ["", "## Secondary contrasts", ""]
     for f, tag in [("mimic_contrasts.csv", "MIMIC-III"), ("vitaldb_contrasts.csv", "VitalDB"), ("scg_contrasts.csv", "SCG-RHC")]:
         K = pd.read_csv(L.OUT / f); lines += [f"### {tag}", "", "```", K.round(4).to_string(index=False), "```", ""]
-    (L.OUT / "fm_results.md").write_text("\n".join(lines), encoding="utf-8"); print("\n".join(lines[:16]))
+    (L.OUT / "fm_results.md").write_text("\n".join(lines), encoding="utf-8"); print("\n".join(lines[:lines.index("## Secondary contrasts")]))
